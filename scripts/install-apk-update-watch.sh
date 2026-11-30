@@ -6,13 +6,23 @@ root="$(cd "$(dirname "$0")/.." && pwd -P)"
 label=net.ryuya-dev.gemini-patch.apk-update-watch
 domain="gui/$(id -u)"
 plist="$HOME/Library/LaunchAgents/$label.plist"
-state="$root/local/apk-updates"
+runtime="$HOME/Library/Application Support/GeminiPatch/ApkUpdateWatch"
+state="$runtime/local/apk-updates"
 /bin/launchctl print "$domain" >/dev/null
-mkdir -p "$(dirname "$plist")" "$state"
+mkdir -p "$(dirname "$plist")" "$state" "$runtime/scripts"
+install -m 600 "$root/scripts/watch-apk-updates.mjs" "$runtime/scripts/watch-apk-updates.mjs"
+for package in com.google.android.googlequicksearchbox com.google.android.apps.bard; do
+  profiles="$runtime/docs/versions/$package"
+  mkdir -p "$profiles"
+  install -m 600 "$root/docs/versions/$package/"*.json "$profiles/"
+done
+if [[ ! -f "$state/watch.json" && -f "$root/local/apk-updates/watch.json" ]]; then
+  install -m 600 "$root/local/apk-updates/watch.json" "$state/watch.json"
+fi
 
-node --input-type=module - "$root" "$state" "$label" "$plist" <<'JS'
+node --input-type=module - "$runtime" "$state" "$label" "$plist" <<'JS'
 import { writeFileSync, renameSync } from 'node:fs';
-const [root, state, label, plist] = process.argv.slice(2);
+const [runtime, state, label, plist] = process.argv.slice(2);
 const xml = value => '<string>' + value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') + '</string>';
 const staging = plist + '.' + process.pid;
 writeFileSync(staging, `<?xml version="1.0" encoding="UTF-8"?>
@@ -23,7 +33,7 @@ writeFileSync(staging, `<?xml version="1.0" encoding="UTF-8"?>
   <key>ProgramArguments</key>
   <array>
     ${xml(process.execPath)}
-    ${xml(root + '/scripts/watch-apk-updates.mjs')}
+    ${xml(runtime + '/scripts/watch-apk-updates.mjs')}
     ${xml('--notify')}
   </array>
   <key>StartCalendarInterval</key>
