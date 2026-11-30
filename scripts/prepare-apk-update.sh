@@ -41,7 +41,7 @@ apk_metadata() {
   package="$(sed -n "s/^package: name='\([^']*\)'.*/\1/p" "$scratch/info")"
   version="$(sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p" "$scratch/info")"
   code="$(sed -n "s/^package: .*versionCode='\([0-9]*\)'.*/\1/p" "$scratch/info")"
-  min_sdk="$(sed -n "s/^\(minSdkVersion\|sdkVersion\):'\([0-9]*\)'.*/\2/p" "$scratch/info")"
+  min_sdk="$(sed -nE "s/^(minSdkVersion|sdkVersion):'([0-9]+)'.*/\2/p" "$scratch/info")"
   target_sdk="$(sed -n "s/^targetSdkVersion:'\([0-9]*\)'.*/\1/p" "$scratch/info")"
   native_code="$(sed -n "s/^native-code: //p" "$scratch/info" | tr -d "'")"
   [[ "$package" =~ ^com\.google\.android\.(googlequicksearchbox|apps\.bard)$ ]] || fail "Unsupported APK package: $package"
