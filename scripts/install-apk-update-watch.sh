@@ -50,6 +50,10 @@ JS
 /usr/bin/plutil -lint "$plist"
 if /bin/launchctl print "$domain/$label" >/dev/null 2>&1; then
   /bin/launchctl bootout "$domain/$label"
+  for attempt in {1..10}; do
+    /bin/launchctl print "$domain/$label" >/dev/null 2>&1 || break
+    sleep 1
+  done
 fi
 /bin/launchctl bootstrap "$domain" "$plist"
 printf 'Daily APK update check installed (09:20 local time). Logs: %s\n' "$state"
