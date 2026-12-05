@@ -249,3 +249,11 @@ Google の単体 APK `17.78.15.sa.arm64`（`301841543`）に対応した。DexKi
 - Patcher 2.8.2で直接コンパイルすると、命令追加のオーバーロード解決が変わり、旧エンジンで実行時エラーになった。MPPのコンパイルとD8のクラスパスはPatcher 2.5.0のAPIに固定し、適用・静的検証には新しいDesktopを使う。旧Patcher 2.5.0でも既定のGoogle 13パッチ・Gemini 4パッチが適用できた。
 - DexKitのホストライブラリを再ビルドし、Google `17.78.15.sa.arm64` の12探索ルールを実行した。2.3.0との候補差分はない。検証ログはMacの `~/Documents/GeminiPatch-deps-20261205/local/` にある。
 - 次の候補はGoogle `17.80.18.ve.arm64`（`301844614`）と `17.80.18.sa.arm64`（`301844619`）のAndroid 11以上向けnodpi単体APK、Gemini `1.0.1029085851`（`361`）のXAPK。新版は配布情報を確認した段階。 [Google ve](https://www.apkmirror.com/apk/google-inc/google-search/google-app-17-80-18-release/google-app-17-80-18-ve-arm64-android-apk-download/) · [Google sa](https://www.apkmirror.com/apk/google-inc/google-search/google-app-17-80-18-release/google-app-17-80-18-sa-arm64-3-android-apk-download/) · [Gemini](https://apkpure.net/google-gemini/com.google.android.apps.bard/versions)
+
+## 2026-12-05 Google 17.80.18 / Gemini 361
+
+Google `17.80.18.ve.arm64` とGemini `1.0.1029085851` の2種類のベースAPKに対応。版別フック、Android 12・17の起動と更新停止オプションの検証は[対応記録](docs/testing/apps-2026-12-05.md)。検証ログは `~/Documents/GeminiPatch-178018-audit/`。
+
+- [Issue #9](https://github.com/ryuya0124/gemini-microg-patches/issues/9#issuecomment-7431893226)に単体APKと分割APKのメモリ差を返信。
+- [Issue #10](https://github.com/ryuya0124/gemini-microg-patches/issues/10#issuecomment-7431943399)に調査状況を返信。MicroG-RE 7.4.0のPhenotypeサービスは登録された名前空間のスナップショットを取得する。Google新版ではTask送信、ナビゲーション、候補表示に個別の可用性判定があるが、報告されたアカウントでのフラグと動作は未確認。
+- [Issue #12](https://github.com/ryuya0124/gemini-microg-patches/issues/12#issuecomment-7431982687)に既存公開版の対応と起動テスト結果を返信。ログイン後の「Update App」は再現条件を確認中。

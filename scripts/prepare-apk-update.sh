@@ -73,10 +73,14 @@ app=google
 old_version="$(jq -er '.versionName' <<< "$old_info")"
 old_profile="$ROOT/docs/versions/$package/$old_version.json"
 require_file "$old_profile"
-jq -e --argjson old "$old_info" --arg file "$app-base.apk" '
-  .packageName == $old.packageName and .versionName == $old.versionName and .versionCode == $old.versionCode
-  and .inputSha256[$file] == $old.sha256
-' "$old_profile" >/dev/null || fail 'Baseline must match a checked-in base APK SHA-256'
+recorded_base() {
+  jq -e --argjson input "$1" --arg base "$app-base" '
+    .packageName == $input.packageName and .versionName == $input.versionName and .versionCode == $input.versionCode
+    and any(.inputSha256 | to_entries[];
+      (.key == ($base + ".apk") or (.key | startswith($base + "-"))) and .value == $input.sha256)
+  ' "$2" >/dev/null
+}
+recorded_base "$old_info" "$old_profile" || fail 'Baseline must match a checked-in base APK SHA-256'
 jq -ne --argjson old "$old_info" --argjson new "$new_info" '
   $old.packageName == $new.packageName and ($new.signers | length > 0)
   and (($new.signers - $old.signers) | length == 0)
@@ -122,9 +126,7 @@ printf 'REPORT %s\n' "$report/REPORT.md"
 if [[ $# -eq 1 ]]; then
   profile="$ROOT/docs/versions/$package/$version.json"
   require_file "$profile"
-  jq -e --argjson candidate "$new_info" --arg file "$app-base.apk" '
-    .versionCode == $candidate.versionCode and .inputSha256[$file] == $candidate.sha256
-  ' "$profile" >/dev/null || fail 'Candidate does not match the registered APK checksum'
+  recorded_base "$new_info" "$profile" || fail 'Candidate does not match the registered APK checksum'
   if [[ "$app" == google && "$(jq -r '.requiresSplit' <<< "$new_info")" == true ]]; then
     fail 'For split Google APKs, use scripts/build-split-apks.sh with the complete variant set'
   fi
