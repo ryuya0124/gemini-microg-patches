@@ -11,6 +11,39 @@
     "2026-12-05: 13 default patches and structural verification passed; API 31 and 37 reached Gemini sign-in"
   ],
   "hooks": {
+    "CONVERSATION_UPDATE_WARNING": {
+      "className": "Latef;",
+      "methodName": "a",
+      "methodDescriptor": "(Ljava/lang/Object;)V",
+      "fieldName": null,
+      "fieldType": null,
+      "anchorStrings": [
+        "Not intercepting onMessage of method %s due to non-proto message type!"
+      ],
+      "methodSignatures": [
+        "Lamst;-><init>(Lgsws;)V"
+      ],
+      "expectedMatches": 1,
+      "integers": {
+        "historyPresence": 1,
+        "replyPresence": 512,
+        "replyThreadPresence": 1024
+      },
+      "values": {
+        "receiverParent": "Lhtvi;",
+        "historyResponse": "Lgsyd;",
+        "replyResponse": "Lgsws;",
+        "warningType": "Lgvrn;",
+        "presenceField": "b",
+        "historyWarningFields": "d",
+        "replyWarningFields": "p,q",
+        "warningTitle": "c",
+        "warningBody": "d",
+        "warningBehavior": "h"
+      },
+      "enabled": true,
+      "description": "Remove the recognized update notice from history and reply protobufs while preserving the response."
+    },
     "DEVICE_COMPLIANCE_FEATURE": {
       "className": "Lehba;",
       "methodName": "c",

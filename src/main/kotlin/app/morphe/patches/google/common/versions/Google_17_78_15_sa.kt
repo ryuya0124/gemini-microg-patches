@@ -1,6 +1,7 @@
 package app.morphe.patches.google.common.versions
 
 import app.morphe.patches.google.common.HookId
+import app.morphe.patches.google.conversation.conversationUpdateTarget
 
 private val previous = google177814.hooks
 
@@ -14,6 +15,10 @@ val google177815Sa = google177814.copy(
         "2026-11-30: same-key update from 17.78.14.ve.arm64 reached Gemini sign-in on API 31 and 37"
     ),
     hooks = previous + mapOf(
+        HookId.CONVERSATION_UPDATE_WARNING to conversationUpdateTarget(
+            "Lbazc;", "Licpc;", "Lhaob;", "Lhamp;", "Lhdgh;",
+            listOf("Lautq;")
+        ),
         HookId.DEVICE_COMPLIANCE_FEATURE to previous.getValue(HookId.DEVICE_COMPLIANCE_FEATURE).copy(
             className = "Lelmu;"
         ),

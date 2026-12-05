@@ -2,6 +2,7 @@ package app.morphe.patches.google.common.versions
 
 import app.morphe.patches.google.common.AppVersionProfile
 import app.morphe.patches.google.common.HookId
+import app.morphe.patches.google.conversation.conversationUpdateTarget
 import app.morphe.patches.google.common.TargetSpec
 
 /** Verified against these exact inputs. Retain this file when adding another version. */
@@ -19,6 +20,10 @@ val google177011 = AppVersionProfile(
         "2026-11-03: new signing key, user 150 reinstall succeeded; local feature-disabled path restored components; user then confirmed chat send/response. Force-stop/reboot not re-tested."
     ),
     hooks = mapOf(
+        HookId.CONVERSATION_UPDATE_WARNING to conversationUpdateTarget(
+            "Latvf;", "Lheli;", "Lgdge;", "Lgdev;", "Lgfzn;",
+            listOf("Laopg;", "Laory;")
+        ),
         HookId.DEVICE_COMPLIANCE_FEATURE to TargetSpec(
             className = "Ldsvb;", methodName = "a", methodDescriptor = "(Lhgpk;Lhgpk;)V",
             anchorStrings = listOf("Checking for device compliance...", "Feature is disabled!"), expectedMatches = 1,

@@ -104,3 +104,7 @@ Google 17.72.17.ve.arm64 (301831138)を端末の元アプリから抽出。Gemin
 `VerifyError: register index out of range` はフック名の変更だけでなく、パッチエンジン側の差も調べる。Patcher2.3.0はMutableMethodImplementationを内部サブクラスで包むため、旧private field reflectionは動作しなかった。レジスタ数の書換失敗を握りつぶすと、適用成功でも起動できないDEXになる。
 
 プロセス名の正規化は元providerの割当を維持し、明示的な3レジスタのhelperへ移した。次版解析では実providerのreturnレジスタと全分岐先、helperパラメータ配置を検証する。特にキャッシュ分岐が補正を飛ばさないこと。`VerifyProcessName.kt` と `ProcessNameProbe` を両方実行し、Managerで原本から生成したAPKでも同じ検査を行う。詳細は [Manager再現記録](testing/issue-8-manager-registers.md)。
+
+## 会話中の更新警告
+
+新しいGoogle版では、履歴レスポンスと返信ラッパーの両方を確認する。DexKitの conversation_update_receiver と conversation_update_behavior から調査を始め、protobufのフィールドと存在ビットを照合する。[検証と版を追加する手順](testing/conversation-update.md) に受信箇所の確認方法を記録した。

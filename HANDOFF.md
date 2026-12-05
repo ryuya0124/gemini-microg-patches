@@ -257,3 +257,9 @@ Google `17.80.18.ve.arm64` とGemini `1.0.1029085851` の2種類のベースAPK�
 - [Issue #9](https://github.com/ryuya0124/gemini-microg-patches/issues/9#issuecomment-7431893226)に単体APKと分割APKのメモリ差を返信。
 - [Issue #10](https://github.com/ryuya0124/gemini-microg-patches/issues/10#issuecomment-7431943399)に調査状況を返信。MicroG-RE 7.4.0のPhenotypeサービスは登録された名前空間のスナップショットを取得する。Google新版ではTask送信、ナビゲーション、候補表示に個別の可用性判定があるが、報告されたアカウントでのフラグと動作は未確認。
 - [Issue #12](https://github.com/ryuya0124/gemini-microg-patches/issues/12#issuecomment-7431982687)に既存公開版の対応と起動テスト結果を返信。ログイン後の「Update App」は再現条件を確認中。
+
+Google 17.80.18.sa.arm64も登録した。Android 12・17で新版Geminiのログイン画面まで確認。Issue #9は公開済みのPatcher対応、#12は指定ペアの再検証を根拠にクローズした。#10は[調査メモ](docs/testing/issue-10-task-mode.md)を参照。MicroG-REの自動登録でクローンが除外される経路を確認した。アカウントごとの同期・Task表示は未確認。
+
+## 2026-12-05 会話の更新警告
+
+実機で会話中の警告が確認されたため #12 を再オープンした。17.78.14.veでは会話警告フックが適用されない版別定義の欠落があった。各Google対応版の受信箇所を登録し、日英の既知の更新警告を識別する共通処理を追加した。実機のGoogleを同じ版・同じ署名で上書き後、元の会話に入力欄が表示され、警告が出ないことを確認した。[検証記録](docs/testing/conversation-update.md)。
