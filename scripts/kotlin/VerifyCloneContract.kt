@@ -63,6 +63,9 @@ fun main(args: Array<String>) {
     check(patched.nodes.count { it.tag == "provider" } == original.nodes.count { it.tag == "provider" })
     val robin = original.nodes.singleOrNull { it.tag == "provider" &&
         it.attrs["name"] == "com.google.android.apps.search.assistant.surfaces.voice.robin.fileprovider.RobinFileProvider" }
+    if (original.packageName == "com.google.android.googlequicksearchbox") {
+        checkNotNull(robin) { "Review the Gemini media provider declaration for this Google APK" }
+    }
     val robinAuthority = robin?.attrs?.getValue("authorities")
     if (robin != null) {
         val provider = patched.nodes.single { it.tag == "provider" && it.attrs["name"] == robin.attrs["name"] }

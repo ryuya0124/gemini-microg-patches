@@ -267,3 +267,5 @@ Google 17.80.18.sa.arm64も登録した。Android 12・17で新版Geminiのロ�
 ## 2026-12-05 Chat / Task とメディア共有
 
 候補はMacの ~/Documents/GeminiPatch-task-switch にある。[Issue #10の検証](docs/testing/issue-10-task-mode.md)と[関連パッチの比較](docs/testing/related-sources.md)に、対応版、再現条件とエミュレータの確認範囲を記録。Task表示の検証用パッチはMorpheで手動選択する。実機のMicroG-REは7.4.0だった。公開版への反映前にTask利用可能なアカウントで表示と切り替えを確認する。
+
+v0.3.14ではGoogle対応8版すべてにChat / Taskのオプションを登録した。以後のGoogle追加時はCIが登録を検査し、APK更新スクリプトで分岐と共有プロバイダーを検査する。旧版と修正版をAndroid 12・17で比較した結果と17.70.11の入力条件は[検証記録](docs/testing/issue-10-task-mode.md#v0314のリリース検証)を参照。

@@ -13,3 +13,4 @@ gemini_haptics_waveform_player	java.lang.Object	1	Ma-HapticsPlayer-Impl|Playing 
 gemini_haptics_answer_events	java.lang.Object	1	playing feedback for QueryAnswerStarted|playing feedback for QueryAnswered
 conversation_update_receiver	void	1	Not intercepting onMessage of method %s due to non-proto message type!
 conversation_update_behavior	void	0	SHOW_THREAD_WITH_PUNT
+gemini_task_switch_flag	*	*	45815656

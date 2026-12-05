@@ -15,7 +15,8 @@ bash scripts/prepare-apk-update.sh /path/to/recorded-old.apk /path/to/new.apk --
 - APKMirrorはMacとWindowsのスクリプト実行でHTTP 403を返したため、定期取得には [GoogleのAPKPure公開一覧](https://apkpure.net/google-app/com.google.android.googlequicksearchbox/versions) と [Geminiの公開一覧](https://apkpure.net/google-gemini/com.google.android.apps.bard/versions) を使う。配布サイト間で掲載時期とバリアントが異なる。候補は元APKの署名、ABI、最小Android、split要否で確定する。
 - Macの `bash scripts/install-apk-update-watch.sh` はログイン中のユーザーに毎日9:20のLaunchAgentを登録する。スクリプトと版別JSONのコピーは `~/Library/Application Support/GeminiPatch/ApkUpdateWatch` に置き、その下の `local/apk-updates/watch.log` に版とリンク、`watch-error.log` に取得エラーを残す。差分があるとmacOSに通知する。対応版の追加やNode.jsのインストール先変更後は登録し直す。
 - `prepare-apk-update.sh` は確認済みの旧版のSHA-256を照合する。新版はパッケージと署名を旧版に照合し、DexKitの候補差分とAPK情報を `local/apk-updates/<版とハッシュ>/REPORT.md` にまとめる。直接取得できるHTTPSのAPKと公開SHA-256がある場合は、新版のファイル名の代わりに `--download URL SHA256` を渡せる。
-- `--verify` は登録済みのAPKを既定設定でパッチし、既存の静的検証を実行する。Googleの分割版は完全なセットを揃えて `scripts/build-split-apks.sh` を使う。新しいフックの判断と、エミュレータでの起動・上書きの確認は下の完了条件に沿って行う。
+- Googleの対応版を追加するときはChat / Taskの表示フックも登録する。DexKitは `45815656` の参照から候補を出し、`--verify` はMorpheで表示パッチを選択して描画分岐とクローンのメディア共有用プロバイダーを検査する。分割版の起動には完全なsplitセットを使う。[フックの追跡方法](testing/issue-10-task-mode.md#次回のgoogle-apk更新時)
+- `--verify` は登録済みのAPKに既定パッチを適用し、静的検証を実行する。Google APKでは上記の切り替えパッチも選択する。新しいフックの判断と、エミュレータでの起動・上書きの確認は下の完了条件に沿って行う。
 
 ## 読み取り専用の探索
 

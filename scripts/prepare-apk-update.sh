@@ -127,20 +127,26 @@ if [[ $# -eq 1 ]]; then
   profile="$ROOT/docs/versions/$package/$version.json"
   require_file "$profile"
   recorded_base "$new_info" "$profile" || fail 'Candidate does not match the registered APK checksum'
-  if [[ "$app" == google && "$(jq -r '.requiresSplit' <<< "$new_info")" == true ]]; then
-    fail 'For split Google APKs, use scripts/build-split-apks.sh with the complete variant set'
-  fi
   (
     "$ROOT/scripts/compile-patches.sh"
     "$ROOT/scripts/check-hook-profiles.sh"
+    patch_args=(-p "$BUILD_DIR/gemini-patches.jar")
+    if [[ "$app" == google ]]; then patch_args+=(-e 'Show Chat / Task switch'); fi
     "$ROOT/scripts/patch-apk.sh" "$candidate" "$report/patched-unsigned.apk" "$report/result.json" \
-      -p "$BUILD_DIR/gemini-patches.jar"
+      "${patch_args[@]}"
     if [[ "$app" == google ]]; then
       "$ROOT/scripts/verify-apks.sh" "$candidate" "$report/patched-unsigned.apk"
+      classpath="$MORPHE:$BUILD_DIR/gemini-patches.jar"
+      "$KOTLINC" "$ROOT/scripts/kotlin/VerifyTaskModeSwitch.kt" -cp "$classpath" -d "$BUILD_DIR/VerifyTaskModeSwitch.jar"
+      "$JAVA" -cp "$BUILD_DIR/VerifyTaskModeSwitch.jar:$classpath" VerifyTaskModeSwitchKt \
+        "$candidate" "$report/patched-unsigned.apk"
     else
       "$ROOT/scripts/verify-clone-contract.sh" "$candidate" "$report/patched-unsigned.apk"
     fi
   ) > "$report/verify.log" 2>&1 || fail "Patch verification failed: $report/verify.log"
   printf '\n## Patch verification\n\nPatch and static checks passed. See [verify.log](verify.log).\n' >> "$report/REPORT.md"
+  if [[ "$(jq -r '.requiresSplit' <<< "$new_info")" == true ]]; then
+    printf '\nThis check covers the base APK. Use the complete split set for installation tests.\n' >> "$report/REPORT.md"
+  fi
   printf 'VERIFIED %s\n' "$report/patched-unsigned.apk"
 fi
