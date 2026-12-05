@@ -242,3 +242,10 @@ ProcessNameProbeがインストール済みAPKの実コードを呼び、初回/
 ## 2026-11-30 Google 17.78.15.sa.arm64
 
 Google の単体 APK `17.78.15.sa.arm64`（`301841543`）に対応した。DexKit の候補の照合方法、Satin Application への変更、Android 12 と 17 の上書き検証は [対応記録](docs/testing/google-17.78.15-sa.md) に記載。Mac の `~/Documents/GeminiPatch-177815-audit/` に元 APK、検証用 MPP、比較結果とログを保管した。
+
+## 2026-12-05 ビルド依存の更新と新版確認
+
+- Morphe Desktop 2.6.3（Patcher 2.8.2）、公式Morphe patches 2.5.0、Kotlin 2.5.0、R8/D8 9.5.34、DexKit 2.3.1に更新。FlatBuffersはDexKitの上流指定の23.5.26を使う。
+- Patcher 2.8.2で直接コンパイルすると、命令追加のオーバーロード解決が変わり、旧エンジンで実行時エラーになった。MPPのコンパイルとD8のクラスパスはPatcher 2.5.0のAPIに固定し、適用・静的検証には新しいDesktopを使う。旧Patcher 2.5.0でも既定のGoogle 13パッチ・Gemini 4パッチが適用できた。
+- DexKitのホストライブラリを再ビルドし、Google `17.78.15.sa.arm64` の12探索ルールを実行した。2.3.0との候補差分はない。検証ログはMacの `~/Documents/GeminiPatch-deps-20261205/local/` にある。
+- 次の候補はGoogle `17.80.18.ve.arm64`（`301844614`）と `17.80.18.sa.arm64`（`301844619`）のAndroid 11以上向けnodpi単体APK、Gemini `1.0.1029085851`（`361`）のXAPK。新版は配布情報を確認した段階。 [Google ve](https://www.apkmirror.com/apk/google-inc/google-search/google-app-17-80-18-release/google-app-17-80-18-ve-arm64-android-apk-download/) · [Google sa](https://www.apkmirror.com/apk/google-inc/google-search/google-app-17-80-18-release/google-app-17-80-18-sa-arm64-3-android-apk-download/) · [Gemini](https://apkpure.net/google-gemini/com.google.android.apps.bard/versions)
