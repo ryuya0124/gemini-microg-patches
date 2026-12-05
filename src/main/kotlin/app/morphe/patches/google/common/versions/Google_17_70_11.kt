@@ -66,7 +66,8 @@ val google177011 = AppVersionProfile(
         HookId.GEMINI_MANAGED_PROFILE_GATE to TargetSpec(
             className = "Laklg;", methodName = "b", methodDescriptor = "()Z",
             anchorStrings = listOf("#FCF: Managed profile check status : %s"),
-            expectedMatches = 1, description = "App-local Gemini managed-profile gate."
+            expectedMatches = 1, enabled = false,
+            description = "The managed-profile method is known, but this input has only a previously cloned verification APK. Verify a stock input before enabling this patch."
         ),
         HookId.GEMINI_TASK_HISTORY to TargetSpec(
             className = "Lapzn;", methodName = "g",

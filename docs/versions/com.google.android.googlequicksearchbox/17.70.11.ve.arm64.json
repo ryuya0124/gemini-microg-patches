@@ -86,8 +86,8 @@
       "expectedMatches": 1,
       "integers": {},
       "values": {},
-      "enabled": true,
-      "description": "App-local Gemini managed-profile gate."
+      "enabled": false,
+      "description": "The managed-profile method is known, but this input has only a previously cloned verification APK. Verify a stock input before enabling this patch."
     },
     "GEMINI_TASK_HISTORY": {
       "className": "Lapzn;",

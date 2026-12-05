@@ -21,7 +21,7 @@ import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
 val geminiTaskHistoryPatch = bytecodePatch(
     name = "Restore Task conversations in Gemini history",
     description = "Includes Task conversations from your Gemini account in the history drawer.",
-    default = false
+    default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox", hook = HookId.GEMINI_TASK_HISTORY))
     extendWith(java.util.function.Supplier {

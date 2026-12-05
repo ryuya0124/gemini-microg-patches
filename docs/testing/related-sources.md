@@ -30,3 +30,9 @@ Android 17では17.78.14.veと17.80.18.veの起動を確認。17.80.18.veのAPK�
 - UIフラグは「assistant.mobile.user」名前空間に限定する。数値IDの読取箇所と対象UIを候補版で照合し、各版のGEMINI_NATIVE_UIに記録する。プランや利用量を判定するフィールドは既存のアカウント側の判定を使う。
 - 位置情報は「LocationFetcher.fetchFreshLocation」と、直後のCurrentLocationRequestとListenableFutureから取得箇所を特定する。ステータスを保持する例外とそのフィールドも版別に確認する。
 - APK更新スクリプトの検証モードは、Google APKでは既定パッチに加えて上記のオプションを選択する。該当フックの登録が漏れるとCIで失敗する。
+
+## 0.3.15-dev.1の標準選択
+
+Chat / Task切り替え、Task履歴、モデル選択とメディアUI、位置情報フォールバック、管理プロファイル対策を、対象APKでは標準で選択する。MorpheにAPKのversionNameとversionCodeを両方登録した。17.70.11.veの900009対策は元APKでの検証が残っているため、その版の対象から外した。
+
+Morphe Desktop 2.6.3で元のベースAPKがあるGoogle 7版を、追加のパッチ選択なしで処理できた。17.70.11.veは保存済みAPKで900009対策を除く4機能を再確認した。Geminiランチャー361にはGoogle向けの機能が選ばれない。Android版Managerでの試験には、アカウント未登録のAndroid 12エミュレータを使用。

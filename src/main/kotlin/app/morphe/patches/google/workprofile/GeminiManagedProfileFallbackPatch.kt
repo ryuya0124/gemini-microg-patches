@@ -15,7 +15,7 @@ import com.android.tools.smali.dexlib2.iface.reference.StringReference
 val geminiManagedProfileFallbackPatch = bytecodePatch(
     name = "Resolve Gemini managed-profile error 900009",
     description = "Lets the Google app clone use the Gemini path for personal profiles when Gemini refuses the work profile.",
-    default = false
+    default = true
 ) {
     dependsOn(automaticCloneSetupPatch)
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox", hook = HookId.GEMINI_MANAGED_PROFILE_GATE))

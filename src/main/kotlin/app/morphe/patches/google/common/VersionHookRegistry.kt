@@ -103,12 +103,12 @@ object VersionHookRegistry {
         packageNames.map { packageName ->
             val versions = profiles.filter {
                 it.packageName == packageName && (hook == null || it.hooks[hook]?.enabled == true)
-            }.map { it.versionName }
+            }
             check(versions.isNotEmpty()) { "No verified versions for $packageName" }
             Compatibility(
                 packageName = packageName,
                 name = APP_NAMES.getValue(packageName),
-                targets = versions.distinct().map { AppTarget(version = it) },
+                targets = versions.map { AppTarget(version = it.versionName, versionCode = it.versionCode.toInt()) },
             )
         }.toTypedArray()
 

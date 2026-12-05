@@ -17,7 +17,7 @@ private const val NAMESPACE = "com.google.android.apps.search.assistant.mobile.u
 val geminiNativeUiPatch = bytecodePatch(
     name = "Restore Gemini controls and media UI",
     description = "Restores available model controls, drawer sections and generated media controls in Gemini.",
-    default = false
+    default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox", hook = HookId.GEMINI_NATIVE_UI))
     execute {

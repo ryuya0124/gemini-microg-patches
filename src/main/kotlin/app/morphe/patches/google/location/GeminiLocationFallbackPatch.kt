@@ -25,7 +25,7 @@ private const val STATUS = "Lcom/google/android/gms/common/api/Status;"
 val geminiLocationFallbackPatch = bytecodePatch(
     name = "Gemini location fallback",
     description = "Keeps chat usable when microG cannot provide location. Uses a recent Android network location if permitted.",
-    default = false
+    default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox", hook = HookId.GEMINI_LOCATION_FALLBACK))
     extendWith(java.util.function.Supplier {
