@@ -12,9 +12,10 @@ fun main(args: Array<String>) {
         check(profile.versionCode.all(Char::isDigit))
         check(profile.validation.isNotEmpty())
         if (profile.packageName == "com.google.android.googlequicksearchbox") {
-            check(profile.hooks[HookId.GEMINI_TASK_SWITCH]?.enabled == true) {
-                "Missing Chat / Task switch hook for ${profile.versionName}"
-            }
+            val required = listOf(HookId.GEMINI_TASK_SWITCH, HookId.GEMINI_TASK_HISTORY,
+                HookId.GEMINI_LOCATION_FALLBACK, HookId.GEMINI_NATIVE_UI, HookId.GEMINI_MANAGED_PROFILE_GATE)
+            val missing = required.filter { profile.hooks[it]?.enabled != true }
+            check(missing.isEmpty()) { "Missing Google hook profiles for ${profile.versionName}: $missing" }
         }
         check(VersionHookRegistry.findProfile(profile.packageName, profile.versionName + ".unverified") == null)
         check(runCatching { VersionHookRegistry.requireProfile(profile.packageName, "unknown") }.isFailure)

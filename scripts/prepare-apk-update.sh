@@ -131,7 +131,11 @@ if [[ $# -eq 1 ]]; then
     "$ROOT/scripts/compile-patches.sh"
     "$ROOT/scripts/check-hook-profiles.sh"
     patch_args=(-p "$BUILD_DIR/gemini-patches.jar")
-    if [[ "$app" == google ]]; then patch_args+=(-e 'Show Chat / Task switch'); fi
+    if [[ "$app" == google ]]; then
+      patch_args+=(-e 'Show Chat / Task switch' -e 'Restore Task conversations in Gemini history'
+        -e 'Restore Gemini controls and media UI' -e 'Gemini location fallback'
+        -e 'Resolve Gemini managed-profile error 900009')
+    fi
     "$ROOT/scripts/patch-apk.sh" "$candidate" "$report/patched-unsigned.apk" "$report/result.json" \
       "${patch_args[@]}"
     if [[ "$app" == google ]]; then
