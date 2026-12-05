@@ -1,6 +1,7 @@
 package app.morphe.patches.google.common.versions
 
 import app.morphe.patches.google.common.HookId
+import app.morphe.patches.google.common.TargetSpec
 import app.morphe.patches.google.conversation.conversationUpdateTarget
 
 private val previous = google177814.hooks
@@ -14,6 +15,11 @@ val google178018Ve = google177814.copy(
         "2026-12-05: 13 default patches and structural verification passed; API 31 and 37 reached Gemini sign-in"
     ),
     hooks = previous + mapOf(
+        HookId.GEMINI_TASK_SWITCH to TargetSpec(
+            className = "Lbfdr;", methodName = "aq", methodDescriptor = "()V",
+            fieldName = "i", fieldType = "Z", values = mapOf("controller" to "Lbfip;"),
+            description = "Select the native Chat / Task switch renderer without changing account availability."
+        ),
         HookId.CONVERSATION_UPDATE_WARNING to conversationUpdateTarget(
             "Latef;", "Lhtvi;", "Lgsyd;", "Lgsws;", "Lgvrn;",
             listOf("Lamst;"), warningFields = listOf("c", "d", "h")

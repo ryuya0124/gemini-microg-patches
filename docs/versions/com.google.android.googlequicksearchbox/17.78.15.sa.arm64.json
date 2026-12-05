@@ -12,6 +12,22 @@
     "2026-11-30: same-key update from 17.78.14.ve.arm64 reached Gemini sign-in on API 31 and 37"
   ],
   "hooks": {
+    "GEMINI_TASK_SWITCH": {
+      "className": "Lbmrd;",
+      "methodName": "af",
+      "methodDescriptor": "()V",
+      "fieldName": "j",
+      "fieldType": "Z",
+      "anchorStrings": [],
+      "methodSignatures": [],
+      "expectedMatches": null,
+      "integers": {},
+      "values": {
+        "controller": "Lbmvw;"
+      },
+      "enabled": true,
+      "description": "Select the native Chat / Task switch renderer without changing account availability."
+    },
     "CONVERSATION_UPDATE_WARNING": {
       "className": "Lbazc;",
       "methodName": "a",

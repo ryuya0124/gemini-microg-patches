@@ -20,6 +20,12 @@ val google177011 = AppVersionProfile(
         "2026-11-03: new signing key, user 150 reinstall succeeded; local feature-disabled path restored components; user then confirmed chat send/response. Force-stop/reboot not re-tested."
     ),
     hooks = mapOf(
+        HookId.GEMINI_TASK_SWITCH to TargetSpec(
+            className = "Lbdnk;", methodName = "P",
+            methodDescriptor = "()V", fieldName = "k", fieldType = "Z",
+            values = mapOf("controller" to "Lbdrx;"),
+            description = "Select native rendering for the Chat / Task switch."
+        ),
         HookId.CONVERSATION_UPDATE_WARNING to conversationUpdateTarget(
             "Latvf;", "Lheli;", "Lgdge;", "Lgdev;", "Lgfzn;",
             listOf("Laopg;", "Laory;")

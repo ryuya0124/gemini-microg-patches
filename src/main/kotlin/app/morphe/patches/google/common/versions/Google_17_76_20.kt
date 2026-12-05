@@ -20,6 +20,11 @@ val google177620 = google177217.copy(
         "Authenticated chat, Secure Folder and the conversation warning hook remain unverified for this version"
     ),
     hooks = previous + mapOf(
+        HookId.GEMINI_TASK_SWITCH to TargetSpec(
+            className = "Lbdng;", methodName = "V", methodDescriptor = "()V",
+            fieldName = "j", fieldType = "Z", values = mapOf("controller" to "Lbdrw;"),
+            description = "Select the native Chat / Task switch renderer without changing account availability."
+        ),
         HookId.CONVERSATION_UPDATE_WARNING to conversationUpdateTarget(
             "Lashm;", "Lhgrf;", "Lggct;", "Lggbk;", "Lgisw;",
             listOf("Lamlm;"), receiverMethod = "J"

@@ -21,6 +21,12 @@ val google175418 = AppVersionProfile(
         "MainActivity branches and appk.k single-instruction replacement verified"
     ),
     hooks = mapOf(
+        HookId.GEMINI_TASK_SWITCH to TargetSpec(
+            className = "Lazxz;", methodName = "onViewCreated",
+            methodDescriptor = "(Landroid/view/View;Landroid/os/Bundle;)V", fieldName = "d", fieldType = "Z",
+            values = mapOf("controller" to "Lbadl;", "layout" to "legacy"),
+            description = "Select native rendering for the Chat / Task switch."
+        ),
         HookId.CONVERSATION_UPDATE_WARNING to conversationUpdateTarget(
             "Lascj;", "Lgrhc;", "Lfrai;", "Lfqyy;", "Lftgt;",
             listOf("Lants;", "Lanvl;")

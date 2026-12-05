@@ -263,3 +263,7 @@ Google 17.80.18.sa.arm64も登録した。Android 12・17で新版Geminiのロ�
 ## 2026-12-05 会話の更新警告
 
 実機で会話中の警告が確認されたため #12 を再オープンした。17.78.14.veでは会話警告フックが適用されない版別定義の欠落があった。各Google対応版の受信箇所を登録し、日英の既知の更新警告を識別する共通処理を追加した。実機のGoogleを同じ版・同じ署名で上書き後、元の会話に入力欄が表示され、警告が出ないことを確認した。[検証記録](docs/testing/conversation-update.md)。
+
+## 2026-12-05 Chat / Task とメディア共有
+
+候補はMacの ~/Documents/GeminiPatch-task-switch にある。[Issue #10の検証](docs/testing/issue-10-task-mode.md)と[関連パッチの比較](docs/testing/related-sources.md)に、対応版、再現条件とエミュレータの確認範囲を記録。Task表示の検証用パッチはMorpheで手動選択する。実機のMicroG-REは7.4.0だった。公開版への反映前にTask利用可能なアカウントで表示と切り替えを確認する。

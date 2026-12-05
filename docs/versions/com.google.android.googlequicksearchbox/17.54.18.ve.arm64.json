@@ -13,6 +13,23 @@
     "MainActivity branches and appk.k single-instruction replacement verified"
   ],
   "hooks": {
+    "GEMINI_TASK_SWITCH": {
+      "className": "Lazxz;",
+      "methodName": "onViewCreated",
+      "methodDescriptor": "(Landroid/view/View;Landroid/os/Bundle;)V",
+      "fieldName": "d",
+      "fieldType": "Z",
+      "anchorStrings": [],
+      "methodSignatures": [],
+      "expectedMatches": null,
+      "integers": {},
+      "values": {
+        "controller": "Lbadl;",
+        "layout": "legacy"
+      },
+      "enabled": true,
+      "description": "Select native rendering for the Chat / Task switch."
+    },
     "CONVERSATION_UPDATE_WARNING": {
       "className": "Lascj;",
       "methodName": "a",

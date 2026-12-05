@@ -34,6 +34,7 @@ enum class HookId(val displayName: String) {
     MAIN_PROCESS_CHECK("アカウントストアのプロセス判定"),
     PACKAGE_CLONE_REDIRECT("クローンパッケージ参照"),
     CONVERSATION_UPDATE_WARNING("会話の更新要求警告"),
+    GEMINI_TASK_SWITCH("Chat / Task切り替えの表示"),
     GEMINI_HAPTICS("Geminiの触覚フィードバック"),
     GEMINI_HAPTICS_VIBRATOR("Geminiの波形振動"),
     GEMINI_HAPTICS_COMPOSE("GeminiのCompose設定"),

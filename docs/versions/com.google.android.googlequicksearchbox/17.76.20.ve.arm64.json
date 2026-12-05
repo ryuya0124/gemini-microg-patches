@@ -14,6 +14,22 @@
     "Authenticated chat, Secure Folder and the conversation warning hook remain unverified for this version"
   ],
   "hooks": {
+    "GEMINI_TASK_SWITCH": {
+      "className": "Lbdng;",
+      "methodName": "V",
+      "methodDescriptor": "()V",
+      "fieldName": "j",
+      "fieldType": "Z",
+      "anchorStrings": [],
+      "methodSignatures": [],
+      "expectedMatches": null,
+      "integers": {},
+      "values": {
+        "controller": "Lbdrw;"
+      },
+      "enabled": true,
+      "description": "Select the native Chat / Task switch renderer without changing account availability."
+    },
     "CONVERSATION_UPDATE_WARNING": {
       "className": "Lashm;",
       "methodName": "J",

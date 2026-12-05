@@ -13,6 +13,22 @@
     "2026-11-26: both emulators reached Gemini sign-in; authenticated chat and Samsung Secure Folder remain unverified"
   ],
   "hooks": {
+    "GEMINI_TASK_SWITCH": {
+      "className": "Lbeos;",
+      "methodName": "af",
+      "methodDescriptor": "()V",
+      "fieldName": "j",
+      "fieldType": "Z",
+      "anchorStrings": [],
+      "methodSignatures": [],
+      "expectedMatches": null,
+      "integers": {},
+      "values": {
+        "controller": "Lbetl;"
+      },
+      "enabled": true,
+      "description": "Select the native Chat / Task switch renderer without changing account availability."
+    },
     "CONVERSATION_UPDATE_WARNING": {
       "className": "Lasyr;",
       "methodName": "a",

@@ -14,6 +14,22 @@
     "2026-11-12: actual APK first-call/cached/seeded process-name paths verified; old widget receiver DI crash reproduced and fixed"
   ],
   "hooks": {
+    "GEMINI_TASK_SWITCH": {
+      "className": "Lbean;",
+      "methodName": "P",
+      "methodDescriptor": "()V",
+      "fieldName": "k",
+      "fieldType": "Z",
+      "anchorStrings": [],
+      "methodSignatures": [],
+      "expectedMatches": null,
+      "integers": {},
+      "values": {
+        "controller": "Lbees;"
+      },
+      "enabled": true,
+      "description": "Select native rendering for the Chat / Task switch."
+    },
     "CONVERSATION_UPDATE_WARNING": {
       "className": "Latze;",
       "methodName": "a",

@@ -22,6 +22,12 @@ val google177217 = AppVersionProfile(
         "2026-11-12: actual APK first-call/cached/seeded process-name paths verified; old widget receiver DI crash reproduced and fixed"
     ),
     hooks = mapOf(
+        HookId.GEMINI_TASK_SWITCH to TargetSpec(
+            className = "Lbean;", methodName = "P",
+            methodDescriptor = "()V", fieldName = "k", fieldType = "Z",
+            values = mapOf("controller" to "Lbees;"),
+            description = "Select native rendering for the Chat / Task switch."
+        ),
         HookId.CONVERSATION_UPDATE_WARNING to conversationUpdateTarget(
             "Latze;", "Lhggx;", "Lgffq;", "Lgfeh;", "Lghto;",
             listOf("Laopx;", "Laoss;")
