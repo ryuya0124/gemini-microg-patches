@@ -36,3 +36,7 @@ Android 17では17.78.14.veと17.80.18.veの起動を確認。17.80.18.veのAPK�
 Chat / Task切り替え、Task履歴、モデル選択とメディアUI、位置情報フォールバック、管理プロファイル対策を、対象APKでは標準で選択する。MorpheにAPKのversionNameとversionCodeを両方登録した。17.70.11.veの900009対策は元APKでの検証が残っているため、その版の対象から外した。
 
 Morphe Desktop 2.6.3で元のベースAPKがあるGoogle 7版を、追加のパッチ選択なしで処理できた。17.70.11.veは保存済みAPKで900009対策を除く4機能を再確認した。Geminiランチャー361にはGoogle向けの機能が選ばれない。Android 12エミュレータのManager 2.10.2と2.11.0-dev.1でGoogle 17.80.18.veに標準の18パッチを適用できた。2.11.0-dev.1ではGemini 361の標準4パッチも適用した。[ManagerとDesktopのメモリ検証](morphe-manager-memory.md)
+
+## v0.3.15の実機確認
+
+2026-12-05、Galaxy S26 UltraのSecure Folderで、Issue #10と同じGoogle 17.78.14.ve.arm64とGemini 1.0.1009090390に0.3.15-dev.1を上書きした。実機でChat / Task切り替えと思考量の設定が表示された。Taskの送信・応答は未確認。正式版v0.3.15は同じパッチを収録する。
