@@ -39,6 +39,7 @@ enum class HookId(val displayName: String) {
     GEMINI_TASK_SWITCH("Chat / Task切り替えの表示"),
     GEMINI_TASK_HISTORY("GeminiのTask会話履歴"),
     GEMINI_MANAGED_PROFILE_GATE("Geminiの管理プロファイル判定"),
+    GEMINI_ASSISTANT_ACTIVATION("Geminiアシスタントオーバーレイの起動判定"),
     GEMINI_LOCATION_FALLBACK("Geminiの位置情報取得フォールバック"),
     GEMINI_NATIVE_UI("Geminiのモデル選択、ナビゲーションとメディアUI"),
     GEMINI_HAPTICS("Geminiの触覚フィードバック"),

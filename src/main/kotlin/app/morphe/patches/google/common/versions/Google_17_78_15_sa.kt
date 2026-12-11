@@ -13,7 +13,8 @@ val google177815Sa = google177814.copy(
     validation = listOf(
         "2026-11-30: Google-signed arm64 nodpi APK, minSdk 30; DexKit candidates checked against DEX",
         "2026-11-30: 13 default patches applied; DEX and manifest verification passed",
-        "2026-11-30: same-key update from 17.78.14.ve.arm64 reached Gemini sign-in on API 31 and 37"
+        "2026-11-30: same-key update from 17.78.14.ve.arm64 reached Gemini sign-in on API 31 and 37",
+        "2026-12-11: Enable assistant overlay applied; the same force-enable at runtime opened the Gemini overlay on an Android 13 head unit"
     ),
     hooks = previous + mapOf(
         HookId.GEMINI_LOCATION_FALLBACK to TargetSpec(
@@ -64,6 +65,13 @@ val google177815Sa = google177814.copy(
             className = "Laqab;", methodName = "b", methodDescriptor = "()Z",
             anchorStrings = listOf("#FCF: Managed profile check status : %s"),
             expectedMatches = 1, description = "App-local Gemini managed-profile gate."
+        ),
+        HookId.GEMINI_ASSISTANT_ACTIVATION to TargetSpec(
+            className = "Laqcx;", methodName = "invokeSuspend",
+            methodDescriptor = "(Ljava/lang/Object;)Ljava/lang/Object;", fieldName = "d", fieldType = "Z",
+            anchorStrings = listOf("#FCF MA:Tng is force enabled"),
+            expectedMatches = 1, values = mapOf("checkerClass" to "Laqcy;"),
+            description = "TngMaStatusChecker force-enabled read; otherwise account Phenotype flags decide."
         ),
         HookId.GEMINI_TASK_HISTORY to TargetSpec(
             className = "Lawql;", methodName = "g",
