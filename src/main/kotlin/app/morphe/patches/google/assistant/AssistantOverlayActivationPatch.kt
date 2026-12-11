@@ -23,7 +23,7 @@ val assistantOverlayActivationPatch = bytecodePatch(
     name = "Enable assistant overlay",
     description = "Lets Gemini open as the device assistant overlay when the Google app clone is the default " +
         "assistant app. microG does not provide the account flags that normally enable it.",
-    default = false
+    default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility(
         "com.google.android.googlequicksearchbox", hook = HookId.GEMINI_ASSISTANT_ACTIVATION
