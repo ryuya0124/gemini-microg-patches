@@ -34,16 +34,13 @@ while IFS=$'\t' read -r version before after; do
   params=$(jq -er '.hooks | .GEMINI_ASSISTANT_ACTIVATION as $a | .GEMINI_MODEL_POLICY as $m |
     [$a.className, $a.values.checkerClass, $m.className, $m.values.policy, $m.values.incomingCatalog, $m.values.incomingAdvanced] | @sh' "$profile")
   case "$version" in
-    17.54.*) clock=b; companion=d; policy=C ;;
-    17.70.*|17.72.*) clock=b; companion=c; policy=D ;;
+    17.72.*) clock=b; companion=c; policy=D ;;
     17.76.*|17.78.*|17.80.*) clock=c; companion=d; policy=D ;;
     17.82.*) clock=c; companion=d; policy=C ;;
     *) fail "Check fixture fields for $version" ;;
   esac
   # Protobuf element type of the stored model catalog. Recheck the field e schema for new APKs.
   case "$version" in
-    17.54.18.ve.arm64) row='Lfryq;' ;;
-    17.70.11.ve.arm64) row='Lgekl;' ;;
     17.72.17.ve.arm64) row='Lggkd;' ;;
     17.76.20.ve.arm64) row='Lghht;' ;;
     17.78.14.ve.arm64) row='Lglfc;' ;;

@@ -1,6 +1,5 @@
 package app.morphe.patches.google.common
 
-import app.morphe.patches.google.common.versions.google177011
 import app.morphe.patches.google.common.versions.gemini10995038376
 import app.morphe.patches.google.common.versions.gemini101009090390
 import app.morphe.patches.google.common.versions.gemini101029085851
@@ -17,7 +16,6 @@ import app.morphe.patches.google.common.versions.google178219Ve
 import app.morphe.patcher.PackageMetadata
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
-import app.morphe.patches.google.common.versions.google175418
 import app.morphe.patches.google.common.versions.gemini10958859967
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
@@ -91,7 +89,7 @@ data class AppVersionProfile(
 object VersionHookRegistry {
     // Add a new version file and register it here. Never widen a verified version to .*.
     val profiles: List<AppVersionProfile> = listOf(
-        google175418, google177011, google177217, google177620, google177814, google177815Sa, google178018Ve, google178018Sa,
+        google177217, google177620, google177814, google177815Sa, google178018Ve, google178018Sa,
         google178019Ve, google178215Ve, google178215Sa, google178219Ve,
         gemini10958859967, gemini10995038376, gemini101009090390, gemini101029085851
     )

@@ -28,3 +28,7 @@ APK 内の起動判定とモデル一覧の保存処理を Android ランタイ�
 2. 対象の版に assistantOverlayTarget を登録する。sa と ve は個別に照合する。scripts/check-hook-profiles.sh --write で JSON を更新する。
 3. 利用条件の保存処理で時計、状態保持オブジェクト、応答中の利用条件フィールドを確認する。保存先メッセージの dynamicMethod でフィールド e に対応する要素クラスを調べ、テスト用の版別設定に追加する。
 4. 上記の試験に加え、既定のアシスタントを選べる端末でショートカットからの起動を確認する。
+
+## 次版の対応範囲
+
+最終構成では Google 17.54.18.ve と 17.70.11.ve を外した。Morphe の適用対象は両方とも 0 件。残る 10 版は既定設定で「Enable assistant overlay」と「Restore Gemini controls and media UI」の両方を含むことを確認した。Gemini ランチャーの 4 版は変更していない。
