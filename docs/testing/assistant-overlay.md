@@ -38,3 +38,12 @@ APK 内の起動判定とモデル一覧の保存処理を Android ランタイ�
 Google 17.82.19.ve.arm64 の同じ署名・同じ自動更新防止設定の APK を比較した。変更点は Enable assistant overlay の追加だけ。Galaxy の Android ランタイム上で、同じ合成入力を使って両 APK の起動判定を実行した。無効の入力は変更前にアカウント判定に進み、変更後は有効を返した。元から有効な入力は両方で有効だった。
 
 セキュアフォルダへの上書き後にランチャーから Gemini の MainActivity が開いた。端末の VoiceInteractionManager が対応ユーザーに挙げたのは通常領域だけで、既定のアシスタントは公式版のまま。セキュアフォルダのクローンを直接指定した ASSIST と VOICE_ASSIST は Google 検索を開き、VOICE_COMMAND でもオーバーレイ表示を確認できなかった。通常領域でクローンを既定にした場合の表示確認は残る。
+
+## ログイン済みエミュレーターでの表示確認（2026-12-12）
+
+v0.3.21 の公開 MPP を Google 17.82.19.ve.arm64 に既定設定で適用し、Gemini 1.0.1029085851 と組み合わせた。Android 12（API 31）と Android 17（API 37）でそれぞれ Google (Morphe) を既定のアシスタントに設定。音声対話サービスの接続先がクローンであることを確認した。
+
+- microG RE 7.5.0 で Google アカウントを追加した直後は双方とも接続エラー (4)。ログに RESTRICTED_CLIENT が出た。Android 17 では Google アプリの再起動だけでは解消しなかった。
+- microG RE を 7.6.1 に上書きし、同じアカウントで初期設定を完了した。Android 12 はテスト端末上で GET_ACCOUNTS と EXTENDED_ACCESS を個別に許可した。
+- Android の画面設定を開き、adb shell input keyevent KEYCODE_ASSIST を実行した。両方で設定画面を背景に FloatyActivity の「Ask Gemini」が表示され、再度呼び出しても表示された。Android 12 の録音許可は戻る操作で閉じた。
+- 7.6.0 は試験していない。特定版を最低要件とはみなさない。音声認識やチャット送信は試験の対象外。
