@@ -22,6 +22,7 @@ val google178019Ve = google178018Ve.copy(
                 "exception" to "Ldtwf;"
             )
         ),
+        HookId.GEMINI_ASSISTANT_ACTIVATION to assistantOverlayTarget("Lajbv;", "Lajbw;"),
         HookId.GEMINI_MODEL_POLICY to modelPolicyTarget(
             "Lakcq;", "Lakbb;->s:Lguys;", "Lakbb;->e:Lhidf;",
             "Lguie;->o:Lhidf;", "Lguie;->i:Z"

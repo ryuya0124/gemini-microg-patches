@@ -15,6 +15,10 @@ fun main(args: Array<String>) {
             val required = listOf(HookId.GEMINI_TASK_SWITCH, HookId.GEMINI_TASK_HISTORY,
                 HookId.GEMINI_LOCATION_FALLBACK, HookId.GEMINI_NATIVE_UI, HookId.GEMINI_MANAGED_PROFILE_GATE)
             check(profile.hooks[HookId.GEMINI_MODEL_POLICY]?.enabled == true)
+            val overlay = profile.hooks[HookId.GEMINI_ASSISTANT_ACTIVATION]
+            check(overlay?.enabled == true && !overlay.className.isNullOrBlank() && overlay.className != overlay.value("checkerClass")) {
+                "Missing assistant activation target for ${profile.versionName}"
+            }
             val missing = required.filterNot(profile.hooks::containsKey)
             check(missing.isEmpty()) { "Missing Google hook profiles for ${profile.versionName}: $missing" }
         }

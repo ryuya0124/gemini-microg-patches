@@ -302,3 +302,7 @@ Google 17.82.15.sa.arm64（301847841）の単体APKに対応した。APKMirror�
 
 - 77b9d86 の検証版を Google 17.82.19.ve.arm64 に適用し、従来の Play ストア更新停止設定を維持。Android 17 エミュレーターで利用条件が省略されたときの鍵と Upgrade の判定を再検証し、Galaxy のセキュアフォルダに上書きした。Gemini と microG は変更していない。
 - [Issue #13 に返信済み](https://github.com/ryuya0124/gemini-microg-patches/issues/13#issuecomment-7648101311)。未公開。実機の Pro アカウントでモデル一覧更新後の鍵表示とタップ時の案内を確認し、送信後の Auto 復帰と同じ原因かを切り分けるまで開いたままにする。[再現条件と検証手順](docs/testing/issue-13-model-policy.md)
+
+## 2026-12-12 PR #14
+
+MrEAlderson さんのコミットを保持してマージし、Google 各版のアシスタント起動判定を登録。17.82.15.sa で ve のクラス名を引き継がないようにした。Android 12 と 17 の比較手順と確認範囲は [アシスタントとモデル利用条件のテスト](docs/testing/assistant-overlay.md) を参照。

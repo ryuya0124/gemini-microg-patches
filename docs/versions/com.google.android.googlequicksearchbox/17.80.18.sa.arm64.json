@@ -30,6 +30,24 @@
       "enabled": true,
       "description": "Recover only when the fresh location API is unavailable."
     },
+    "GEMINI_ASSISTANT_ACTIVATION": {
+      "className": "Lakvw;",
+      "methodName": "invokeSuspend",
+      "methodDescriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+      "fieldName": "d",
+      "fieldType": "Z",
+      "anchorStrings": [
+        "#FCF MA:Tng is force enabled"
+      ],
+      "methodSignatures": [],
+      "expectedMatches": 1,
+      "integers": {},
+      "values": {
+        "checkerClass": "Lakvx;"
+      },
+      "enabled": true,
+      "description": "TngMaStatusChecker force-enabled read for the Android assistant overlay."
+    },
     "GEMINI_MODEL_POLICY": {
       "className": "Lalwv;",
       "methodName": "invokeSuspend",

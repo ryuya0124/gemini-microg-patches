@@ -6,6 +6,7 @@ import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patches.google.common.HookId
 import app.morphe.patches.google.common.VersionHookRegistry
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.OffsetInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -32,8 +33,7 @@ val assistantOverlayActivationPatch = bytecodePatch(
         val spec = VersionHookRegistry.target(HookId.GEMINI_ASSISTANT_ACTIVATION, packageMetadata)
         val anchor = spec.anchorStrings.single()
         val checker = spec.value("checkerClass")
-        val clazz = classDefByStrings(anchor).single()
-        check(clazz.type == spec.className) { "Unsupported assistant activation class: ${clazz.type}" }
+        val clazz = classDefBy(requireNotNull(spec.className))
         val method = mutableClassDefBy(clazz).methods.single { spec.matches(it) && it.implementation != null }
         val instructions = method.instructions.toList()
         val anchorIndex = instructions.indices.single {
@@ -47,13 +47,17 @@ val assistantOverlayActivationPatch = bytecodePatch(
         check(reads.size == spec.expectedMatches) { "Expected one force-enabled read; found ${reads.size}" }
         val read = reads.single()
         val register = (instructions[read] as OneRegisterInstruction).registerA
-        val branchIndex = (read + 1 until anchorIndex).first { instructions[it].opcode.name.startsWith("if-") }
+        // Every verified APK sets a different register to 1 before branching around the log.
+        val init = instructions[read + 1]
+        val branchIndex = read + 2
         val branch = instructions[branchIndex]
-        check(branch.opcode == Opcode.IF_EQZ && (branch as OneRegisterInstruction).registerA == register &&
-            (read + 1 until branchIndex).none { (instructions[it] as? OneRegisterInstruction)?.registerA == register }) {
-            "The force-enabled read must guard the force-enabled branch"
+        check(init.opcode == Opcode.CONST_4 && (init as OneRegisterInstruction).registerA != register &&
+            branch.opcode == Opcode.IF_EQZ && (branch as OneRegisterInstruction).registerA == register &&
+            branchIndex < anchorIndex && instructions[anchorIndex + 2].opcode in setOf(Opcode.GOTO, Opcode.RETURN_OBJECT) &&
+            (branch as OffsetInstruction).codeOffset ==
+                instructions.subList(branchIndex, anchorIndex + 3).sumOf { it.codeUnits }) {
+            "Assistant flag must branch past the force-enabled block"
         }
-        check(read < anchorIndex) { "The force-enabled log must follow the guarded read" }
         // Same width as iget-boolean, preserving all code offsets and branch targets.
         method.replaceInstruction(read, "const/16 v$register, 0x1")
         VersionHookRegistry.logHook(HookId.GEMINI_ASSISTANT_ACTIVATION, "profile", "Assistant overlay force-enabled")

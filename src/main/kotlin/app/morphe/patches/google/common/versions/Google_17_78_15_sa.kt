@@ -27,6 +27,7 @@ val google177815Sa = google177814.copy(
             ),
             description = "Recover only when the fresh location API is unavailable."
         ),
+        HookId.GEMINI_ASSISTANT_ACTIVATION to assistantOverlayTarget("Laqcx;", "Laqcy;"),
         HookId.GEMINI_MODEL_POLICY to modelPolicyTarget(
             "Lasau;", "Larzf;->s:Lhbvb;", "Larzf;->e:Lhpnt;",
             "Lhbey;->o:Lhpnt;", "Lhbey;->i:Z"
@@ -69,13 +70,6 @@ val google177815Sa = google177814.copy(
             className = "Laqab;", methodName = "b", methodDescriptor = "()Z",
             anchorStrings = listOf("#FCF: Managed profile check status : %s"),
             expectedMatches = 1, description = "App-local Gemini managed-profile gate."
-        ),
-        HookId.GEMINI_ASSISTANT_ACTIVATION to TargetSpec(
-            className = "Laqcx;", methodName = "invokeSuspend",
-            methodDescriptor = "(Ljava/lang/Object;)Ljava/lang/Object;", fieldName = "d", fieldType = "Z",
-            anchorStrings = listOf("#FCF MA:Tng is force enabled"),
-            expectedMatches = 1, values = mapOf("checkerClass" to "Laqcy;"),
-            description = "TngMaStatusChecker force-enabled read; otherwise account Phenotype flags decide."
         ),
         HookId.GEMINI_TASK_HISTORY to TargetSpec(
             className = "Lawql;", methodName = "g",

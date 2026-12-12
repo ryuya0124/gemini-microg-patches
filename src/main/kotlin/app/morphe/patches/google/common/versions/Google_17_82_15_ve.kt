@@ -18,9 +18,6 @@ val google178215Ve = google178019Ve.copy(
         "2026-12-11: Enable assistant overlay applied and checked statically; not run on a device"
     ),
     hooks = previous + mapOf(
-        HookId.GEMINI_ASSISTANT_ACTIVATION to google177815Sa.hooks.getValue(HookId.GEMINI_ASSISTANT_ACTIVATION).copy(
-            className = "Lajbt;", values = mapOf("checkerClass" to "Lajbu;")
-        ),
         HookId.GEMINI_LOCATION_FALLBACK to previous.getValue(HookId.GEMINI_LOCATION_FALLBACK).copy(
             className = "Lammo;",
             methodName = "c",
@@ -30,6 +27,7 @@ val google178215Ve = google178019Ve.copy(
                 "exception" to "Ldyvd;"
             )
         ),
+        HookId.GEMINI_ASSISTANT_ACTIVATION to assistantOverlayTarget("Lajbt;", "Lajbu;"),
         HookId.GEMINI_MODEL_POLICY to modelPolicyTarget(
             "Lakcg;", "Lakar;->r:Lhahq;", "Lakar;->e:Lhnrh;",
             "Lgzqw;->o:Lhnrh;", "Lgzqw;->i:Z"

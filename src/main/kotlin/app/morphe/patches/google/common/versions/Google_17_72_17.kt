@@ -32,6 +32,7 @@ val google177217 = AppVersionProfile(
             ),
             description = "Recover only when the fresh location API is unavailable."
         ),
+        HookId.GEMINI_ASSISTANT_ACTIVATION to assistantOverlayTarget("Lakor;", "Lakos;"),
         HookId.GEMINI_MODEL_POLICY to modelPolicyTarget(
             "Lamgw;", "Lamfq;->s:Lggll;", "Lamfq;->e:Lgtqj;",
             "Lgfvr;->o:Lgtqj;", "Lgfvr;->i:Z"

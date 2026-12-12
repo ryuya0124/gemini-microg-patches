@@ -35,6 +35,7 @@ val google177814 = google177620.copy(
             ),
             description = "Recover only when the fresh location API is unavailable."
         ),
+        HookId.GEMINI_ASSISTANT_ACTIVATION to assistantOverlayTarget("Laizl;", "Laizm;"),
         HookId.GEMINI_MODEL_POLICY to modelPolicyTarget(
             "Lakdm;", "Lakbw;->s:Lglgk;", "Lakbw;->e:Lgyjk;",
             "Lgkqe;->o:Lgyjk;", "Lgkqe;->i:Z"
