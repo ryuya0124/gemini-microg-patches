@@ -6,7 +6,7 @@ Gemini is a launcher. Its native assistant/chat implementation is in the **Googl
 
 ## Input versions and variants
 
-The latest supported pair is **Google 17.82.15.ve.arm64** and **Gemini 1.0.1029085851**. For Android 12, use the Google standalone APK for Android 11+ and the Gemini APK for Android 9+. [Exact supported versions and codes](versions/README.md)
+The latest supported pair is **Google 17.82.19.ve.arm64 (standalone APK)** and **Gemini 1.0.1029085851**. For Android 12, use the Google standalone APK for Android 11+ and the Gemini APK for Android 9+. [Exact supported versions and codes](versions/README.md)
 
 | Component | Current local build input / tested version | Minimum Android |
 | --- | --- | --- |
@@ -25,6 +25,8 @@ No root operation or de-Googled ROM is required by the install procedure. The Is
 The `17.78.14.ve.arm64` nodpi APK also reached Gemini sign-in on API 31 with the `1.0.995038376` API 29 launcher and on API 37 with the `1.0.1009090390` API 32 launcher. The standalone Google APK needs no split. [Haptic feedback and update verification](testing/haptic-feedback.md)
 
 `17.78.15.sa.arm64` was tested as an update from `17.78.14.ve.arm64` on both emulator configurations above. [Verification and exact input](testing/google-17.78.15-sa.md)
+
+The Google 17.82.19.ve.arm64 standalone APK requires Android 11 or later. [Download and variant details](testing/apps-2026-12-12.md)
 
 The Google 17.82.15.ve.arm64 standalone APK requires Android 11 or later. The recorded arm64/mdpi split bundle requires Android 12L or later. Gemini 1.0.1029085851 has recorded API 28 and 32 bases. [Downloads and variant details](testing/apps-2026-12-10.md)
 
