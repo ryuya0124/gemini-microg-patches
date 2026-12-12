@@ -14,9 +14,13 @@ val google178215Ve = google178019Ve.copy(
     ),
     validation = listOf(
         "2026-12-10: Google-signed arm64-v8a standalone APK (API 30) and base + mdpi split (API 32); all 15 original DEX files match",
-        "2026-12-10: 18 default patches and static checks passed; Android 12 upgrade and Android 17 split build reached Gemini sign-in"
+        "2026-12-10: 18 default patches and static checks passed; Android 12 upgrade and Android 17 split build reached Gemini sign-in",
+        "2026-12-11: Enable assistant overlay applied and checked statically; not run on a device"
     ),
     hooks = previous + mapOf(
+        HookId.GEMINI_ASSISTANT_ACTIVATION to google177815Sa.hooks.getValue(HookId.GEMINI_ASSISTANT_ACTIVATION).copy(
+            className = "Lajbt;", values = mapOf("checkerClass" to "Lajbu;")
+        ),
         HookId.GEMINI_LOCATION_FALLBACK to previous.getValue(HookId.GEMINI_LOCATION_FALLBACK).copy(
             className = "Lammo;",
             methodName = "c",
