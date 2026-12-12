@@ -12,7 +12,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 /** Request microG account access when installed outside the ADB helper. */
 val microgRuntimePermissionsPatch = bytecodePatch(
     name = "MicroG Account Permissions",
-    description = "Explains microG account permissions before requesting them and respects Not now.",
+    description = "Explains account permissions and checks GitHub for stable microG RE updates once a day.",
     default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox"))

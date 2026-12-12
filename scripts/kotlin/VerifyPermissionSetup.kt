@@ -26,6 +26,13 @@ fun main(args: Array<String>) {
     }
     val helper = "Lapp/geminipatch/extension/MicrogPermissions;"
     val dialog = helper.dropLast(1) + "\$PermissionDialog;"
+    val updates = "Lapp/geminipatch/extension/MicrogUpdates;"
+    val updateDialog = updates.dropLast(1) + "\$UpdateDialog;"
+    check(classes.getValue(updateDialog).superclass == "Landroid/app/DialogFragment;")
+    check(classes.getValue(helper).methods.single { it.name == "onCreate" }.implementation!!.instructions.any {
+        val ref = (it as? ReferenceInstruction)?.reference as? MethodReference
+        ref?.definingClass == updates && ref.name == "check"
+    }) { "Missing microG update check" }
     check(classes.containsKey(helper) && classes.containsKey(dialog)) { "Permission runtime not merged into APK" }
     check(classes.getValue(dialog).superclass == "Landroid/app/DialogFragment;")
     val method = classes.getValue(requireNotNull(spec.className)).methods.single { spec.matches(it) }
@@ -46,7 +53,7 @@ fun main(args: Array<String>) {
         ref?.name == "requestPermissions"
     }) { "Old unexplained startup request remains" }
     val strings = mutableSetOf<String>()
-    for (type in listOf(helper, dialog)) for (runtime in classes.getValue(type).methods) {
+    for (type in listOf(helper, dialog, updates, updateDialog)) for (runtime in classes.getValue(type).methods) {
         val impl = runtime.implementation ?: continue
         for (instruction in impl.instructions) {
             val registers = when (instruction) {

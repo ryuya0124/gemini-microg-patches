@@ -16,7 +16,7 @@ The latest supported pair is **Google 17.82.19.ve.arm64 (standalone APK)** and *
 | Google app, newer monolithic nodpi variant | `17.78.14.ve.arm64` / `301841514` ([Android 11+ download](https://www.apkmirror.com/apk/google-inc/google-search/google-app-17-78-14-release/google-app-17-78-14-ve-arm64-android-apk-download/)) | API 30 |
 | Google app, standalone `sa` nodpi variant | `17.78.15.sa.arm64` / `301841543` ([Android 11+ download](https://www.apkmirror.com/apk/google-inc/google-search/google-app-17-78-15-release/google-app-17-78-15-sa-arm64-2-android-apk-download/)) | API 30 |
 | Gemini launcher, arm64/arm variant | Same version; [Android 10+ download](https://www.apkmirror.com/apk/google-inc/google-gemini/google-gemini-1-0-995038376-release/google-gemini-1-0-995038376-3-android-apk-download/) | API 29 |
-| microG RE | `7.3.0`, package `app.revanced.android.gms`, previously verified on the Samsung device | Check microG's own requirements |
+| microG RE | [Latest stable](https://github.com/MorpheApp/MicroG-RE/releases/latest), package `app.revanced.android.gms` | Check microG's own requirements |
 
 The historical API 32 build inputs in the table require Android 12L or later. On Android 12, pick the API 30 and API 28 variants of the latest supported pair above, or the API 30 and API 29 variants of the earlier pair in the table.
 
@@ -61,7 +61,11 @@ Never enable these historical experiments:
 
 They previously broke synchronization or token acquisition. They are disabled by default, and the patcher now rejects them before modifying DEX. “Select every patch” is not a supported configuration.
 
-The GmsCore redirect targets `app.revanced.android.gms`. The old title containing `7.0.0` was historical wording, not a hard version check; the title was clarified. The known working microG version is 7.3.0. Please provide the exact version rather than the ambiguous spelling “7.30”.
+The GmsCore redirect targets `app.revanced.android.gms`. Use the latest stable microG RE in the same profile as Gemini.
+
+In builds with the update check, the default **MicroG Account Permissions** patch checks the public GitHub Releases API for MorpheApp/MicroG-RE in the background when Gemini starts. It caches a successful response for 24 hours. If the check fails, Gemini can still open and the next attempt waits at least an hour. The request does not include your Google account or installed version. GitHub receives the normal network request, including your IP address.
+
+If a newer stable release is available, **View update** opens the official release page. **Not now** dismisses that version. No APK is downloaded or installed automatically. If the account permission dialog is open, the update prompt waits until a later launch.
 
 ## Initial account permissions
 
