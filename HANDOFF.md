@@ -297,3 +297,8 @@ Google 17.82.15.sa.arm64（301847841）の単体APKに対応した。APKMirror�
 17.82.15.sa対応のv0.3.19をGitHub・Forgejoに公開。公開MPPのSHA-256は `08b43293dedcccf92eac854c6de0e69d1961f5a41bf3dc36604ef2022f31f41a`。GitLabは公開直後にv0.3.18だった。
 
 [Issue #13の再現条件と回帰テスト](docs/testing/issue-13-model-policy.md)を記録。修正候補は `fix/model-policy-refresh` で検証。v0.3.19には含まない。Macの `local/issue13b/` に検証ログと評価用MPPを保管した。実機更新・Issue返信は行っていない。報告者のライブ応答の確認が残る。
+
+## 2026-12-12 Issue #13 の実機検証版
+
+- 77b9d86 の検証版を Google 17.82.19.ve.arm64 に適用し、従来の Play ストア更新停止設定を維持。Android 17 エミュレーターで利用条件が省略されたときの鍵と Upgrade の判定を再検証し、Galaxy のセキュアフォルダに上書きした。Gemini と microG は変更していない。
+- [Issue #13 に返信済み](https://github.com/ryuya0124/gemini-microg-patches/issues/13#issuecomment-7648101311)。未公開。実機の Pro アカウントでモデル一覧更新後の鍵表示とタップ時の案内を確認し、送信後の Auto 復帰と同じ原因かを切り分けるまで開いたままにする。[再現条件と検証手順](docs/testing/issue-13-model-policy.md)
