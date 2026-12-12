@@ -10,6 +10,10 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.Settings;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.JsonReader;
@@ -78,13 +82,7 @@ public final class MicrogUpdates {
         }
     }
 
-    private static String installed(Context context) throws Exception {
-        PackageInfo info = context.getPackageManager().getPackageInfo(PROVIDER, 0);
-        if (info.applicationInfo == null || !info.applicationInfo.enabled) return null;
-        String name = version(info.versionName);
-        // Other GmsCore distributions use the same package with a 0.x version scheme.
-        return name == null || name.startsWith("0.") ? null : name;
-    }
+    private enum Status { MISSING, DISABLED, UPDATE }
 
     static void check(Activity activity, String permissionTag) {
         if (activity.isFinishing() || activity.isDestroyed() || !busy.compareAndSet(false, true)) return;
@@ -92,82 +90,115 @@ public final class MicrogUpdates {
         Context context = activity.getApplicationContext();
         new Thread(new Runnable() {
             @Override public void run() {
-                checkInBackground(context, ref, permissionTag);
+                try {
+                    checkInBackground(context, ref, permissionTag);
+                } catch (Exception ignored) {
+                    // Offline or unreadable provider or response. Never block Gemini.
+                } finally {
+                    busy.set(false);
+                }
             }
         }, "microG-release-check").start();
     }
 
-    private static void checkInBackground(Context context, WeakReference<Activity> ref, String permissionTag) {
+    private static void checkInBackground(Context context, WeakReference<Activity> ref,
+                                          String permissionTag) throws Exception {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+        PackageInfo info;
         try {
-            String current = installed(context);
-            if (current == null) return;
-            SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-            long now = System.currentTimeMillis();
-            long next = prefs.getLong("next", 0);
-            String latest = version(prefs.getString("stable", null));
-            if (next <= now || next - now > 24 * HOUR) {
-                prefs.edit().remove("stable").putLong("next", now + HOUR).apply();
-                latest = fetch();
-                if (latest == null) return;
-                prefs.edit().putLong("next", now + 24 * HOUR).putString("stable", latest).apply();
-            }
-            if (!older(current, latest) || latest.equals(prefs.getString("seen", null))) return;
-            String stable = latest;
-            Activity target = ref.get();
-            if (target != null) new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(new Runnable() {
-                @Override public void run() {
-                    show(target, permissionTag, current, stable);
-                }
-            }, 1500);
-        } catch (Exception ignored) {
-            // Missing provider, offline or unreadable response. Never block Gemini.
-        } finally {
-            busy.set(false);
+            info = context.getPackageManager().getPackageInfo(PROVIDER, 0);
+        } catch (PackageManager.NameNotFoundException missing) {
+            schedule(ref, permissionTag, Status.MISSING, null, null);
+            return;
         }
+        if (info.applicationInfo == null) return;
+        if (!info.applicationInfo.enabled) {
+            schedule(ref, permissionTag, Status.DISABLED, null, null);
+            return;
+        }
+        if (prefs.contains("unavailable")) prefs.edit().remove("unavailable").remove("remind").apply();
+
+        // Other GmsCore distributions use the same package with a 0.x version scheme.
+        String current = version(info.versionName);
+        if (current == null || current.startsWith("0.")) return;
+        long now = System.currentTimeMillis();
+        long next = prefs.getLong("next", 0);
+        String latest = version(prefs.getString("stable", null));
+        if (next <= now || next - now > 24 * HOUR) {
+            prefs.edit().remove("stable").putLong("next", now + HOUR).apply();
+            latest = fetch();
+            if (latest == null) return;
+            prefs.edit().putLong("next", now + 24 * HOUR).putString("stable", latest).apply();
+        }
+        if (older(current, latest)) schedule(ref, permissionTag, Status.UPDATE, current, latest);
     }
 
-    private static void show(Activity activity, String permissionTag, String current, String latest) {
-        if (activity.isFinishing() || activity.isDestroyed()) return;
-        if (latest.equals(activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("seen", null))) return;
-        FragmentManager manager = activity.getFragmentManager();
-        if (manager.isDestroyed() || manager.isStateSaved() ||
-                manager.findFragmentByTag(permissionTag) != null || manager.findFragmentByTag(TAG) != null) return;
-        Bundle args = new Bundle();
-        args.putString("installed", current);
-        args.putString("latest", latest);
-        UpdateDialog dialog = new UpdateDialog();
-        dialog.setArguments(args);
-        dialog.show(manager, TAG);
+    private static void schedule(WeakReference<Activity> ref, String permissionTag, Status status,
+                                 String current, String latest) {
+        // Allow the initial account prompt to settle before adding a dialog.
+        new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
+            @Override public void run() {
+                Activity activity = ref.get();
+                if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+                SharedPreferences prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+                if (status == Status.UPDATE) {
+                    if (latest.equals(prefs.getString("seen", null))) return;
+                } else {
+                    long remaining = prefs.getLong("remind", 0) - System.currentTimeMillis();
+                    if (status.name().equals(prefs.getString("unavailable", null))
+                            && remaining > 0 && remaining <= 24 * HOUR) return;
+                }
+                FragmentManager manager = activity.getFragmentManager();
+                if (manager.isDestroyed() || manager.isStateSaved() ||
+                        manager.findFragmentByTag(permissionTag) != null || manager.findFragmentByTag(TAG) != null) return;
+                Bundle args = new Bundle();
+                args.putString("status", status.name());
+                args.putString("installed", current);
+                args.putString("latest", latest);
+                UpdateDialog dialog = new UpdateDialog();
+                dialog.setArguments(args);
+                dialog.show(manager, TAG);
+            }
+        }, 1500);
     }
 
     public static final class UpdateDialog extends DialogFragment implements DialogInterface.OnClickListener {
         public UpdateDialog() {}
 
+        private Status status() {
+            return Status.valueOf(getArguments().getString("status", "UPDATE"));
+        }
+
         @Override public Dialog onCreateDialog(Bundle state) {
             String current = getArguments().getString("installed");
             String latest = getArguments().getString("latest");
-            String title, message, open, later;
-            switch (Locale.getDefault().getLanguage()) {
-                case "ja":
-                    title = "microG RE の更新があります";
-                    message = "現在のバージョンは " + current + " です。接続エラーが出る場合は、" + latest + " への更新をお試しください。";
-                    open = "更新ページを開く";
-                    later = "今はしない";
+            String language = Locale.getDefault().getLanguage();
+            boolean ja = language.equals("ja"), ko = language.equals("ko");
+            String title, message, open;
+            switch (status()) {
+                case MISSING:
+                    title = ja ? "microG RE が見つかりません" : ko ? "microG RE를 찾을 수 없습니다" : "microG RE not found";
+                    message = ja ? "ログインには、Gemini と同じプロファイルに microG RE をインストールしてください。セキュアフォルダで使う場合は、フォルダ内にも必要です。"
+                            : ko ? "로그인하려면 Gemini와 같은 프로필에 microG RE를 설치하세요. 보안 폴더를 사용한다면 폴더 안에도 설치하세요."
+                            : "To sign in, install microG RE in the same profile as Gemini. If you use Secure Folder, install it inside the folder too.";
+                    open = ja ? "配布ページを開く" : ko ? "다운로드 페이지 열기" : "Get microG RE";
                     break;
-                case "ko":
-                    title = "microG RE 업데이트";
-                    message = "현재 버전은 " + current + "입니다. 연결 오류가 발생하면 " + latest + " 버전으로 업데이트해 보세요.";
-                    open = "업데이트 페이지 열기";
-                    later = "나중에";
+                case DISABLED:
+                    title = ja ? "microG RE が無効です" : ko ? "microG RE가 비활성화되어 있습니다" : "microG RE is disabled";
+                    message = ja ? "ログインには microG RE が必要です。無効にしたときと同じ方法で有効に戻してください。"
+                            : ko ? "로그인하려면 microG RE를 비활성화한 곳에서 다시 사용 설정하세요."
+                            : "To sign in, turn microG RE back on where you disabled it.";
+                    open = ja ? "アプリ情報を開く" : ko ? "앱 정보 열기" : "Open App info";
                     break;
                 default:
-                    title = "microG RE update available";
-                    message = "You have " + current + ". If Gemini has trouble connecting, try updating to " + latest + ".";
-                    open = "View update";
-                    later = "Not now";
+                    title = ja ? "microG RE の更新があります" : ko ? "microG RE 업데이트" : "microG RE update available";
+                    message = ja ? "現在のバージョンは " + current + " です。接続エラーが出る場合は、" + latest + " への更新をお試しください。"
+                            : ko ? "현재 버전은 " + current + "입니다. 연결 오류가 발생하면 " + latest + " 버전으로 업데이트해 보세요."
+                            : "You have " + current + ". If Gemini has trouble connecting, try updating to " + latest + ".";
+                    open = ja ? "更新ページを開く" : ko ? "업데이트 페이지 열기" : "View update";
             }
             return new AlertDialog.Builder(getActivity()).setTitle(title).setMessage(message)
-                    .setNegativeButton(later, this)
+                    .setNegativeButton(ja ? "今はしない" : ko ? "나중에" : "Not now", this)
                     .setPositiveButton(open, this)
                     .create();
         }
@@ -175,7 +206,9 @@ public final class MicrogUpdates {
         @Override public void onClick(DialogInterface dialog, int which) {
             if (which == DialogInterface.BUTTON_POSITIVE) {
                 try {
-                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES)));
+                    startActivity(status() == Status.DISABLED
+                            ? new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + PROVIDER))
+                            : new Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES)));
                 } catch (RuntimeException unavailable) {
                     // Let the user retry later if the profile has no browser.
                     return;
@@ -191,8 +224,12 @@ public final class MicrogUpdates {
 
         private void rememberChoice() {
             Activity activity = getActivity();
-            if (activity != null) activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                    .edit().putString("seen", getArguments().getString("latest")).apply();
+            if (activity == null) return;
+            SharedPreferences.Editor editor = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit();
+            if (status() == Status.UPDATE) editor.putString("seen", getArguments().getString("latest"));
+            else editor.putString("unavailable", status().name())
+                    .putLong("remind", System.currentTimeMillis() + 24 * HOUR);
+            editor.apply();
         }
     }
 }

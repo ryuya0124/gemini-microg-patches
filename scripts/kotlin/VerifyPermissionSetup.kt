@@ -73,5 +73,7 @@ fun main(args: Array<String>) {
     }
     check("android.permission.GET_ACCOUNTS" in strings && "app.revanced.gms.EXTENDED_ACCESS" in strings)
     check("android.permission.READ_CONTACTS" !in strings)
+    check("microG RE not found" in strings && "android.settings.APPLICATION_DETAILS_SETTINGS" in strings)
+    check("https://api.github.com/repos/MorpheApp/MicroG-RE/releases/latest" in strings)
     println("Permission setup verified: Activity alias, single startup hook, merged runtime and register bounds; no contact-reading request")
 }

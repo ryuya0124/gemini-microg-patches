@@ -63,6 +63,8 @@ They previously broke synchronization or token acquisition. They are disabled by
 
 The GmsCore redirect targets `app.revanced.android.gms`. Use the latest stable microG RE in the same profile as Gemini.
 
+If microG RE is missing from the current profile, **Get microG RE** opens the official release page. In Secure Folder, install microG RE inside the folder too. If it is disabled, **Open App info** takes you to its settings. Some devices require using the same tool you used to disable it. These checks run locally. Dismissing the prompt mutes that condition for 24 hours.
+
 In builds with the update check, the default **MicroG Account Permissions** patch checks the public GitHub Releases API for MorpheApp/MicroG-RE in the background when Gemini starts. It caches a successful response for 24 hours. If the check fails, Gemini can still open and the next attempt waits at least an hour. The request does not include your Google account or installed version. GitHub receives the normal network request, including your IP address.
 
 If a newer stable release is available, **View update** opens the official release page. **Not now** dismisses that version. No APK is downloaded or installed automatically. If the account permission dialog is open, the update prompt waits until a later launch.
