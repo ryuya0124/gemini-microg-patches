@@ -39,11 +39,14 @@ val geminiNativeUiPatch = bytecodePatch(
             }
             val lookup = (instructions[lookupIndex] as ReferenceInstruction).reference as MethodReference
             val namespaceRegister = (instructions[lookupIndex] as FiveRegisterInstruction).registerD
-            val namespace = instructions.subList(maxOf(0, flagIndex - 26), lookupIndex).last {
-                it is OneRegisterInstruction && it.registerA == namespaceRegister &&
-                    it is ReferenceInstruction && it.reference is StringReference
-            }
-            check(((namespace as ReferenceInstruction).reference as StringReference).string == NAMESPACE)
+            val namespace = spec.integers[id]?.let { instructions[it] }
+                ?: instructions.subList(maxOf(0, flagIndex - 26), lookupIndex).lastOrNull {
+                    it is OneRegisterInstruction && it.registerA == namespaceRegister &&
+                        it is ReferenceInstruction && it.reference is StringReference
+                }
+            check(namespace is OneRegisterInstruction && namespace.registerA == namespaceRegister &&
+                ((namespace as? ReferenceInstruction)?.reference as? StringReference)?.string == NAMESPACE
+            ) { "Unrecognized Gemini UI namespace for $id" }
             val flagValue = instructions[lookupIndex + 1] as OneRegisterInstruction
             val read = instructions[lookupIndex + 2] as FiveRegisterInstruction
             val getter = (read as ReferenceInstruction).reference as MethodReference

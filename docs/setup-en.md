@@ -30,6 +30,8 @@ The Google 17.82.19.ve.arm64 standalone APK requires Android 11 or later. [Downl
 
 The Google 17.82.15.ve.arm64 standalone APK requires Android 11 or later. The recorded arm64/mdpi split bundle requires Android 12L or later. Gemini 1.0.1029085851 has recorded API 28 and 32 bases. [Downloads and variant details](testing/apps-2026-12-10.md)
 
+The standalone Google 17.82.15.sa.arm64 APK (versionCode 301847841) also supports Android 11 and later. [Download and variant details](testing/google-17.82.15-sa.md)
+
 ## Morphe Manager configuration
 
 Use the current stable patch bundle with **Morphe Manager 2.7.1 or newer** and the matching original APKs. The official patches bundle is optional for normal patching. [Add the source from GitHub, GitLab, or Forgejo](../README.md#installation)
