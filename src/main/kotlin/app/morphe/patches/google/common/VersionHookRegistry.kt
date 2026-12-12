@@ -12,6 +12,7 @@ import app.morphe.patches.google.common.versions.google178018Ve
 import app.morphe.patches.google.common.versions.google178018Sa
 import app.morphe.patches.google.common.versions.google178019Ve
 import app.morphe.patches.google.common.versions.google178215Ve
+import app.morphe.patches.google.common.versions.google178219Ve
 import app.morphe.patcher.PackageMetadata
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
@@ -45,6 +46,7 @@ enum class HookId(val displayName: String) {
     GEMINI_HAPTICS_VIBRATOR("Geminiの波形振動"),
     GEMINI_HAPTICS_COMPOSE("GeminiのCompose設定"),
     GEMINI_HAPTICS_SETTINGS_LIST("Geminiの設定一覧"),
+    GEMINI_HAPTICS_GROUPED_SETTINGS("Geminiのカテゴリ付き設定"),
     ACCOUNT_SWITCH_LOCK_BYPASS("無効: アカウントロック省略"),
     ACCOUNT_SYNC_LOOP_FIX("無効: Binder 成功偽装"),
     ACCOUNT_CONVERT_FALLBACK("無効: 固定 AccountId")
@@ -87,7 +89,7 @@ object VersionHookRegistry {
     // Add a new version file and register it here. Never widen a verified version to .*.
     val profiles: List<AppVersionProfile> = listOf(
         google175418, google177011, google177217, google177620, google177814, google177815Sa, google178018Ve, google178018Sa,
-        google178019Ve, google178215Ve,
+        google178019Ve, google178215Ve, google178219Ve,
         gemini10958859967, gemini10995038376, gemini101009090390, gemini101029085851
     )
 

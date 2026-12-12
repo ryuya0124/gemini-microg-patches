@@ -553,6 +553,22 @@
       "enabled": false,
       "description": "Historical unverified helper name. Fixed AccountId=1 broke token acquisition; never use for a new version."
     },
+    "GEMINI_HAPTICS_GROUPED_SETTINGS": {
+      "className": "Lcihs;",
+      "methodName": "invokeSuspend",
+      "methodDescriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+      "fieldName": null,
+      "fieldType": null,
+      "anchorStrings": [
+        "RobinSettingsPreferenceFragment: notifications tap listener"
+      ],
+      "methodSignatures": [],
+      "expectedMatches": null,
+      "integers": {},
+      "values": {},
+      "enabled": true,
+      "description": "Add both vibration switches to the Preferences section of the grouped Compose settings home."
+    },
     "GEMINI_HAPTICS_SETTINGS_LIST": {
       "className": null,
       "methodName": null,

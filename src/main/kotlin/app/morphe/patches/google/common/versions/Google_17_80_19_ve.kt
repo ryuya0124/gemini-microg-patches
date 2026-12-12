@@ -158,6 +158,8 @@ val google178019Ve = google178018Ve.copy(
                 "Lavzn;->b(Lavzd;Lhwqc;)Ljava/lang/Object;"
             )
         ),
+        HookId.GEMINI_HAPTICS_GROUPED_SETTINGS to groupedHapticsSettings.copy(className = "Lcihs;"),
+
         HookId.GEMINI_HAPTICS_SETTINGS_LIST to previous.getValue(HookId.GEMINI_HAPTICS_SETTINGS_LIST).copy(
             methodSignatures = listOf(
                 "Lcigl;->k(Landroidx/preference/PreferenceGroup;Lhwqc;)Ljava/lang/Object;",

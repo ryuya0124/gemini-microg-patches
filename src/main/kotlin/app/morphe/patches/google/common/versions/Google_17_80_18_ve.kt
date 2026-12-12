@@ -188,6 +188,8 @@ val google178018Ve = google177814.copy(
             values = mapOf("vibrateReference" to
                 "Lavj\$\$ExternalSyntheticApiModelOutline0;->m(Landroid/os/Vibrator;Landroid/os/VibrationEffect;)V")
         ),
+        HookId.GEMINI_HAPTICS_GROUPED_SETTINGS to groupedHapticsSettings.copy(className = "Lchym;"),
+
         HookId.GEMINI_HAPTICS_SETTINGS_LIST to previous.getValue(HookId.GEMINI_HAPTICS_SETTINGS_LIST).copy(
             methodSignatures = listOf(
                 "Lchxf;->k(Landroidx/preference/PreferenceGroup;Lhvxd;)Ljava/lang/Object;",
