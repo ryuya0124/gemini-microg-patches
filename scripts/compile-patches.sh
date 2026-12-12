@@ -30,7 +30,14 @@ build_extension ConversationUpdateCompatibility.java conversation-update.bin
 build_extension GeminiHaptics.java gemini-haptics.bin
 build_extension GeminiLocationFallback.java gemini-location.bin
 build_extension GeminiTaskHistory.java gemini-task-history.bin
-"$KOTLINC" "$ROOT/src/main/kotlin" -cp "$MORPHE_API" -d "$BUILD_DIR/gemini-patches.jar"
+build_extension PatchPair.java patch-pair.bin
+pair_cp="$extension_dir/patch-pair.bin/classes:$android_jar"
+javac -cp "$pair_cp" -d "$extension_dir/tests" "$ROOT/scripts/java/VerifyPatchPair.java"
+"$JAVA" -cp "$extension_dir/tests:$pair_cp" app.geminipatch.extension.VerifyPatchPair
+version="$(jq -er '.version' "$ROOT/patches-bundle.json")"
+[[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9a-z-]+(\.[0-9a-z-]+)*)?$ ]] || fail 'Invalid bundle version'
+printf 'package app.morphe.patches.google.common\ninternal const val MPP_VERSION = "%s"\n' "$version" > "$extension_dir/BundleVersion.kt"
+"$KOTLINC" "$ROOT/src/main/kotlin" "$extension_dir/BundleVersion.kt" -cp "$MORPHE_API" -d "$BUILD_DIR/gemini-patches.jar"
 printf 'Patcher-Version: %s\n' "$MORPHE_PATCHER_API_VERSION" > "$extension_dir/manifest.mf"
 jar ufm "$BUILD_DIR/gemini-patches.jar" "$extension_dir/manifest.mf" \
   -C "$extension_dir/resources" extensions

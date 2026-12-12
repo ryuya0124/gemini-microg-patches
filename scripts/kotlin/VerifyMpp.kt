@@ -42,6 +42,7 @@ fun main(args: Array<String>) {
                 .containsAll(listOf("addPreference", "addComposePreference", "addListPreference", "performFeedback")))
         }
         for ((entry, type) in listOf(
+            "patch-pair.bin" to "PatchPair",
             "gemini-location.bin" to "GeminiLocationFallback",
             "gemini-task-history.bin" to "GeminiTaskHistory",
         )) {
