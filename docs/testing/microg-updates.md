@@ -25,3 +25,10 @@ Google 対応全10版に既定設定で適用し、各 APK で起動時の呼び
 起動ごとに現在のプロファイルだけで判定する。AndroidManifest の queries は Google App Manifest Tweaks で追加する。NameNotFoundException だけを「見つかりません」とし、無効なら別の案内を出す。どちらも GitHub に問い合わせない。閉じた状態を unavailable と remind に保存して24時間抑制する。状態が変わればすぐ案内を切り替え、有効になった時点で抑制を解除する。
 
 Android 12 の専用テスト環境で microG RE を外すと、修正前はログイン要求だけだった。修正後はフォルダ内のインストール案内が表示され、ボタンで Chrome が起動した。再起動すると同じ案内は出なかった。7.5.0 をインストールして無効化すると、無効である旨とアプリ情報へのボタンが表示された。ボタンから microG RE のアプリ情報に遷移したが、この環境では有効化ボタンがなかった。無効化した手段で有効に戻して Gemini を開くと、7.6.1 の更新案内に切り替わった。セキュアフォルダそのものでは未検証。
+
+## v0.3.22
+
+- 公開候補の MPP を対応 Google 全10版に既定選択で適用し、VerifyPermissionSetup で起動時の呼び出しと案内の組み込みを検証。更新確認の DEX は画面検証版と同一。
+- Gemini の起動先パッチは前版から変更なし。345 と 361（2 バリアント）を再パッチし、332 と 353 は元 APK が手元になかったため以前のパッチ済み APK を使用。いずれも VerifyGeminiManifest で Google クローンの明示的な参照を確認した。
+- Google 17.82.19.ve.arm64 と Gemini 1.0.1029085851 の組み合わせで Android 12 と 17 の両方で未導入、無効、旧版、同版を画面確認。チェックは MainActivity 作成時に始まり、アプリを閉じている間の定期実行はない。
+- Android 17 では起動済み microG RE 7.5.0 に 7.6.1 を上書きした直後、microG の CheckinService で ForegroundServiceDidNotStartInTimeException が発生。Google と Gemini を強制停止したままの上書きでも再現した。Gemini の再起動後は microG のプロセスが再開した。実機での再現は未確認。
