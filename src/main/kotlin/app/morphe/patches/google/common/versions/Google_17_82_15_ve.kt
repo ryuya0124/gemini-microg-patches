@@ -26,6 +26,10 @@ val google178215Ve = google178019Ve.copy(
                 "exception" to "Ldyvd;"
             )
         ),
+        HookId.GEMINI_MODEL_POLICY to modelPolicyTarget(
+            "Lakcg;", "Lakar;->r:Lhahq;", "Lakar;->e:Lhnrh;",
+            "Lgzqw;->o:Lhnrh;", "Lgzqw;->i:Z"
+        ),
         HookId.GEMINI_NATIVE_UI to previous.getValue(HookId.GEMINI_NATIVE_UI).copy(
             expectedMatches = 22,
             values = mapOf(

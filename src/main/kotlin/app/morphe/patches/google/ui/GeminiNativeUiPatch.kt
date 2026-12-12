@@ -22,6 +22,12 @@ val geminiNativeUiPatch = bytecodePatch(
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox", hook = HookId.GEMINI_NATIVE_UI))
     execute {
         val spec = VersionHookRegistry.target(HookId.GEMINI_NATIVE_UI, packageMetadata)
+        val refresh = VersionHookRegistry.target(HookId.GEMINI_MODEL_POLICY, packageMetadata)
+        val store = mutableClassDefBy(classDefBy(requireNotNull(refresh.className)))
+        val original = store.methods.single { refresh.matches(it) }
+        val guarded = guardModelPolicyRefresh(original, refresh)
+        check(store.methods.remove(original) && store.methods.add(guarded))
+        VersionHookRegistry.logHook(HookId.GEMINI_MODEL_POLICY, "ui", "guarded model policy refresh")
         check(spec.values.isNotEmpty() && spec.values.size == spec.expectedMatches)
         for ((id, descriptor) in spec.values) {
             val owner = mutableClassDefBy(classDefBy(descriptor.substringBefore("->")))

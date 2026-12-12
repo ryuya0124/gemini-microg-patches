@@ -291,3 +291,9 @@ Google 17.82.19.ve.arm64 / 301847980の単体APKを登録し、Android 12・17�
 ## 2026-12-12 Google 17.82.15.sa
 
 Google 17.82.15.sa.arm64（301847841）の単体APKに対応した。APKMirrorから取得し、既存のGoogle署名に一致した。SatinのApplication、カテゴリ設定、Task履歴およびフラグの参照を[版別の検証記録](docs/testing/google-17.82.15-sa.md)に記載した。Android 12・17でログイン画面まで確認した。
+
+## 2026-12-12 v0.3.19 と Issue #13
+
+17.82.15.sa対応のv0.3.19をGitHub・Forgejoに公開。公開MPPのSHA-256は `08b43293dedcccf92eac854c6de0e69d1961f5a41bf3dc36604ef2022f31f41a`。GitLabは公開直後にv0.3.18だった。
+
+[Issue #13の再現条件と回帰テスト](docs/testing/issue-13-model-policy.md)を記録。修正候補は `fix/model-policy-refresh` で検証。v0.3.19には含まない。Macの `local/issue13b/` に検証ログと評価用MPPを保管した。実機更新・Issue返信は行っていない。報告者のライブ応答の確認が残る。

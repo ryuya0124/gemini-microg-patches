@@ -21,6 +21,10 @@ val google178215Sa = google178215Ve.copy(
                 "exception" to "Lebed;"
             )
         ),
+        HookId.GEMINI_MODEL_POLICY to modelPolicyTarget(
+            "Lalzc;", "Lalxn;->r:Lhdmu;", "Lalxn;->e:Lhqyk;",
+            "Lhcwe;->o:Lhqyk;", "Lhcwe;->i:Z"
+        ),
         HookId.GEMINI_NATIVE_UI to previous.getValue(HookId.GEMINI_NATIVE_UI).copy(
             // The merged reader loads the namespace before dispatching to the flag-specific branch.
             integers = mapOf("45835592" to 2),

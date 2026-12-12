@@ -42,6 +42,7 @@ enum class HookId(val displayName: String) {
     GEMINI_TASK_HISTORY("GeminiのTask会話履歴"),
     GEMINI_MANAGED_PROFILE_GATE("Geminiの管理プロファイル判定"),
     GEMINI_LOCATION_FALLBACK("Geminiの位置情報取得フォールバック"),
+    GEMINI_MODEL_POLICY("Geminiのモデル利用条件の更新"),
     GEMINI_NATIVE_UI("Geminiのモデル選択、ナビゲーションとメディアUI"),
     GEMINI_HAPTICS("Geminiの触覚フィードバック"),
     GEMINI_HAPTICS_VIBRATOR("Geminiの波形振動"),
