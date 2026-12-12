@@ -32,3 +32,9 @@ APK 内の起動判定とモデル一覧の保存処理を Android ランタイ�
 ## 次版の対応範囲
 
 最終構成では Google 17.54.18.ve と 17.70.11.ve を外した。Morphe の適用対象は両方とも 0 件。残る 10 版は既定設定で「Enable assistant overlay」と「Restore Gemini controls and media UI」の両方を含むことを確認した。Gemini ランチャーの 4 版は変更していない。
+
+## Galaxy での確認（2026-12-12）
+
+Google 17.82.19.ve.arm64 の同じ署名・同じ自動更新防止設定の APK を比較した。変更点は Enable assistant overlay の追加だけ。Galaxy の Android ランタイム上で、同じ合成入力を使って両 APK の起動判定を実行した。無効の入力は変更前にアカウント判定に進み、変更後は有効を返した。元から有効な入力は両方で有効だった。
+
+セキュアフォルダへの上書き後にランチャーから Gemini の MainActivity が開いた。端末の VoiceInteractionManager が対応ユーザーに挙げたのは通常領域だけで、既定のアシスタントは公式版のまま。セキュアフォルダのクローンを直接指定した ASSIST と VOICE_ASSIST は Google 検索を開き、VOICE_COMMAND でもオーバーレイ表示を確認できなかった。通常領域でクローンを既定にした場合の表示確認は残る。
