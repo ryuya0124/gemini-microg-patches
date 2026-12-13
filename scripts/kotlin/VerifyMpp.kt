@@ -9,6 +9,9 @@ fun main(args: Array<String>) {
         check(manifest.getValue("Name") == "Gemini microG patches")
         check(manifest.getValue("Version") == args[1])
         check(manifest.getValue("Patcher-Version") == "2.5.0")
+        for (name in listOf("META-INF/LICENSE", "META-INF/THIRD_PARTY_NOTICES.md")) {
+            check((jar.getJarEntry(name)?.size ?: 0L) > 0) { "Missing license document: $name" }
+        }
         val entries = jar.entries().asSequence().toList()
         val jvmTypes = entries.filter { it.name.endsWith(".class") }
             .map { "L${it.name.removeSuffix(".class")};" }.toSet()
