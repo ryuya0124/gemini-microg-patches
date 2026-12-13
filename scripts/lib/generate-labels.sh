@@ -10,4 +10,4 @@ make_labels() {
 make_labels DriveText 'browse,stock,read,missing,recent,root,shared,stars,search,more,attach,loading,error,empty,hold' drive
 make_labels AccountText 'access,missing,disabled,update,install,info,later' common
 make_labels PairText 'unknown,old,patch' common
-make_labels HapticText vibration common
+make_labels HapticText vibration,hideIcon common
