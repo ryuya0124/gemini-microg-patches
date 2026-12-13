@@ -304,11 +304,10 @@ public final class GeminiHaptics {
     }
 
     private static String title(Context context, String key) {
-        if (GOOGLE.equals(key)) return isJapanese(context) ? "Googleアプリの振動" : "Google app vibration";
-        return isJapanese(context) ? "Geminiの振動" : "Gemini vibration";
-    }
-
-    private static boolean isJapanese(Context context) {
-        return "ja".equals(context.getResources().getConfiguration().getLocales().get(0).getLanguage());
+        boolean google = GOOGLE.equals(key);
+        String language = context.getResources().getConfiguration().getLocales().get(0).getLanguage();
+        if ("ja".equals(language)) return google ? "Googleアプリの振動" : "Geminiの振動";
+        if ("en".equals(language)) return google ? "Google app vibration" : "Gemini vibration";
+        return (google ? "Google · " : "Gemini · ") + new HapticText(context).vibration;
     }
 }
