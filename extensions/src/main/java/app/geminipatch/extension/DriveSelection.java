@@ -121,17 +121,21 @@ public final class DriveSelection extends Activity implements View.OnClickListen
         return view;
     }
 
+    // Never fall back to another account when Gemini asks for a specific identity.
+    static Account matchAccount(Account[] accounts, String requested) {
+        if (requested == null || requested.isEmpty()) return accounts.length == 1 ? accounts[0] : null;
+        for (Account account : accounts) {
+            if (requested.equals(account.name)) return account;
+        }
+        return null;
+    }
+
     private void selectAccount() {
         String requested = getIntent().getStringExtra("accountName");
         Account[] available;
         try { available = AccountManager.get(this).getAccountsByType("app.revanced"); }
         catch (RuntimeException denied) { available = new Account[0]; }
-        for (Account item : available) {
-            if (item.name.equals(requested) || ((requested == null || requested.isEmpty()) && available.length == 1)) {
-                account = item;
-                break;
-            }
-        }
+        account = matchAccount(available, requested);
         toolbar();
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
@@ -410,6 +414,8 @@ public final class DriveSelection extends Activity implements View.OnClickListen
                     Bundle auth = AccountManager.get(DriveSelection.this)
                             .getAuthToken(account, SCOPE, null, DriveSelection.this, null, null).getResult();
                     if (ticket != generation || Thread.currentThread().isInterrupted()) return;
+                    String identity = auth.getString(AccountManager.KEY_ACCOUNT_NAME);
+                    if (identity != null && !account.name.equals(identity)) throw new IllegalStateException();
                     String token = auth.getString(AccountManager.KEY_AUTHTOKEN);
                     if (token == null || token.isEmpty()) throw new IllegalStateException();
                     if (link == null) data = DriveCatalog.list(token, tab, folder, keyword, next);

@@ -1,5 +1,6 @@
 package app.geminipatch.extension;
 
+import android.accounts.Account;
 import android.content.Intent;
 import java.lang.reflect.Method;
 import java.util.Arrays;
@@ -15,6 +16,15 @@ public final class DriveSelectionProbe {
     }
 
     public static void main(String[] args) throws Exception {
+        Account a = new Account("first@example.invalid", "app.revanced");
+        Account b = new Account("second@example.invalid", "app.revanced");
+        Account[] pair = {a, b};
+        expect(DriveSelection.matchAccount(pair, b.name) == b);
+        expect(DriveSelection.matchAccount(pair, a.name) == a);
+        expect(DriveSelection.matchAccount(pair, null) == null);
+        expect(DriveSelection.matchAccount(new Account[]{a}, b.name) == null);
+        expect(DriveSelection.matchAccount(new Account[]{a}, "") == a);
+        expect(DriveSelection.matchAccount(new Account[0], a.name) == null);
         Class<?> host = Class.forName(args[0]);
         Method create = host.getDeclaredMethod(args[1], String.class, boolean.class, int.class, Set.class, int.class, boolean.class);
         create.setAccessible(true);

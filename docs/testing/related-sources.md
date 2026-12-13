@@ -50,7 +50,7 @@ Morphe Desktop 2.6.3で元のベースAPKがあるGoogle 7版を、追加のパ�
 | [2u1jun v0.4.3](https://github.com/2u1jun/gemini-microg-patches/commit/415ff47) | 旧microG REのOAuthエラーへの対処 | [MicroG-RE 7.6.1の判定](https://github.com/MorpheApp/MicroG-RE/blob/7.6.1/play-services-base/core/src/main/java/org/microg/gms/auth/AuthRequest.java)ではパッケージと署名を併せて判定する。7.5.0での接続失敗は[更新後に解消](assistant-overlay.md)したため、既存の更新案内を使う。署名表現の変更は導入していない。 |
 | [2u1jun v0.4.4](https://github.com/2u1jun/gemini-microg-patches/commit/776240f) | アカウント切り替え後にAndroid側から対象が見えない場合に再同期 | AccountRefresh がGeminiの画面復帰時に権限と提供元を確認し、[microGのアカウントアクセス要求](https://github.com/MorpheApp/MicroG-RE/blob/7.6.1/play-services-auth-base/src/main/aidl/com/google/android/auth/IAuthManagerService.aidl)を自パッケージに限って非同期実行。連続実行を3秒抑止し、5秒で接続を解除する。 |
 | [2u1jun v0.4.5](https://github.com/2u1jun/gemini-microg-patches/commit/5558e45) | Driveの添付とアプリ内選択 | GeminiのGET_METADATA要求を非公開Activityで処理。Drive v3のメタデータ読み取り権限だけで一覧・検索・フォルダ・共有・スター・複数選択を扱う。公式Driveで選んだファイル名は検索の補助に使う。同名ファイルの誤添付を防ぐため、ユーザーが対象を選んで確定する。 |
-| [Johannes7k75 b6d9e29](https://github.com/Johannes7k75/gemini-work-profile-patches/tree/b6d9e29) | プロファイル、会話更新警告、アイコン非表示 | 前二者は既存機能。GoogleクローンのみMAINのLAUNCHERカテゴリを外す任意設定を追加。Geminiの起動アイコンは維持する。 |
+| [Johannes7k75 b6d9e29](https://github.com/Johannes7k75/gemini-work-profile-patches/tree/b6d9e29) | プロファイル、会話更新警告、アイコン非表示 | 前二者は既存機能。Gemini設定にGoogleクローンのアイコンだけを隠すスイッチを追加。初期設定はオフ。Geminiの起動アイコンは維持する。 |
 | [Jonas8274 13d13fb](https://github.com/Jonas8274/gemini-microg-patches/tree/13d13fb) | Java・Kotlin 77ファイルの内容が本家 v0.3.11 と一致 | 追加対象なし。 |
 
 ### 次の更新時の確認
@@ -58,5 +58,24 @@ Morphe Desktop 2.6.3で元のベースAPKがあるGoogle 7版を、追加のパ�
 1. Google APKで `com.google.android.apps.docs.GET_METADATA` と `com.google.android.apps.docs.SelectMode` の両方を使うIntent生成メソッドを探す。setPackage呼び出しと同じクラスにある利用可否判定のシグネチャを照合し、該当版のKotlinとJSONに GEMINI_DRIVE_SELECTION を登録する。複数候補がある場合は全候補の呼び出し元を確認する。
 2. `scripts/check-repo.sh`、`scripts/build-mpp.sh`、`scripts/check-hook-profiles.sh` を実行する。翻訳追加は extensions/i18n の両表に同じ順で行う。Driveと権限・更新案内、MPP不一致、振動のラベルに32ロケールを登録。未対応言語は英語へ戻る。
 3. 各版のGoogle APKに既定パッチを適用し、`scripts/emulator/test-drive-selection.sh emulator-NNNN PATCHED_GOOGLE_APK ...` を実行する。Android 12と17でパッチ適用後の実際のIntent生成・メタデータ読み取り処理を合成データで検査する。端末のアカウントやDriveへのアクセスは行わない。
-4. 今回は対象10版で既定適用と権限検査、両OSで各10版の受け渡し検査が成功。17.82.19.veでは両OSで起動とAccountRefreshの追加、Android 12でアカウントなしの案内を確認。アイコン非表示時はMAINに付くLAUNCHERだけが消え、ウィジェット設定用のVIEWは残る。別のテスト用画面でサンプルデータによる日本語のライト・ダーク、アラビア語の右から左の配置を確認した。
+4. 今回は対象10版で既定適用と権限検査、両OSで各10版の受け渡し検査が成功。17.82.19.veでは両OSで起動とAccountRefreshの追加、Android 12でアカウントなしの案内を確認。アイコンの切り替えは下記の検証を参照。別のテスト用画面でサンプルデータによる日本語のライト・ダーク、アラビア語の右から左の配置を確認した。
 5. 公開前にテスト用アカウントを2つ登録し、切り替え直後の一覧、同名ファイル、公式Driveの有無、権限拒否、添付後の送信まで確認すること。現時点では実アカウントでの再同期、Drive認可、実ファイル添付、全言語の目視確認は未実施。公開済みv0.3.23にはこの変更は含まれない。
+
+### Googleアイコンの検証
+
+- Android 12と17、Google 17.82.19.ve、Gemini 1.0.1029085851、microG RE 7.6.1。どちらもテストアカウントでログイン済み。
+- Google側のSearchActivityを単に無効化すると、MAINとLAUNCHERの照会は0件になるが、Pixel Launcherにはアプリ情報を開く代替アイコンが残る。必ず実際のアプリ一覧も確認する。
+- 既存のSearchActivityにはINFOと明示起動を残した。Googleアプリ一覧用のGoogleLauncherだけを別のエイリアスにして、Google側の初回起動時に有効にする。初回はGemini（Morphe）から起動する。Morpheの既定選択に含まれる「Gemini haptic feedback setting」で導入される。アイコン非表示専用のビルド時パッチは廃止。
+- 両OSでGeminiの設定に入り、振動2項目がオン、非表示がオフであることを確認。非表示をオンにしてGoogle（Morphe）だけがアプリ一覧から消えたこと、GeminiとGoogleの両方を強制停止してGeminiから再起動後もオンのままであること、オフに戻すとGoogle（Morphe）が再表示されることを確認した。
+- 10版の標準適用後に、GoogleLauncherが1個で、対象がGoogleAppActivityであることを確認。将来のバージョンでは対象の変更や別のMAIN/LAUNCHERの追加、ウィジェットやGeminiの経路に影響がないか確認する。
+
+### Driveの実アカウント調査
+
+- 修正前はAndroid 12で「＋」からDriveを選ぶと、公式DriveのGetMetadataActivityが起動した直後に元の添付メニューへ戻った。
+- 修正後は両OSでGeminiの添付メニューから非公開のDriveSelectionへ到達した。アカウントを取得し、microG経由の参照を選ぶと、両方でGoogleの認可応答が RESTRICTED_CLIENT / Unregistered scope(s) となった。対象は drive.metadata.readonly。ファイル一覧取得前の失敗で、UIへの受け渡し検査だけでは検出できない。
+- 公式DriveのGET_CONTENT経路はAndroid 12で選択画面へ戻り、Android 17でEntryPickerActivityまで開いた。実ファイルは選択・送信していない。どちらもmicroG登録は1アカウントのみ。
+- 合成アカウント2件で対象の明示選択、対象なし、複数候補で指定なし、単一候補で指定なしを検査。認証結果のアカウント名が対象と異なる場合は処理を中止する。更新後の10版をAndroid 12と17の両方で検査し、各10件成功した。実際の複数アカウント間の切り替えは未確認。
+
+### 設定スイッチの回帰テスト
+
+英語の検証用エミュレータでGeminiの設定を開き、Googleアイコン非表示をオフにしてから `node scripts/emulator/test-launcher.mjs emulator-NNNN` を実行する。スイッチ操作、Googleの起動先の有無、Geminiの起動先が変わらないことを検査し、オフへ戻す。両OSで成功。代替アイコンの有無はこの照会だけでは判別できないのでPixel Launcherのアプリ一覧でも確認する。
