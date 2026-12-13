@@ -126,7 +126,8 @@ final class DriveCatalog {
             http.setReadTimeout(15000);
             http.setRequestProperty("Authorization", "Bearer " + token);
             if (key != null) http.setRequestProperty("X-Goog-Drive-Resource-Keys", key);
-            if (http.getResponseCode() != 200) throw new IOException("Drive metadata unavailable");
+            int status = http.getResponseCode();
+            if (status != HttpURLConnection.HTTP_OK) throw new DriveAccess.HttpError(status);
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(http.getInputStream(), "UTF-8"))) {
                 StringBuilder body = new StringBuilder();
                 char[] chunk = new char[8192];

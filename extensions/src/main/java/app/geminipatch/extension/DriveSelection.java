@@ -16,6 +16,8 @@ import android.graphics.Color;
 import android.view.inputmethod.EditorInfo;
 import android.widget.*;
 import java.util.*;
+import java.util.concurrent.Callable;
+import java.util.function.Consumer;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -23,7 +25,6 @@ import java.util.concurrent.Executors;
 public final class DriveSelection extends Activity implements View.OnClickListener {
     private static final String DRIVE = "com.google.android.apps.docs";
     private static final int EXTERNAL = 404;
-    private static final String SCOPE = "oauth2:https://www.googleapis.com/auth/drive.metadata.readonly";
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Deque<DriveCatalog.Item> path = new ArrayDeque<>();
     private final Map<String, DriveCatalog.Item> chosen = new LinkedHashMap<>();
@@ -392,6 +393,20 @@ public final class DriveSelection extends Activity implements View.OnClickListen
         confirm.getWindow().setLayout((int) (getResources().getDisplayMetrics().widthPixels * .88f), -2);
     }
 
+    private String authorize(AccountManager manager, int ticket) throws Exception {
+        if (ticket != generation || Thread.currentThread().isInterrupted()) throw new InterruptedException();
+        Bundle auth = manager.getAuthToken(account, DriveAccess.SCOPE, null, this, null, null)
+                .getResult(45, java.util.concurrent.TimeUnit.SECONDS);
+        if (ticket != generation || Thread.currentThread().isInterrupted()) throw new InterruptedException();
+        String identity = auth.getString(AccountManager.KEY_ACCOUNT_NAME);
+        String type = auth.getString(AccountManager.KEY_ACCOUNT_TYPE);
+        if ((identity != null && !account.name.equals(identity)) || (type != null && !account.type.equals(type)))
+            throw new SecurityException("Unexpected Drive account");
+        String token = auth.getString(AccountManager.KEY_AUTHTOKEN);
+        if (token == null || token.isEmpty()) throw new android.accounts.AuthenticatorException();
+        return token;
+    }
+
     private void load(boolean append, DriveCatalog.Item link) {
         final int ticket = ++generation;
         final int tab = section;
@@ -411,17 +426,35 @@ public final class DriveSelection extends Activity implements View.OnClickListen
                 DriveCatalog.Page data = null;
                 DriveCatalog.Item target = null;
                 try {
-                    Bundle auth = AccountManager.get(DriveSelection.this)
-                            .getAuthToken(account, SCOPE, null, DriveSelection.this, null, null).getResult();
-                    if (ticket != generation || Thread.currentThread().isInterrupted()) return;
-                    String identity = auth.getString(AccountManager.KEY_ACCOUNT_NAME);
-                    if (identity != null && !account.name.equals(identity)) throw new IllegalStateException();
-                    String token = auth.getString(AccountManager.KEY_AUTHTOKEN);
-                    if (token == null || token.isEmpty()) throw new IllegalStateException();
-                    if (link == null) data = DriveCatalog.list(token, tab, folder, keyword, next);
-                    else target = DriveCatalog.follow(token, link);
+                    final AccountManager manager = AccountManager.get(DriveSelection.this);
+                    Callable<String> grant = new Callable<String>() {
+                        @Override public String call() throws Exception { return authorize(manager, ticket); }
+                    };
+                    Consumer<String> discard = new Consumer<String>() {
+                        @Override public void accept(String token) { manager.invalidateAuthToken(account.type, token); }
+                    };
+                    if (link == null) {
+                        data = DriveAccess.read(grant, discard, new DriveAccess.Request<DriveCatalog.Page>() {
+                            @Override public DriveCatalog.Page execute(String token) throws Exception {
+                                return DriveCatalog.list(token, tab, folder, keyword, next);
+                            }
+                        });
+                    } else {
+                        target = DriveAccess.read(grant, discard, new DriveAccess.Request<DriveCatalog.Item>() {
+                            @Override public DriveCatalog.Item execute(String token) throws Exception {
+                                return DriveCatalog.follow(token, link);
+                            }
+                        });
+                    }
+                } catch (DriveAccess.HttpError failure) {
+                    android.util.Log.w("GeminiDrive", "Metadata HTTP " + failure.status);
+                } catch (InterruptedException stopped) {
+                    return;
+                } catch (android.accounts.OperationCanceledException cancelled) {
+                    // Do not retry a declined or timed-out permission request.
                 } catch (Exception unavailable) {
-                    // Show a retry path without logging account details, file names or API responses.
+                    // Exception messages may contain account, file, or network data.
+                    android.util.Log.w("GeminiDrive", "Drive unavailable (" + unavailable.getClass().getSimpleName() + ")");
                 }
                 final DriveCatalog.Page page = data;
                 final DriveCatalog.Item resolved = target;

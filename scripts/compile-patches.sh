@@ -22,7 +22,10 @@ build_extension() {
   cp "$work/dex/classes.dex" "$extension_dir/resources/extensions/$output"
 }
 "$ROOT/scripts/lib/generate-labels.sh" "$extension_dir/labels"
-build_extension DriveSelection.java drive-selection.bin "$ROOT/extensions/src/main/java/app/geminipatch/extension/DriveCatalog.java" "$ROOT/extensions/src/main/java/app/geminipatch/extension/DriveStyle.java" "$extension_dir/labels/DriveText.java"
+build_extension DriveSelection.java drive-selection.bin "$ROOT/extensions/src/main/java/app/geminipatch/extension/DriveAccess.java" "$ROOT/extensions/src/main/java/app/geminipatch/extension/DriveCatalog.java" "$ROOT/extensions/src/main/java/app/geminipatch/extension/DriveStyle.java" "$extension_dir/labels/DriveText.java"
+drive_cp="$extension_dir/drive-selection.bin/classes"
+javac -cp "$drive_cp" -d "$extension_dir/tests" "$ROOT/scripts/java/VerifyDriveAccess.java"
+"$JAVA" -cp "$extension_dir/tests:$drive_cp" app.geminipatch.extension.VerifyDriveAccess
 build_extension MicrogPermissions.java microg-permissions.bin "$ROOT/extensions/src/main/java/app/geminipatch/extension/"{MicrogUpdates,AccountRefresh}.java "$extension_dir/labels/AccountText.java"
 # Run against the compiled extension without packaging test classes in its DEX.
 update_cp="$extension_dir/microg-permissions.bin/classes:$android_jar"
