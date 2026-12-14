@@ -34,3 +34,11 @@ scripts/emulator/test-model-policy.sh "$SERIAL" 8219 "$BEFORE_POLICY_8219" "$AFT
 ```
 
 アバターの比較元は今回のタグ変更がない 17.82.19.ve。テストは検索候補をメモリ上に用意して実APKの検索処理を実行する。モデルポリシーの比較元には従来の保存修正が入る前の APK を使う。実機更新、公開、Issue への返信はこの作業に含まない。
+
+## v0.3.25-dev.1 公開後の追加確認
+
+2026-12-14。[プレリリース](https://github.com/ryuya0124/gemini-microg-patches/releases/tag/v0.3.25-dev.1) を公開し、[Issue #13 に画像4枚で返信](https://github.com/ryuya0124/gemini-microg-patches/issues/13#issuecomment-7698829811)。安定版は v0.3.24 のまま。公開 MPP と更新情報のダウンロード後に SHA-256 を照合した。
+
+- 公開用 MPP を既定設定で Google 全10版と Gemini 1.0.1029085851 の単体版および元のベースに適用。Android 12 と 17 には Google 17.82.19.ve と Gemini の単体版を両方上書きした。Android 12 で鍵付き Carbon と Upgrade 案内を確認。
+- Android 17 の Task で日本語の挨拶3つを学ぶ5分間の学習プランを単発で依頼。送信後に Task Progress を開き、完了した手順のチェックを確認。Google と Gemini の両プロセスを停止し、再起動後に履歴の Japanese Language Study Plan を開き、同じ回答と完了した進捗を再確認した。通常の応答文だけで判定せず、進捗ボタンのアクセシビリティ名 Task Progress（assistant_robin_agent_task_progress_a11y）と表示内容を確認する。
+- テスト会話は履歴に残した。定期実行、外部アプリ連携、実アカウント2つでの切り替えは未検証。実機は未更新。
