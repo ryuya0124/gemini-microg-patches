@@ -121,7 +121,14 @@ done
 bash "$ROOT/scripts/compare-discovery.sh" "$report/old.json" "$report/new.json" > "$report/hook-diff.txt"
 printf '\n[Candidate differences](hook-diff.txt) · [Previous candidates](old.json) · [Current candidates](new.json)\n' >> "$report/REPORT.md"
 printf '\nReview DEX instructions, branches, registers and match counts before adding a profile.\n' >> "$report/REPORT.md"
+# Keep manual results separate from REPORT.md, which --verify regenerates.
+checklist="$report/issue-13-regression.md"
+if [[ ! -e "$checklist" ]]; then
+  cp "$ROOT/docs/templates/issue-13-regression.md" "$checklist"
+fi
+printf '\n## Runtime verification\n\n[Issue #13 checklist](issue-13-regression.md) · Record each app pair and MPP separately. Static checks do not cover these tests.\n' >> "$report/REPORT.md"
 printf 'REPORT %s\n' "$report/REPORT.md"
+printf 'CHECKLIST %s\n' "$checklist"
 
 if [[ $# -eq 1 ]]; then
   profile="$ROOT/docs/versions/$package/$version.json"
