@@ -42,3 +42,7 @@ scripts/emulator/test-model-policy.sh "$SERIAL" 8219 "$BEFORE_POLICY_8219" "$AFT
 - 公開用 MPP を既定設定で Google 全10版と Gemini 1.0.1029085851 の単体版および元のベースに適用。Android 12 と 17 には Google 17.82.19.ve と Gemini の単体版を両方上書きした。Android 12 で鍵付き Carbon と Upgrade 案内を確認。
 - Android 17 の Task で日本語の挨拶3つを学ぶ5分間の学習プランを単発で依頼。送信後に Task Progress を開き、完了した手順のチェックを確認。Google と Gemini の両プロセスを停止し、再起動後に履歴の Japanese Language Study Plan を開き、同じ回答と完了した進捗を再確認した。通常の応答文だけで判定せず、進捗ボタンのアクセシビリティ名 Task Progress（assistant_robin_agent_task_progress_a11y）と表示内容を確認する。
 - テスト会話は履歴に残した。定期実行、外部アプリ連携、実アカウント2つでの切り替えは未検証。実機は未更新。
+
+## v0.3.25 正式版
+
+[報告者の再確認](https://github.com/ryuya0124/gemini-microg-patches/issues/13#issuecomment-7699677153)で、v0.3.25-dev.1 を両アプリに適用して6件すべて解消したとの報告あり。実際に2アカウントを切り替えた際、ホームとメニューのプロフィール画像が一致することも確認された。正式版も同じ修正を使用する。
