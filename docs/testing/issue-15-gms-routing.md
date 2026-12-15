@@ -51,3 +51,10 @@ scripts/emulator/test-gms-routing.sh emulator-5666
 ## 残る確認
 
 再現できたのは通知処理単体。LineageOS 21 上でのログイン後の同期、「すべて」が空になる現象、検索結果を開けない現象、写真の欠落との因果関係は未確定。dev.2 の OneGoogle 写真取得の代替処理は別経路。次は同じ端末とアカウントで、一覧の更新、検索結果の選択、写真の読み込みを分け、各操作の直前直後で Google 側の 17、microG 側の通知例外、OneGoogle の読み込みエラーを照合する。アカウント名、会話本文、URI のパス、認証情報は記録しない。
+
+## microG を変更しない場合の対応範囲
+
+- 7.6.1、7.6.2-dev.5、7.6.2 の PhenotypeDatabase.commitConfiguration は通常の成功経路で DB トランザクションを終了してから戻る。ExtensionsKt.commitPhenotypeConfiguration にはその戻り後に publishCommittedConfiguration を呼ぶ経路がある。通知失敗から保存失敗までは断定できない。通知の前に常に新しい設定が保存されるとも限らない。エラーコード 8 の一律成功扱いはしない。
+- Google 17.82.19.ve の dev.3 適用済み APK で、Lfcck;->b() はプロバイダと所有パッケージが一致しても ApplicationInfo の FLAG_SYSTEM または FLAG_UPDATED_SYSTEM_APP がなければ、そのプロバイダから値を取得しない。dev.2 適用済み 10 APK でも Phenotype の authority を含むクラスに同じフラグマスクと resolveContentProvider 呼び出しを確認した。RouteProbe の microG.systemOrUpdatedSystemApp は標準 GMS なしの Android 14 に通常インストールした上記 3 版でいずれも false。これは特定の読み込み経路の制約であり、他の API や #15 の画面が必ずこの経路を通る証拠ではない。
+- したがって設定の再読込だけで解決すると仮定しない。既存の分割取得（GeminiTaskHistoryPatch）と写真用の代替ローダー（AccountAvatar）で各機能を個別に扱う。これらの動作確認は Android 12 / 17。標準 GMS なしの 14 では今回ログイン後の画面を検証していない。
+- 検索から開けない場合は、同じ通常チャットを一覧から開いた場合と検索から開いた場合で、会話取得の成否、画面遷移、入力欄の有無、モバイル非対応の応答の有無を比較する。dev.3 の Google 17.82.19.ve と Gemini 361 のリソース文字列出力、Google 元 APK の DEX 文字列では該当の英語文面を検出できなかった。Google のリソース取得時に aapt2 の警告があり、これだけでサーバー由来とは判定できない。

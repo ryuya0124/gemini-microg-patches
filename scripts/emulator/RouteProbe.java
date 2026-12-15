@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Instrumentation;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ProviderInfo;
 import android.content.pm.ResolveInfo;
@@ -53,6 +54,10 @@ public final class RouteProbe extends Instrumentation {
         try {
             Context context = getTargetContext();
             PackageManager pm = context.getPackageManager();
+            // Provider resolution alone does not imply the legacy Google flag reader will use it.
+            int flags = pm.getApplicationInfo(MICRO, 0).flags;
+            int systemFlags = ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP;
+            results.putString("microG.systemOrUpdatedSystemApp", Boolean.toString((flags & systemFlags) != 0));
             for (String ns : new String[] {STOCK, MICRO}) {
                 boolean target = ns.equals(MICRO);
                 service(pm, ns, "people", "people.PeopleService");
