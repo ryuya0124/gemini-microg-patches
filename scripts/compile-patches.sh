@@ -9,6 +9,7 @@ require_file "$ROOT/tools/r8.jar"
 extension_dir="$(mktemp -d "$BUILD_DIR/runtime-extension.XXXXXX")"
 trap 'rm -rf "$extension_dir"' EXIT
 mkdir -p "$extension_dir/resources/extensions"
+bash "$ROOT/scripts/lib/build-icons.sh" "$extension_dir"
 # Each runtime class is its own extension DEX so each patch merges only what it uses.
 build_extension() {
   local source="$1" output="$2" work="$extension_dir/$2"
