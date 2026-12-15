@@ -67,7 +67,7 @@ JADXが使える環境では `jadx -r --show-bad-code --no-inline-anonymous --no
 2. [バージョン追加手順](versions/README.md) に従って別のKotlin定義を追加する。クラス名だけでなく記述子、フィールド型、件数、レジスタ制約を確認してJSONを生成する。
 3. `scripts/check-hook-profiles.sh`、`scripts/build-all.sh`、`scripts/build-mpp.sh` を実行する。適用成功だけでは動作確認完了にしない。
 4. 同じ署名キーで更新し、通常領域とセキュアフォルダでログイン・テキスト応答・強制停止後の再起動を確認する。未確認の音声/Live/端末再起動は未確認と書く。
-5. Google・Gemini のどちらの版を追加する場合も、[Issue #13 の6項目](templates/issue-13-regression.md)を版・バリアントごとに確認する。準備スクリプトが REPORT.md と同じ場所に未記入の表を作り、再実行時は記入内容を維持する。Task は実際に送信し、再起動後も履歴から進捗を開く。合成試験の対応版は [検証記録](testing/issue-13-settings.md) を参照する。
+5. Google・Gemini のどちらの版を追加する場合も、[Issue #13 の6項目](templates/issue-13-regression.md) と [Issue #15・#16 の動作確認表](templates/issue-15-16-regression.md)を版・バリアントごとに確認する。準備スクリプトが REPORT.md と同じ場所に未記入の表を作り、再実行時は記入内容を維持する。Task は実際に送信し、再起動後も履歴から進捗を開く。合成試験の対応版は [検証記録](testing/issue-13-settings.md) を参照する。
 6. 調査記録、HANDOFF、リリースノートを更新し、CIとReleaseの完了を確認する。テスト結果は開発記録に残す。
 
 実機ログは現在のUID/PIDを取得して絞り、`local/` に保存する。user 150やUIDは別端末へ固定値で流用しない。`logcat -t` は全体の末尾件数を先に制限するため、目的のログを取りこぼし得る。セキュアフォルダではADB起動やUI取得が制限されることがあり、利用者の手動操作で確認する。UI dump失敗後の古いXMLを現在画面と判断しない。生ログにはアカウントや認証トークンが含まれるため、公開するメモは必要な文言だけを抜粋・匿名化する。
