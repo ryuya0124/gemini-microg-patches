@@ -9,6 +9,8 @@ import java.util.Objects;
 public final class ConversationUpdateCompatibility {
     private static final String ENGLISH_TITLE = "conversation requires an update";
     private static final String ENGLISH_BODY = "this conversation was created with a newer version of gemini";
+    private static final String CHAT_TITLE = "update required for this chat";
+    private static final String CHAT_BODY = "this chat was created in a newer version of gemini";
     private static final String JAPANESE_TITLE = "会話するには更新が必要です";
     private static final String JAPANESE_BODY = "この会話は新しいバージョンのgeminiを使用して作成されました";
 
@@ -77,6 +79,9 @@ public final class ConversationUpdateCompatibility {
 
     private static boolean matchesUpdate(String title, String body) {
         if (title == null || body == null || title.length() > 4096 || body.length() > 4096) return false;
+        if (title.trim().toLowerCase(Locale.ROOT).equals(CHAT_TITLE)) {
+            return body.trim().toLowerCase(Locale.ROOT).startsWith(CHAT_BODY);
+        }
         if (title.trim().toLowerCase(Locale.ROOT).equals(ENGLISH_TITLE)) {
             return body.trim().toLowerCase(Locale.ROOT).startsWith(ENGLISH_BODY);
         }

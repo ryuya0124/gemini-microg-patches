@@ -42,10 +42,14 @@ val google177814 = google177620.copy(
             "Lgkqe;->o:Lgyjk;", "Lgkqe;->i:Z"
         ),
         HookId.GEMINI_NATIVE_UI to TargetSpec(
-            expectedMatches = 32,
+            expectedMatches = 37,
             values = mapOf(
                 "45748996" to "Lxqs;->lJ()Z",
                 "45753285" to "Lxqs;->lU()Z",
+                "45711848" to "Lxqs;->lK()Z",
+                "45716822" to "Lxpy;->ig()Z",
+                "45752743" to "Lhjnw;->d()Z",
+                "45755069" to "Lxqs;->lQ()Z",
                 "45755070" to "Lxqs;->lP()Z",
                 "45755071" to "Lxqs;->lR()Z",
                 "45756089" to "Lxqs;->lf()Z",
@@ -61,6 +65,7 @@ val google177814 = google177620.copy(
                 "45819415" to "Lxqs;->nI()Z",
                 "45824422" to "Lhjnw;->aV()Z",
                 "45828457" to "Lhjnw;->Y()Z",
+                "45827031" to "Lxql;->lh()Z",
                 "45832874" to "Lxql;->lD()Z",
                 "45835592" to "Lhjnw;->aD()Z",
                 "45843081" to "Lhjnw;->aX()Z",
@@ -96,6 +101,7 @@ val google177814 = google177620.copy(
                 "serviceField" to "c",
                 "serviceClass" to "Latmy;",
                 "goalsMethod" to "cw",
+                "combinedHistoryField" to "h",
                 "historyPageClass" to "Laoql;",
                 "rowsField" to "a",
                 "chatTokenField" to "b",

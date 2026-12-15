@@ -34,9 +34,13 @@ val google178215Ve = google178019Ve.copy(
             "Lgzqw;->o:Lhnrh;", "Lgzqw;->i:Z"
         ),
         HookId.GEMINI_NATIVE_UI to previous.getValue(HookId.GEMINI_NATIVE_UI).copy(
-            expectedMatches = 26,
+            expectedMatches = 31,
             values = mapOf(
                 "45753285" to "Lxsr;->md()Z",
+                "45711848" to "Lxsr;->lS()Z",
+                "45716822" to "Lxrz;->jc()Z",
+                "45752743" to "Lhywm;->b()Z",
+                "45755069" to "Lxsr;->lY()Z",
                 "45755070" to "Lxsr;->lX()Z",
                 "45755071" to "Lxsr;->ma()Z",
                 "45756089" to "Lxsr;->lo()Z",
@@ -50,6 +54,7 @@ val google178215Ve = google178019Ve.copy(
                 "45808993" to "Lxvv;->l()Lbzqo;",
                 "45819415" to "Lxsr;->ls()Z",
                 "45828457" to "Lhywh;->ai(Lxqk;)Z",
+                "45827031" to "Lxsq;->ch()Z",
                 "45832874" to "Lxsq;->cB()Z",
                 "45835592" to "Lhywm;->aq()Z",
                 "45843081" to "Lhywh;->aV(Lxqk;)Z",

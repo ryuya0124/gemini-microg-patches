@@ -39,10 +39,14 @@ val google177217 = AppVersionProfile(
             "Lgfvr;->o:Lgtqj;", "Lgfvr;->i:Z"
         ),
         HookId.GEMINI_NATIVE_UI to TargetSpec(
-            expectedMatches = 31,
+            expectedMatches = 36,
             values = mapOf(
                 "45748996" to "Lxbn;->kG()Z",
                 "45753285" to "Lxbn;->kT()Z",
+                "45711848" to "Lxbn;->kH()Z",
+                "45716822" to "Lxaq;->iv()Z",
+                "45752743" to "Lheua;->e()Z",
+                "45755069" to "Lxbn;->kO()Z",
                 "45755070" to "Lxbn;->kN()Z",
                 "45755071" to "Lxbn;->kP()Z",
                 "45756089" to "Lxbn;->jN()Z",
@@ -61,6 +65,7 @@ val google177217 = AppVersionProfile(
                 "45823444" to "Lxbn;->jB()Z",
                 "45824422" to "Lheua;->aQ()Z",
                 "45828457" to "Lheua;->W()Z",
+                "45827031" to "Lxbh;->kO()Z",
                 "45832874" to "Lxbm;->ca()Z",
                 "45835592" to "Lheua;->aB()Z",
                 "45843081" to "Lxbh;->iW()Z",
@@ -92,6 +97,7 @@ val google177217 = AppVersionProfile(
                 "serviceField" to "c",
                 "serviceClass" to "Lauji;",
                 "goalsMethod" to "cl",
+                "combinedHistoryField" to "h",
                 "historyPageClass" to "Lapzz;",
                 "rowsField" to "a",
                 "chatTokenField" to "b",

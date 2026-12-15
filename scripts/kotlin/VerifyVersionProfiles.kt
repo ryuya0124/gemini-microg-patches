@@ -24,11 +24,12 @@ fun main(args: Array<String>) {
             )
             val ui = profile.hooks.getValue(HookId.GEMINI_NATIVE_UI)
             check(ui.expectedMatches == ui.values.size &&
-                ui.values.keys.containsAll(listOf("45800160", "45806255", "45808993", "45851975")) &&
-                "45815656" !in ui.values) { "Check settings, model offers and independent Task option for ${profile.versionName}" }
+                ui.values.keys.containsAll(listOf("45711848", "45716822", "45752743", "45755069", "45827031", "45800160", "45806255", "45808993", "45851975")) &&
+                "45815656" !in ui.values) { "Check video templates, settings, model offers and independent Task option for ${profile.versionName}" }
             check(profile.hooks.getValue(HookId.GEMINI_TASK_SWITCH).anchorStrings == listOf("45815656"))
             check(profile.hooks.getValue(HookId.GEMINI_ACCOUNT_AVATAR).methodSignatures.distinct().size == 2)
             check(profile.hooks[HookId.GEMINI_MODEL_POLICY]?.enabled == true)
+            check(profile.hooks.getValue(HookId.GEMINI_TASK_HISTORY).value("combinedHistoryField").isNotBlank())
             val overlay = profile.hooks[HookId.GEMINI_ASSISTANT_ACTIVATION]
             check(overlay?.enabled == true && !overlay.className.isNullOrBlank() && overlay.className != overlay.value("checkerClass")) {
                 "Missing assistant activation target for ${profile.versionName}"
