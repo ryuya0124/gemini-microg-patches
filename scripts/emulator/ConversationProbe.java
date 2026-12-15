@@ -52,6 +52,9 @@ public final class ConversationProbe {
             test(owner, response, field, bit, title, body, 2, false);
             test(owner, response, field, bit, title, "This action is unavailable.", 1, false);
             test(owner, response, field, bit, "Can't open on mobile", body, 1, false);
+            // Issue #15 also points to the web app. It is a distinct notice.
+            test(owner, response, field, bit, "Can't open on mobile",
+                    "To view or edit this conversation, go to the Gemini web app or update your app.", 1, false);
         }
         System.out.println("PASS " + args[3] + " " + args[2]);
     }
