@@ -326,3 +326,12 @@ PR #14 を含む Google 10 版・Gemini 4 版の構成。Morphe の表示リス�
 | [Google 17.83.20](https://www.apkmirror.com/apk/google-inc/google-search/google-app-17-83-20-release/) | ve.arm64 301849852、sa.arm64 301849857 |
 | [Gemini 1.0.1032414195](https://www.apkmirror.com/apk/google-inc/google-gemini/google-gemini-1-0-1032414195-release/) | 369 |
 | [Gemini 1.0.1034530248](https://www.apkmirror.com/apk/google-inc/google-gemini/google-gemini-1-0-1034530248-release/) | 373 |
+
+## 2026-12-15 v0.3.26-dev.1
+
+- [Issue #15・#16 の調査と残件](docs/testing/issues-15-16.md)。両アプリを同じ MPP で更新する。新しい版では [追加の動作確認表](docs/templates/issue-15-16-regression.md) を #13 と併用する。特に通常チャットの新規作成、再起動後の一覧、検索からの追送を確認する。
+- 動画のカテゴリと縦横比、Android 17 の文字アバター、未導入 ROM と Samsung の表示は残件。カスタムアイコンは機能要望として保留。Issue の返信・クローズは未実施。
+
+## 2026-12-15 v0.3.26-dev.2
+
+Android 17 の文字アイコンはキャッシュなしで再現し、写真取得の修正後に再表示を確認した。dev.1 の全変更を含む。動画カテゴリ・縦横比、標準サービス未導入 ROM、One UI 見出し、報告者固有の会話は引き続き要確認。安定版は v0.3.25。
