@@ -58,3 +58,35 @@ scripts/emulator/test-gms-routing.sh emulator-5666
 - Google 17.82.19.ve の dev.3 適用済み APK で、Lfcck;->b() はプロバイダと所有パッケージが一致しても ApplicationInfo の FLAG_SYSTEM または FLAG_UPDATED_SYSTEM_APP がなければ、そのプロバイダから値を取得しない。dev.2 適用済み 10 APK でも Phenotype の authority を含むクラスに同じフラグマスクと resolveContentProvider 呼び出しを確認した。RouteProbe の microG.systemOrUpdatedSystemApp は標準 GMS なしの Android 14 に通常インストールした上記 3 版でいずれも false。これは特定の読み込み経路の制約であり、他の API や #15 の画面が必ずこの経路を通る証拠ではない。
 - したがって設定の再読込だけで解決すると仮定しない。既存の分割取得（GeminiTaskHistoryPatch）と写真用の代替ローダー（AccountAvatar）で各機能を個別に扱う。これらの動作確認は Android 12 / 17。標準 GMS なしの 14 では今回ログイン後の画面を検証していない。
 - 検索から開けない場合は、同じ通常チャットを一覧から開いた場合と検索から開いた場合で、会話取得の成否、画面遷移、入力欄の有無、モバイル非対応の応答の有無を比較する。dev.3 の Google 17.82.19.ve と Gemini 361 のリソース文字列出力、Google 元 APK の DEX 文字列では該当の英語文面を検出できなかった。Google のリソース取得時に aapt2 の警告があり、これだけでサーバー由来とは判定できない。
+
+## v0.3.26-dev.4 ローカル候補
+
+Google 17.82.19.ve（301847980）、Gemini 1.0.1029085851（361、単体）、microG RE 7.6.1。microG 本体は変更していない。GitHub へのリリースや Issue の解決報告は行っていない。
+
+### 新たに確認した現象
+
+Google と Gemini は別プロセスで GMS クライアントを初期化する。Google 側の確認だけでは起動用アプリの失敗を見落とす。標準 GMS を無効にした Android 12 の使い捨て環境で、従来の Gemini クローンが ConnectionResult=3 を記録し、通知 ID 10436 を出した。標準の Google アプリなど、無関係なプロセスが同じ通知を出すこともある。必ずパッケージと PID を照合する。
+
+- Gemini の既定パッチでも microG を queries に追加し、GMS パッケージ、Phenotype の authority と URI、Phenotype と Clearcut Logger の起動アクションを置換する。Google への引き渡し回数は別に検査する。署名検査は変更しない。
+- Android 12 の同じ環境で dev.4 を適用した両アプリの通知 ID 10436 は 0 件。通知を出す他パッケージが画面に重なるので、操作時のみ一時的にヘッドアップ表示を止めた。システムの通知一覧は停止前と復元後に確認した。
+- 起動用 Gemini の Phenotype.API には引き続き SERVICE_INVALID が出る。Android 12 は署名不一致、標準 GMS と Play ストアのない Android 14 は Play ストア不在を記録した。実験設定の登録を省略した試作でも構成の再取得が残ったため、その試作は採用していない。Google クローンの search と interactor の両プロセスには、この確認区間で同じ API 警告は出なかった。
+
+### 検証内容と限界
+
+- Android 12 のログイン済みテスト用 AVD の一時セッション。v0.3.25 では通常の検証会話が「すべて」の先頭から欠落していたが、検索からは開けた。候補では一覧に表示。試作で検索結果を開き、検証会話に短文を追送して指定どおりの返答を確認。最終 MPP で両アプリを作り直して上書き後、直前の返答を検索し、過去の本文と入力欄を確認して再度追送。指定した別の返答を受信。写真についてはアバター位置に多色の描画を確認したのみ。正しい写真かは今回の画像解析だけでは判断しない。
+- AOSP Android 14、標準 GMS なし。専用の別 AVD で 7.6.1 と dev.4 を使い、Google クローンの MainActivity とログイン画面まで確認。通知プロバイダ試験は前回と同じ結果。ログイン後の実際の画面は未確認。ログイン用 GP_AOSP_34（5666、7.6.2）は比較元の v0.3.25 ペアを残してある。ログイン後はその状態で症状とログを確認してから dev.4 に両方上書きし、同じ会話で比較する。
+- Android 12 と 14 で ConversationProbe の旧版と候補版が期待どおりに動作。合成した #15 の文言は保持し、#16 と混同していない。実際の「Can't open on mobile」は未再現。
+- dev.4 の MPP を Gemini 332、345、361（base と単体）に適用し、manifest と DEX を確認。353 は旧パッチ済み APK で旧参照を確認しただけで、元 APK からの適用は未検証。Google は 17.82.19.ve を確認した。旧版の Gemini 361 で検査が失敗することも確認した。
+
+### 追加の再検証手順
+
+```sh
+scripts/verify-gms-routing.sh --gemini /path/to/patched-gemini.apk
+scripts/verify-gms-routing.sh /path/to/patched-google.apk
+adb -s emulator-5666 shell setprop log.tag.GPChatProbe DEBUG
+adb -s emulator-5666 logcat -v tag GPChatProbe:D '*:S'
+# 再現試験が終わったらログを止める
+adb -s emulator-5666 shell setprop log.tag.GPChatProbe INFO
+```
+
+診断には会話 ID、本文、アカウント情報、警告の原文を含めない。17.82.19.ve で履歴応答のリストの有無を rows、警告を notice として記録する。mobile は報告された英語の組み合わせ、update は既知の更新警告。出力がない場合は受信経路を通ったか不明。rows=present は表示成功を保証しない。画面の本文と入力欄、追加送信の返答を別々に確認する。

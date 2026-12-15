@@ -22,6 +22,7 @@ public final class ConversationUpdateCompatibility {
         Class<?> type = original.getClass();
         if (!type.getName().equals(parts[0])) return original;
         try {
+            traceHistory(original, parts);
             Field presence = type.getField(parts[2]);
             Object response = original;
             for (int i = 6; i < parts.length; i += 2) {
@@ -30,6 +31,34 @@ public final class ConversationUpdateCompatibility {
             return response;
         } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
             return original;
+        }
+    }
+
+    // Only when explicitly enabled for a test session. Never log account, conversation or message data.
+    private static void traceHistory(Object original, String[] parts) {
+        if (parts.length != 8 || !android.util.Log.isLoggable("GPChatProbe", android.util.Log.DEBUG)) return;
+        try {
+            Class<?> type = original.getClass();
+            Object list = type.getField("c").get(original);
+            String rows = !(list instanceof java.util.List) ? "unknown"
+                    : ((java.util.List<?>) list).isEmpty() ? "empty" : "present";
+            String notice = "none";
+            if ((type.getField(parts[2]).getInt(original) & Integer.parseInt(parts[7])) != 0) {
+                Object warning = type.getField(parts[6]).get(original);
+                notice = "other";
+                if (warning != null && warning.getClass().getName().equals(parts[1])) {
+                    String title = (String) warning.getClass().getField(parts[3]).get(warning);
+                    String body = (String) warning.getClass().getField(parts[4]).get(warning);
+                    if (matchesUpdate(title, body)) notice = "update";
+                    else if (title != null && body != null
+                            && "Can't open on mobile".equalsIgnoreCase(title.trim().replace('\u2019', '\''))
+                            && body.trim().startsWith("To view or edit this conversation, go to the Gemini web app"))
+                        notice = "mobile";
+                }
+            }
+            android.util.Log.d("GPChatProbe", "history rows=" + rows + " notice=" + notice);
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError ignored) {
+            android.util.Log.d("GPChatProbe", "history format=unknown");
         }
     }
 

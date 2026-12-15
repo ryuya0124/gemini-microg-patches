@@ -25,9 +25,11 @@ private fun route(value: String, namespace: String): String? = when (value) {
 
 // Count actual const-string instructions, not descriptors, Intent extras or unused pool entries.
 fun main(args: Array<String>) {
-    require(args.isNotEmpty()) { "Provide patched Google APKs" }
+    val launcher = args.firstOrNull() == "--gemini"
+    val files = if (launcher) args.drop(1) else args.toList()
+    require(files.isNotEmpty()) { "Provide patched APKs" }
     var failed = false
-    for (file in args) ZipFile(file).use { apk ->
+    for (file in files) ZipFile(file).use { apk ->
         val stock = sortedMapOf<String, Int>()
         val micro = sortedMapOf<String, Int>()
         val stale = mutableSetOf<String>()
@@ -51,10 +53,10 @@ fun main(args: Array<String>) {
         val missing = setOf("package", "provider", "uri", "phenotype", "logger") - micro.keys
         val people = "people" in stock || "people" in micro
         println("${java.io.File(file).name} stock=$stock microG=$micro")
-        if (missing.isNotEmpty() || !people || stale.isNotEmpty()) {
+        if (missing.isNotEmpty() || (!launcher && !people) || stale.isNotEmpty()) {
             failed = true
             System.err.println("Review routes: missing=$missing peoplePresent=$people stale=${stale.take(8)}")
         }
     }
-    check(!failed) { "Google APK routing check failed" }
+    check(!failed) { "APK routing check failed" }
 }
