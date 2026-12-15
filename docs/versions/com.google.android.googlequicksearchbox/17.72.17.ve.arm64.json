@@ -231,7 +231,11 @@
       ],
       "expectedMatches": 2,
       "integers": {},
-      "values": {},
+      "values": {
+        "photoMethod": "Leilh;->j(Leilb;Ljava/lang/String;I)Lgmoz;",
+        "primary": "Leilh;->d:Leima;",
+        "backup": "Leilh;->b:Leikm;"
+      },
       "enabled": true,
       "description": "Scope account menu and toolbar avatar fragments to the active local account."
     },

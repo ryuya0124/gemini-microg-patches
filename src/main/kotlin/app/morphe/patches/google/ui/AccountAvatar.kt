@@ -2,6 +2,8 @@ package app.morphe.patches.google.ui
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.google.common.TargetSpec
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -37,4 +39,29 @@ internal fun scopeAvatarFragments(methods: Collection<MutableMethod>, spec: Targ
             move-result-object v1
         """)
     }
+}
+
+/** Use OneGoogle's existing account-scoped backup only for photo requests.
+ * The primary loader can fail with IOException, which its MDI-only fallback misses. */
+internal fun useAccountPhotoBackup(methods: Collection<MutableMethod>, spec: TargetSpec) {
+    val photo = methods.single { it.toString() == spec.value("photoMethod") }
+    val code = photo.instructions.toList()
+    val read = code.first() as TwoRegisterInstruction
+    val call = code[1] as FiveRegisterInstruction
+    val backup = spec.value("backup")
+    check(read.opcode == Opcode.IGET_OBJECT &&
+        (read as ReferenceInstruction).reference.toString() == spec.value("primary") &&
+        call.opcode == Opcode.INVOKE_INTERFACE && call.registerCount == 4 &&
+        call.registerD == read.registerA && photo.parameterTypes.takeLast(2).map { it.toString() } ==
+            listOf("Ljava/lang/String;", "I")) { "Account photo request changed" }
+    val fallback = methods.single { method ->
+        method.implementation != null && method.instructions.any {
+            ((it as? ReferenceInstruction)?.reference as? StringReference)?.string
+                ?.startsWith("MDI Profile Sync not available on device.") == true
+        }
+    }
+    check(fallback.instructions.any {
+        it.opcode == Opcode.IGET_OBJECT && (it as ReferenceInstruction).reference.toString() == backup
+    }) { "Account photo fallback changed" }
+    photo.replaceInstruction(0, "iget-object v${read.registerA}, v${read.registerB}, $backup")
 }

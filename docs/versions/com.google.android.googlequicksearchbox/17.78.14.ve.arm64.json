@@ -231,7 +231,11 @@
       ],
       "expectedMatches": 2,
       "integers": {},
-      "values": {},
+      "values": {
+        "photoMethod": "Lemmj;->j(Lemmg;Ljava/lang/String;I)Lgrii;",
+        "primary": "Lemmj;->d:Lemnc;",
+        "backup": "Lemmj;->b:Lemls;"
+      },
       "enabled": true,
       "description": "Scope account menu and toolbar avatar fragments to the active local account."
     },

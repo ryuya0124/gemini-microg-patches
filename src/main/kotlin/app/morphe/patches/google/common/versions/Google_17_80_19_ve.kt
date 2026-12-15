@@ -84,7 +84,11 @@ val google178019Ve = google178018Ve.copy(
                 "unreadClass" to "Lgvfz;"
             )
         ),
-        HookId.GEMINI_ACCOUNT_AVATAR to avatarTarget("Layzg;", "c", "d", "Layzh;"),
+        HookId.GEMINI_ACCOUNT_AVATAR to avatarTarget(
+            "Layzg;", "c", "d", "Layzh;",
+            "Levvu;->j(Levvr;Ljava/lang/String;I)Lhbca;",
+            "Levvu;->d:Levwn;", "Levvu;->b:Levvd;"
+        ),
         HookId.GEMINI_PRIMARY_LOCALE to primaryLocaleTarget("Laoeg;", "d", "(Ljava/util/Locale;Lhwqc;)Ljava/lang/Object;", "e", "f"),
         HookId.GEMINI_TASK_SWITCH to taskSwitchTarget("Lhtgr;->bb()Z", 4),
         HookId.CONVERSATION_UPDATE_WARNING to previous.getValue(HookId.CONVERSATION_UPDATE_WARNING).copy(

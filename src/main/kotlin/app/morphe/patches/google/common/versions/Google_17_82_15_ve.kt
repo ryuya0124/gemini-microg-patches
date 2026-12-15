@@ -94,7 +94,11 @@ val google178215Ve = google178019Ve.copy(
                 "olderGoalsDispatch" to "Laump;->dc(Laump;Ljava/lang/String;Liabv;Lj\$/time/Duration;Ljava/lang/Integer;Ljava/lang/String;Lhaox;Lgzel;Lkotlin/jvm/functions/Function1;Licej;I)Ljava/lang/Object;"
             )
         ),
-        HookId.GEMINI_ACCOUNT_AVATAR to avatarTarget("Lazoe;", "c", "d", "Lazof;"),
+        HookId.GEMINI_ACCOUNT_AVATAR to avatarTarget(
+            "Lazoe;", "c", "d", "Lazof;",
+            "Lfato;->j(Lfati;Ljava/lang/String;I)Lhglq;",
+            "Lfato;->d:Lfauh;", "Lfato;->b:Lfast;"
+        ),
         HookId.GEMINI_PRIMARY_LOCALE to primaryLocaleTarget("Laokn;", "d", "(Ljava/util/Locale;Licej;)Ljava/lang/Object;", "e", "f"),
         HookId.GEMINI_TASK_SWITCH to taskSwitchTarget("Lxqk;->d()Ljava/lang/Object;", 4),
         HookId.CONVERSATION_UPDATE_WARNING to previous.getValue(HookId.CONVERSATION_UPDATE_WARNING).copy(

@@ -34,3 +34,9 @@ Google 17.82.19.ve、Gemini 361 単体版、microG RE 7.6.1、Android 12 と 17 
 - 履歴と返信の計3フィールドで、英語の新しい更新警告が v0.3.25 では残り、本候補では除去されることを両 OS で合成試験した。他の警告と元データは維持。報告者の会話での再現は未確認。
 - 両 OS の Gemini MainActivity ラベルと taskDescription.label が Gemini (Morphe) になった。Pixel のアプリ情報メニューは Google (Morphe)。Samsung One UI の見出しは未確認。
 - 既定設定で Google 全10版と Gemini 345、361（base と単体）の適用とペア情報を検証。Gemini 332・353 は保管済み APK の挿入位置のみ。Google 17.82.19.ve の静的検証も通過。旧版での画面確認は未実施。
+
+## 2026-12-15 v0.3.26-dev.2
+
+Android 17 で Google (Morphe) のキャッシュだけを削除すると、dev.1 で写真取得時に OneGoogle の IOException が2回出て文字表示に戻った。通常の代替処理は MdiNotAvailableException のみを対象にしていた。写真取得だけに既存の代替ローダーを使い、アカウントの選択や一覧取得は変更していない。dev.2 で同じキャッシュ空の条件から写真が表示された。Android 12 でも同一アカウントの写真が一致した。アプリデータは保持した。
+
+新版では「MDI Profile Sync not available on device.」のあるクラスを探す。写真要求の String と int を受け取るメソッドで、最初のフィールド読み出しが画面用ローダーの呼び出しに渡ること、代替フィールドが既存のフォールバック処理で使われていることを確かめる。写真のキャッシュがあると dev.1 でも再現しない。Google 全10版で MPP を適用し、両 AVD の 17.82.19.ve で会話更新の合成試験も再確認した。

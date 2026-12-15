@@ -224,7 +224,11 @@
       ],
       "expectedMatches": 2,
       "integers": {},
-      "values": {},
+      "values": {
+        "photoMethod": "Levgo;->j(Levgl;Ljava/lang/String;I)Lhajb;",
+        "primary": "Levgo;->d:Levhh;",
+        "backup": "Levgo;->b:Levfx;"
+      },
       "enabled": true,
       "description": "Scope account menu and toolbar avatar fragments to the active local account."
     },

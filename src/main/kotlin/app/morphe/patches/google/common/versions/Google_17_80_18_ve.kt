@@ -123,7 +123,11 @@ val google178018Ve = google177814.copy(
             anchorStrings = listOf("#FCF: Managed profile check status : %s"),
             expectedMatches = 1, description = "App-local Gemini managed-profile gate."
         ),
-        HookId.GEMINI_ACCOUNT_AVATAR to avatarTarget("Layuu;", "c", "d", "Layuv;"),
+        HookId.GEMINI_ACCOUNT_AVATAR to avatarTarget(
+            "Layuu;", "c", "d", "Layuv;",
+            "Levgo;->j(Levgl;Ljava/lang/String;I)Lhajb;",
+            "Levgo;->d:Levhh;", "Levgo;->b:Levfx;"
+        ),
         HookId.GEMINI_PRIMARY_LOCALE to primaryLocaleTarget("Laoav;", "d", "(Ljava/util/Locale;Lhvxd;)Ljava/lang/Object;", "e", "f"),
         HookId.GEMINI_TASK_SWITCH to taskSwitchTarget("Lhsns;->bb()Z", 4),
         HookId.CONVERSATION_UPDATE_WARNING to conversationUpdateTarget(

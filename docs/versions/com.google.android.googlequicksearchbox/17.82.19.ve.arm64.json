@@ -227,7 +227,11 @@
       ],
       "expectedMatches": 2,
       "integers": {},
-      "values": {},
+      "values": {
+        "photoMethod": "Lfato;->j(Lfati;Ljava/lang/String;I)Lhglq;",
+        "primary": "Lfato;->d:Lfauh;",
+        "backup": "Lfato;->b:Lfast;"
+      },
       "enabled": true,
       "description": "Scope account menu and toolbar avatar fragments to the active local account."
     },

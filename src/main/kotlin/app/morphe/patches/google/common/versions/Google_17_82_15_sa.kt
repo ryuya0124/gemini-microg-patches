@@ -87,7 +87,11 @@ val google178215Sa = google178215Ve.copy(
                 "olderGoalsDispatch" to "Lawlw;->dc(Lawlw;Ljava/lang/String;Lidkt;Lj\$/time/Duration;Ljava/lang/Integer;Ljava/lang/String;Lhdua;Lhcjs;Lkotlin/jvm/functions/Function1;Lifmt;I)Ljava/lang/Object;"
             )
         ),
-        HookId.GEMINI_ACCOUNT_AVATAR to avatarTarget("Lbbns;", "c", "d", "Lbbnt;"),
+        HookId.GEMINI_ACCOUNT_AVATAR to avatarTarget(
+            "Lbbns;", "c", "d", "Lbbnt;",
+            "Lfdeh;->j(Lfdeb;Ljava/lang/String;I)Lhjsr;",
+            "Lfdeh;->d:Lfdfa;", "Lfdeh;->b:Lfddm;"
+        ),
         HookId.GEMINI_PRIMARY_LOCALE to primaryLocaleTarget("Laqio;", "d", "(Ljava/util/Locale;Lifmt;)Ljava/lang/Object;", "e", "f"),
         HookId.GEMINI_TASK_SWITCH to taskSwitchTarget("Licey;->bv()Z", 4),
         HookId.CONVERSATION_UPDATE_WARNING to previous.getValue(HookId.CONVERSATION_UPDATE_WARNING).copy(

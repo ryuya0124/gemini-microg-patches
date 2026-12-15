@@ -236,7 +236,11 @@
       ],
       "expectedMatches": 2,
       "integers": {},
-      "values": {},
+      "values": {
+        "photoMethod": "Lejiy;->j(Lejis;Ljava/lang/String;I)Lgniq;",
+        "primary": "Lejiy;->d:Lejjr;",
+        "backup": "Lejiy;->b:Lejid;"
+      },
       "enabled": true,
       "description": "Scope account menu and toolbar avatar fragments to the active local account."
     },

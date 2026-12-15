@@ -137,7 +137,11 @@ val google177620 = google177217.copy(
             ),
             description = "Merge Task conversations through the signed-in account’s native list request."
         ),
-        HookId.GEMINI_ACCOUNT_AVATAR to avatarTarget("Laxju;", "b", "c", "Laxjv;"),
+        HookId.GEMINI_ACCOUNT_AVATAR to avatarTarget(
+            "Laxju;", "b", "c", "Laxjv;",
+            "Lejiy;->j(Lejis;Ljava/lang/String;I)Lgniq;",
+            "Lejiy;->d:Lejjr;", "Lejiy;->b:Lejid;"
+        ),
         HookId.GEMINI_PRIMARY_LOCALE to primaryLocaleTarget("Lanoh;", "d", "(Ljava/util/Locale;Lhist;)Ljava/lang/Object;", "e", "f"),
         HookId.GEMINI_TASK_SWITCH to taskSwitchTarget("Lhfkv;->aZ()Z", 4),
         HookId.CONVERSATION_UPDATE_WARNING to conversationUpdateTarget(

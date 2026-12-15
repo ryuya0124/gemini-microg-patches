@@ -225,7 +225,11 @@
       ],
       "expectedMatches": 2,
       "integers": {},
-      "values": {},
+      "values": {
+        "photoMethod": "Levvu;->j(Levvr;Ljava/lang/String;I)Lhbca;",
+        "primary": "Levvu;->d:Levwn;",
+        "backup": "Levvu;->b:Levvd;"
+      },
       "enabled": true,
       "description": "Scope account menu and toolbar avatar fragments to the active local account."
     },
