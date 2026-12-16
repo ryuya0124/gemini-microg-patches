@@ -14,6 +14,9 @@ public final class ConversationUpdateCompatibility {
     private static final String JAPANESE_TITLE = "会話するには更新が必要です";
     private static final String JAPANESE_BODY = "この会話は新しいバージョンのgeminiを使用して作成されました";
 
+    private static final String HEBREW_TITLE = "צריך עדכון בשביל השיחה הזאת";
+    private static final String HEBREW_BODY = "השיחה הזו נוצרה בגרסה חדשה יותר של gemini.";
+
     private ConversationUpdateCompatibility() {}
 
     public static Object filter(Object original, String profile) {
@@ -106,6 +109,26 @@ public final class ConversationUpdateCompatibility {
         throw new NoSuchFieldException("instance");
     }
 
+    // RTL notices can wrap the Latin product name in direction marks or isolates.
+    // Match a normalized copy only. The server may localize the notice independently of the app.
+    private static String normalizeHebrew(String text) {
+        StringBuilder result = new StringBuilder(text.length());
+        boolean space = false;
+        for (int i = 0; i < text.length(); i++) {
+            char ch = text.charAt(i);
+            if (ch == '\u061c' || ch == '\u200e' || ch == '\u200f'
+                    || (ch >= '\u202a' && ch <= '\u202e') || (ch >= '\u2066' && ch <= '\u2069')) continue;
+            if (Character.isWhitespace(ch) || Character.isSpaceChar(ch)) {
+                space = result.length() > 0;
+                continue;
+            }
+            if (space) result.append(' ');
+            space = false;
+            result.append(ch);
+        }
+        return result.toString().toLowerCase(Locale.ROOT);
+    }
+
     private static boolean matchesUpdate(String title, String body) {
         if (title == null || body == null || title.length() > 4096 || body.length() > 4096) return false;
         if (title.trim().toLowerCase(Locale.ROOT).equals(CHAT_TITLE)) {
@@ -113,6 +136,9 @@ public final class ConversationUpdateCompatibility {
         }
         if (title.trim().toLowerCase(Locale.ROOT).equals(ENGLISH_TITLE)) {
             return body.trim().toLowerCase(Locale.ROOT).startsWith(ENGLISH_BODY);
+        }
+        if (normalizeHebrew(title).equals(HEBREW_TITLE)) {
+            return normalizeHebrew(body).startsWith(HEBREW_BODY);
         }
         return title.trim().equals(JAPANESE_TITLE)
                 && body.replace(" ", "").replace("\u3000", "").replace("\n", "").replace("\r", "")
