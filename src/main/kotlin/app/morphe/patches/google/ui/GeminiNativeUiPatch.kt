@@ -35,7 +35,7 @@ val geminiNativeUiPatch = bytecodePatch(
         })
         scopeAvatarFragments(mutableClassDefBy(classDefBy(requireNotNull(avatar.className))).methods, avatar)
         val photos = mutableClassDefBy(classDefBy(avatar.value("photoMethod").substringBefore("->")))
-        useAccountPhotoBackup(photos.methods, avatar)
+        useAccountPhotoBackup(photos.methods, avatar, { classDefBy(it) }, { mutableClassDefBy(it).methods })
         val locale = VersionHookRegistry.target(HookId.GEMINI_PRIMARY_LOCALE, packageMetadata)
         val localeOwner = mutableClassDefBy(classDefBy(requireNotNull(locale.className)))
         useGeminiLocaleStore(localeOwner.methods, locale)
