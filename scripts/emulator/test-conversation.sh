@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 source "$(dirname "$0")/../lib/common.sh"
-[[ $# == 4 || $# == 5 ]] || fail "Usage: $0 emulator-NNNN GOOGLE_VERSION BEFORE.apk AFTER.apk [baseline|pre-hebrew]"
+[[ $# == 4 || $# == 5 ]] || fail "Usage: $0 emulator-NNNN GOOGLE_VERSION BEFORE.apk AFTER.apk [baseline|pre-hebrew|hebrew]"
 serial=$1
 profile=$2
 [[ $serial =~ ^emulator-[0-9]+$ ]] || fail "Use an emulator, not a physical device"
 before=${5:-baseline}
-[[ $before == baseline || $before == pre-hebrew ]] || fail "Invalid baseline"
+[[ $before == baseline || $before == pre-hebrew || $before == hebrew ]] || fail "Invalid baseline"
 version=$profile
 if [[ $profile == 8219 ]]; then version=17.82.19.ve.arm64; fi
 [[ $version =~ ^[0-9]+[.][0-9]+[.][0-9]+[.](sa|ve)[.]arm64$ ]] || fail "Use a supported Google version name"
