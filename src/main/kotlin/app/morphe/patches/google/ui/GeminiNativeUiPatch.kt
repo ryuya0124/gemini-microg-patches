@@ -21,8 +21,14 @@ val geminiNativeUiPatch = bytecodePatch(
     default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox", hook = HookId.GEMINI_NATIVE_UI))
+    extendWith(java.util.function.Supplier {
+        checkNotNull(VersionHookRegistry::class.java.classLoader.getResourceAsStream("extensions/video-groups.bin"))
+    })
     execute {
         val spec = VersionHookRegistry.target(HookId.GEMINI_NATIVE_UI, packageMetadata)
+        val picker = classDefBy(VIDEO_PICKER)
+        restoreVideoGroups(picker, mutableClassDefBy(picker).methods, packageMetadata.versionCode,
+            { classDefBy(it) }, { mutableClassDefBy(it).methods })
         val avatar = VersionHookRegistry.target(HookId.GEMINI_ACCOUNT_AVATAR, packageMetadata)
         check(classDefBy("Lcom/google/apps/tiktok/account/AccountId;").methods.any {
             it.name == "a" && it.parameterTypes.isEmpty() && it.returnType == "I"

@@ -36,6 +36,10 @@ build_extension ConversationUpdateCompatibility.java conversation-update.bin
 build_extension GeminiHaptics.java gemini-haptics.bin "$extension_dir/labels/HapticText.java"
 build_extension GeminiLocationFallback.java gemini-location.bin
 build_extension GeminiTaskHistory.java gemini-task-history.bin
+build_extension VideoGroups.java video-groups.bin "$extension_dir/labels/VideoText.java"
+video_cp="$extension_dir/video-groups.bin/classes:$android_jar"
+javac -encoding UTF-8 -cp "$video_cp" -d "$extension_dir/tests" "$ROOT/scripts/java/VerifyVideoGroups.java"
+"$JAVA" -cp "$extension_dir/tests:$video_cp" app.geminipatch.extension.VerifyVideoGroups
 build_extension PatchPair.java patch-pair.bin "$extension_dir/labels/PairText.java"
 pair_cp="$extension_dir/patch-pair.bin/classes:$android_jar"
 javac -cp "$pair_cp" -d "$extension_dir/tests" "$ROOT/scripts/java/VerifyPatchPair.java"
