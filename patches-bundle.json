@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-16T10:14:45",
+  "created_at": "2026-12-19T07:54:42",
   "description": "Gemini login and Samsung Secure Folder support with microG",
-  "download_url": "https://github.com/ryuya0124/gemini-microg-patches/releases/download/v0.3.26-dev.7/gemini-microg-patches-0.3.26-dev.7.mpp",
-  "page_url": "https://github.com/ryuya0124/gemini-microg-patches/releases/tag/v0.3.26-dev.7",
-  "version": "0.3.26-dev.7"
+  "download_url": "https://github.com/ryuya0124/gemini-microg-patches/releases/download/v0.3.26/gemini-microg-patches-0.3.26.mpp",
+  "page_url": "https://github.com/ryuya0124/gemini-microg-patches/releases/tag/v0.3.26",
+  "version": "0.3.26"
 }
