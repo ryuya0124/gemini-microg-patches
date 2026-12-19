@@ -30,3 +30,22 @@ scripts/emulator/test-icons.sh emulator-5652 build/icon-preview.png \
 - Gemini 332、345、361 の元 APK で検証した。361 は単体版でも 4 デザインを確認した。353 は既存のパッチ済み APK で ID と参照先を確認した。元 APK での再パッチは未検証。
 - Android 12 と 17 でそれぞれ 29 件を 48px と 160px で比較し、一致した。Google 17.82.19.ve と Gemini 361 をインストールして起動し、アプリ一覧で Google B、Gemini E、履歴で Gemini E を確認した。
 - パッチ設定の適用には Morphe CLI を使用した。Manager の選択画面と Galaxy での確認は未実施。
+
+## Google の更新抑止を併用する場合
+
+Morphe CLI の複数バンドル指定では、各バンドルの直後にそのパッチとオプションをまとめる。先に両方のバンドルを指定してからアイコンのオプションを付けた場合、パッチ自体は成功しても Google 側の2か所が元の絵柄のままだった。次の順序で 17.85.19.ve と Gemini 444 を確認した。
+
+```sh
+# Google の scripts/patch-apk.sh に渡す追加引数
+-p "$PWD/tools/patches.mpp" -e "Disable Play Store updates" \
+  -p "$mpp" -e "Google and Gemini icons" -OgoogleIcon=c -OgeminiIcon=c
+
+# Gemini の追加引数
+-p "$mpp" -e "Gemini launcher icon" -OgeminiIcon=c
+
+# 444 は以前の例と mipmap ID が違う。使用する APK で確認する。
+scripts/emulator/test-icons.sh "$serial" build/icon-preview.png \
+  "$google" 0x7f110012 google_c \
+  "$google" 0x7f110010 gemini_c \
+  "$gemini" 0x7f0f0004 gemini_c
+```
