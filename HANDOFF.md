@@ -339,3 +339,5 @@ Android 17 の文字アイコンはキャッシュなしで再現し、写真取
 - [Google 17.84.16.ve / 17.85.19.ve の対応と検証](docs/testing/google-17.85.19.md)
 
 - [Gemini 444 の版名変更、検出とエミュレーター検証](docs/testing/gemini-444.md)
+
+- [Task の進捗パネル修正と動画の縦横比の調査](docs/testing/task-panel-video.md)（0.3.28-dev.1、ローカル検証）

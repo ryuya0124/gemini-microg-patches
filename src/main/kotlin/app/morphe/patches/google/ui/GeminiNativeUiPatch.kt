@@ -26,6 +26,8 @@ val geminiNativeUiPatch = bytecodePatch(
     })
     execute {
         val spec = VersionHookRegistry.target(HookId.GEMINI_NATIVE_UI, packageMetadata)
+        val sharedPanel = bindTaskProgress()
+        VersionHookRegistry.logHook(HookId.GEMINI_NATIVE_UI, "progress", if (sharedPanel) "shared monitor" else "direct controller")
         val picker = classDefBy(VIDEO_PICKER)
         restoreVideoGroups(picker, mutableClassDefBy(picker).methods, packageMetadata.versionCode,
             { classDefBy(it) }, { mutableClassDefBy(it).methods })
