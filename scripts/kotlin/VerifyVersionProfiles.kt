@@ -94,6 +94,7 @@ fun main(args: Array<String>) {
             target.versionCodes?.values?.toSet() == setOf(profile.versionCode.toInt())
         }) { "Morphe must receive the exact supported APK versionCodes for $packageName" }
     }
+    check(VersionHookRegistry.findProfile("com.google.android.apps.bard", "1.0.958859967") == null)
     val google = "com.google.android.googlequicksearchbox"
     check(VersionHookRegistry.findProfile(google, "17.54.18.ve.arm64") == null)
     check(VersionHookRegistry.findProfile(google, "17.70.11.ve.arm64") == null)

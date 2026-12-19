@@ -1,13 +1,13 @@
 {
   "appName": "Gemini launcher",
   "packageName": "com.google.android.apps.bard",
-  "versionName": "1.0.958859967",
-  "versionCode": "332",
+  "versionName": "1.0.411.1041356000.0-release",
+  "versionCode": "444",
   "inputSha256": {
-    "gemini-base.apk": "d080d9d12b78d313bc9bb72f8ee46d131e0d6e30db15901a1a3994a79b969ef6"
+    "gemini-base.apk": "f79df54ffe17a7eaf593e012fb5208400b06e69d951d84ea5ed018419da53ab6"
   },
   "validation": [
-    "2026-09-06: launcher used with verified Google 17.54.18; regenerated DEX matches working build"
+    "Play Store arm64 base, API 32. Signing certificate checked against Gemini 361."
   ],
   "hooks": {
     "GEMINI_TARGET_REDIRECT": {
@@ -20,11 +20,29 @@
         "com.google.android.googlequicksearchbox"
       ],
       "methodSignatures": [],
-      "expectedMatches": 7,
+      "expectedMatches": 5,
       "integers": {},
       "values": {},
       "enabled": true,
-      "description": "Replace seven exact-package string references with the cloned Google package."
+      "description": "Replace five exact-package references with the cloned Google package."
+    },
+    "GEMINI_ERROR_LOGO_FALLBACK": {
+      "className": null,
+      "methodName": null,
+      "methodDescriptor": null,
+      "fieldName": null,
+      "fieldType": null,
+      "anchorStrings": [],
+      "methodSignatures": [],
+      "expectedMatches": 1,
+      "integers": {},
+      "values": {
+        "style": "BardErrorLogo",
+        "attribute": "android:src",
+        "fallback": "@android:drawable/ic_dialog_info"
+      },
+      "enabled": true,
+      "description": "Use a framework drawable on the native error screen, whose original logo is supplied only by density splits. Keep the original error checks and actions."
     },
     "SPLIT_RESTRICTION_REMOVAL": {
       "className": null,

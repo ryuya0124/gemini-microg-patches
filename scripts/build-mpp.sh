@@ -21,4 +21,7 @@ grep -Fq 'Compatible versions:' "$BUILD_DIR/mpp-patch-list.txt" || fail 'Missing
 if grep -Eq '17[.]54[.]18[.]ve[.]arm64|17[.]70[.]11[.]ve[.]arm64|301800642|301827586|17[.]72[.]17[.]ve[.]arm64|17[.]76[.]20[.]ve[.]arm64|301831138|301838242' "$BUILD_DIR/mpp-patch-list.txt"; then
   fail 'Retired Google version found in Morphe compatibility metadata'
 fi
+if grep -Fq '1.0.958859967' "$BUILD_DIR/mpp-patch-list.txt"; then
+  fail 'Retired Gemini version found in Morphe compatibility metadata'
+fi
 printf 'Verified Morphe bundle: %s\n' "$bundle"
