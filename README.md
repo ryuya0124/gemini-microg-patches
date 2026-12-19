@@ -26,7 +26,7 @@ Morphe登録用JSON / Morphe source JSON · [GitLab](https://gitlab.com/ryuya012
 ### インストール
 
 1. **Morphe Manager 2.7.1以降**を用意します。Android端末でこのページの **Add to Morphe Manager** をタップし、安定版のパッチソースを追加します。
-2. Google **17.85.19.ve.arm64** の単体APKと Gemini **1.0.1029085851** の元APKを用意し、両方を **標準のパッチ選択** で処理します。Android 12では、GoogleはAndroid 11以降向け、GeminiはAndroid 9以降向けのバリアントを選びます。[対応APKとバリアント](docs/setup-en.md#input-versions-and-variants)
+2. Google **17.85.19.ve.arm64** の単体APKと Gemini **1.0.411.1041356000.0-release**（444、Android 12L以降）の元APKを用意し、両方を **標準のパッチ選択** で処理します。Android 12（API 31）では、GoogleはAndroid 11以降向け、Geminiは **1.0.1029085851**（361）のAndroid 9以降向けを選びます。[対応APKとバリアント](docs/setup-en.md#input-versions-and-variants)
 3. 端末標準のGoogleアプリを残した状態で、使用するプロファイルにmicroG、パッチ済みGoogle、パッチ済みGeminiをインストールします。セキュアフォルダで使う場合は、3つともフォルダ内にインストールします。microGにアカウントを追加してからGemini (Morphe)を開き、案内に沿ってアカウントへのアクセスを許可します。
 
 Google と Gemini は同じ MPP でパッチしてください。Gemini のアイコンから起動したときに Google 側のパッチが古い、または不明と表示されたら、同じ MPP で Google の元 APK を再パッチして上書きしてください。v0.3.22 以前の Google 側のパッチは「不明」と表示されます。
@@ -57,7 +57,7 @@ Gemini’s work-profile restrictions limit use of the official app inside Samsun
 ### Installation
 
 1. Use **Morphe Manager 2.7.1 or newer**. Tap **Add to Morphe Manager** at the top of this page on your Android device to add the stable patch source.
-2. Get the original APKs for the standalone Google **17.85.19.ve.arm64** APK and Gemini **1.0.1029085851**. Patch both using the **default patch selection**. On Android 12, choose the Google variant for Android 11+ and the Gemini variant for Android 9+. [Supported APK variants](docs/setup-en.md#input-versions-and-variants)
+2. Patch the standalone Google **17.85.19.ve.arm64** APK and Gemini **1.0.411.1041356000.0-release** (444, Android 12L or later) using the **default patch selection**. On Android 12 (API 31), choose the Google variant for Android 11+ and the Gemini **1.0.1029085851** (361) variant for Android 9+. [Supported APK variants](docs/setup-en.md#input-versions-and-variants)
 3. Keep the system Google app installed. Install microG and both patched apps in the profile you want to use. For Secure Folder, install all three inside the folder. Add your account to microG, open Gemini (Morphe), and follow the prompts to grant account access.
 
 Patch Google and Gemini with the same MPP. If launching Gemini from its icon shows an old or unknown Google patch version, repatch the original Google APK with the same MPP and install it over the patched Google app. Google apps patched with v0.3.22 or earlier show an unknown version.

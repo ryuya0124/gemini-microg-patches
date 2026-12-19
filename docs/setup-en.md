@@ -6,7 +6,7 @@ Gemini is a launcher. Its native assistant/chat implementation is in the **Googl
 
 ## Input versions and variants
 
-The latest supported pair is **Google 17.85.19.ve.arm64 (standalone APK)** and **Gemini 1.0.1029085851**. For Android 12, use the Google standalone APK for Android 11+ and the Gemini APK for Android 9+. [Exact supported versions and codes](versions/README.md)
+The latest supported pair is **Google 17.85.19.ve.arm64 (standalone APK)** and **Gemini 1.0.411.1041356000.0-release (444)**. Gemini 444 requires Android 12L (API 32) or later. On Android 12 (API 31), use the Google standalone APK for Android 11+ and the **Gemini 1.0.1029085851 (361)** APK for Android 9+. [Exact supported versions and codes](versions/README.md)
 
 | Component | Current local build input / tested version | Minimum Android |
 | --- | --- | --- |
