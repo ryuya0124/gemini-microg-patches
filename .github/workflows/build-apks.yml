@@ -16,7 +16,6 @@ jobs:
       - name: Download configured APK inputs
         env:
           GOOGLE_BASE_APK_URL: ${{ secrets.GOOGLE_BASE_APK_URL }}
-          GOOGLE_SPLIT_APK_URL: ${{ secrets.GOOGLE_SPLIT_APK_URL }}
           GEMINI_BASE_APK_URL: ${{ secrets.GEMINI_BASE_APK_URL }}
         run: bash scripts/download-ci-inputs.sh
       - run: scripts/check-inputs.sh

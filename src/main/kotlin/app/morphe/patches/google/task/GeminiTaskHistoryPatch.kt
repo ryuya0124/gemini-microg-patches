@@ -86,7 +86,13 @@ val geminiTaskHistoryPatch = bytecodePatch(
             val nativeCall = (dispatch as ReferenceInstruction).reference as MethodReference
             val continuation = types.last()
             val continuationIndex = nativeCall.parameterTypes.indexOf(continuation)
-            check(continuationIndex >= 0 && native.parameterTypes.size == 6)
+            val singlePage = spec.values["singleGoalsPage"] == "true"
+            check(continuationIndex >= 0 && native.parameterTypes.size == (if (singlePage) 2 else 6))
+            if (singlePage) {
+                check(native.parameterTypes.first().toString() == "I" && spec.value("serviceClass") == adapterOwner)
+                val service = owner.fields.single { it.name == spec.value("serviceField") }.type
+                check(service == adapterOwner || service in adapterClass.interfaces)
+            }
             val continuationRegister = dispatch.startRegister + continuationIndex
             val copies = nativeCode.instructions.filterIsInstance<com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction>()
                 .count {
