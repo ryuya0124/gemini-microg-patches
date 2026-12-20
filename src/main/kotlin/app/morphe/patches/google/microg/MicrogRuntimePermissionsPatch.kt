@@ -24,6 +24,7 @@ val microgRuntimePermissionsPatch = bytecodePatch(
         }
     })
     execute {
+        bindDiscoverSignIn()
         val spec = VersionHookRegistry.target(HookId.MICROG_RUNTIME_PERMISSIONS, packageMetadata)
         val activity = mutableClassDefBy(classDefByOrNull(
             requireNotNull(spec.className)

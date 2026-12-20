@@ -42,6 +42,7 @@ fun main(args: Array<String>) {
         check("Lapp/geminipatch/extension/MicrogPermissions\$PermissionDialog;" in runtimeTypes)
         check("Lapp/geminipatch/extension/MicrogUpdates;" in runtimeTypes)
         check("Lapp/geminipatch/extension/AccountRefresh;" in runtimeTypes)
+        check("Lapp/geminipatch/extension/DiscoverSignIn;" in runtimeTypes)
         check("Lapp/geminipatch/extension/MicrogUpdates\$UpdateDialog;" in runtimeTypes)
         val update = checkNotNull(jar.getJarEntry("extensions/conversation-update.bin")) { "Missing conversation update runtime extension" }
         val updateTypes = jar.getInputStream(update).buffered().use {
