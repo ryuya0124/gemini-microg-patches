@@ -1,5 +1,6 @@
 package app.morphe.patches.google.microg
 
+import app.morphe.patches.google.common.patchLogger
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.bytecodePatch
@@ -46,6 +47,6 @@ val microgRuntimePermissionsPatch = bytecodePatch(
         check(receiverRegister <= 15)
         method.addInstructions(insertion,
             "invoke-static {$receiver}, Lapp/geminipatch/extension/MicrogPermissions;->onCreate(Landroid/app/Activity;)V")
-        println("[MicroG Account Permissions] Added account-permission explanation")
+        patchLogger.info("[MicroG Account Permissions] Added account-permission explanation")
     }
 }

@@ -52,6 +52,9 @@ version="$(jq -er '.version' "$ROOT/patches-bundle.json")"
 printf 'package app.morphe.patches.google.common\ninternal const val MPP_VERSION = "%s"\n' "$version" > "$extension_dir/BundleVersion.kt"
 "$KOTLINC" "$ROOT/src/main/kotlin" "$extension_dir/BundleVersion.kt" -cp "$MORPHE_API" -d "$BUILD_DIR/gemini-patches.jar"
 printf 'Patcher-Version: %s\n' "$MORPHE_PATCHER_API_VERSION" > "$extension_dir/manifest.mf"
+mkdir -p "$extension_dir/resources/META-INF/morphe"
+"$JAVA" -cp "$MORPHE_API" "$ROOT/scripts/java/BuildPatchIndex.java" \
+  "$BUILD_DIR/gemini-patches.jar" "$extension_dir/resources/META-INF/morphe/patch-classes"
 jar ufm "$BUILD_DIR/gemini-patches.jar" "$extension_dir/manifest.mf" \
-  -C "$extension_dir/resources" extensions
+  -C "$extension_dir/resources" extensions -C "$extension_dir/resources" META-INF/morphe/patch-classes
 printf 'Built %s\n' "$BUILD_DIR/gemini-patches.jar"

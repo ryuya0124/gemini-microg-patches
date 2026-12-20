@@ -341,3 +341,7 @@ Android 17 の文字アイコンはキャッシュなしで再現し、写真取
 - [Gemini 444 の版名変更、検出とエミュレーター検証](docs/testing/gemini-444.md)
 
 - [Task の進捗パネル修正と動画の縦横比の調査](docs/testing/task-panel-video.md)（0.3.28-dev.1、ローカル検証）
+
+## Morphe Manager 2.11.0 / 2.12.0-dev.6
+
+[MPP の読み込み、対応端末情報、警告とメモリの検証](docs/testing/manager-2.12.md)。0.3.29-dev.1 はローカル検証用。Manager から Gemini 361 が案内されても 444 の元 APK を選択できる。
