@@ -357,3 +357,7 @@ Android 17 の文字アイコンはキャッシュなしで再現し、写真取
 ## v0.3.30
 
 [Discover 未ログイン案内の正式版確認](docs/testing/discover-signed-out.md#正式版-0330)。今後の Google アプリ対応では、既定の MicroG Account Permissions に含まれる Discover の描画処理を全入力で検出し、認証エラーとオフラインの表示を分けて確認する。
+
+## microG の位置情報サービス
+
+[接続の条件と確認結果](docs/testing/microg-location.md)。microG に位置情報の権限がある場合だけ接続する。ログイン後の Gemini での動作は未確認。
