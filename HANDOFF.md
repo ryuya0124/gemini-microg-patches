@@ -361,3 +361,7 @@ Android 17 の文字アイコンはキャッシュなしで再現し、写真取
 ## microG の位置情報サービス
 
 [接続の条件と確認結果](docs/testing/microg-location.md)。microG に位置情報の権限がある場合だけ接続する。ログイン後の Gemini での動作は未確認。
+
+## 音声入力の言語
+
+[Gemini が聞き取る言語](docs/testing/voice-languages.md)。17.85.19.ve のみ登録。ログイン後の Gemini での動作は未確認。
