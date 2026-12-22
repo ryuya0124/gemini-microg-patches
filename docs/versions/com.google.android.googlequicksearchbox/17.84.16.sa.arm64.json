@@ -1,19 +1,18 @@
 {
   "appName": "Google App (AGSA)",
   "packageName": "com.google.android.googlequicksearchbox",
-  "versionName": "17.80.18.ve.arm64",
-  "versionCode": "301844614",
+  "versionName": "17.84.16.sa.arm64",
+  "versionCode": "301851801",
   "minSdk": 30,
   "inputSha256": {
-    "google-base.apk": "349ac65cbb9e1afbcb1645b5f401110c1773364eb5911e65f8308af7eaeffde3"
+    "google-base.apk": "862765e867a0cafc8ef6ef8b26b3f712bab2f7e1d2bcc909492a13a78c35027d"
   },
   "validation": [
-    "2026-12-05: Google-signed nodpi APK, SDK 30; DexKit and static DEX comparison to 17.78.14.ve.arm64",
-    "2026-12-05: 13 default patches and structural verification passed; API 31 and 37 reached Gemini sign-in"
+    "Standalone arm64-v8a APK, API 30. DEX compared with 17.82.19.ve.arm64."
   ],
   "hooks": {
     "GEMINI_DRIVE_SELECTION": {
-      "className": "Leeui;",
+      "className": "Leqax;",
       "methodName": "d",
       "methodDescriptor": "(Ljava/lang/String;ZILjava/util/Set;IZ)Landroid/content/Intent;",
       "fieldName": null,
@@ -32,9 +31,9 @@
       "description": "Route the Drive metadata request to a private picker in this Google clone."
     },
     "GEMINI_LOCATION_FALLBACK": {
-      "className": "Lamfh;",
-      "methodName": "b",
-      "methodDescriptor": "(Lhvxd;)Ljava/lang/Object;",
+      "className": "Laooj;",
+      "methodName": "c",
+      "methodDescriptor": "(Liklc;)Ljava/lang/Object;",
       "fieldName": "a",
       "fieldType": "Landroid/content/Context;",
       "anchorStrings": [],
@@ -42,8 +41,8 @@
       "expectedMatches": null,
       "integers": {},
       "values": {
-        "locationCall": "Lfnwb;->b(Lfoqi;ILcom/google/android/gms/location/CurrentLocationRequest;)Lcom/google/common/util/concurrent/ListenableFuture;",
-        "exception": "Ldtia;",
+        "locationCall": "Lgaiy;->b(Lgbeb;ILcom/google/android/gms/location/CurrentLocationRequest;)Lcom/google/common/util/concurrent/ListenableFuture;",
+        "exception": "Leepi;",
         "exceptionStatus": "a",
         "statusCode": "f"
       },
@@ -51,7 +50,7 @@
       "description": "Recover only when the fresh location API is unavailable."
     },
     "GEMINI_ASSISTANT_ACTIVATION": {
-      "className": "Laizd;",
+      "className": "Lakyx;",
       "methodName": "invokeSuspend",
       "methodDescriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
       "fieldName": "d",
@@ -63,13 +62,13 @@
       "expectedMatches": 1,
       "integers": {},
       "values": {
-        "checkerClass": "Laize;"
+        "checkerClass": "Lakyy;"
       },
       "enabled": true,
       "description": "TngMaStatusChecker force-enabled read for the Android assistant overlay."
     },
     "GEMINI_MODEL_POLICY": {
-      "className": "Lajzv;",
+      "className": "Lamaa;",
       "methodName": "invokeSuspend",
       "methodDescriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
       "fieldName": null,
@@ -81,10 +80,10 @@
       "expectedMatches": 1,
       "integers": {},
       "values": {
-        "policy": "Lajyg;->s:Lgufw;",
-        "catalog": "Lajyg;->e:Lhhkg;",
-        "incomingCatalog": "Lgtpi;->o:Lhhkg;",
-        "incomingAdvanced": "Lgtpi;->i:Z"
+        "policy": "Lalyc;->q:Lhiid;",
+        "catalog": "Lalyc;->e:Lhvul;",
+        "incomingCatalog": "Lhhrf;->o:Lhvul;",
+        "incomingAdvanced": "Lhhrf;->i:Z"
       },
       "enabled": true,
       "description": "Keep the account's existing model policy on incomplete refreshes with the same catalog and advanced status."
@@ -97,47 +96,42 @@
       "fieldType": null,
       "anchorStrings": [],
       "methodSignatures": [],
-      "expectedMatches": 32,
+      "expectedMatches": 27,
       "integers": {},
       "values": {
-        "45753285": "Lxqc;->mx()Z",
-        "45711848": "Lxqc;->mm()Z",
-        "45716822": "Lxpi;->iu()Z",
-        "45752743": "Lhsow;->d()Z",
-        "45755069": "Lxqc;->mt()Z",
-        "45755070": "Lxqc;->ms()Z",
-        "45755071": "Lxqc;->mu()Z",
-        "45756089": "Lxqc;->lL()Z",
-        "45770026": "Lxqc;->kQ()Z",
-        "45773888": "Lxqc;->mz()Z",
-        "45778998": "Lxqb;->be()Z",
-        "45795017": "Lxpv;->mg()Z",
-        "45800160": "Lxpi;->jS()Z",
-        "45806255": "Lhsop;->x(Lxnu;)Z",
-        "45806994": "Lxpv;->ee()Z",
-        "45807599": "Lxpi;->jF()Z",
-        "45808993": "Lxta;->l()Lbxxg;",
-        "45819415": "Lxqc;->oi()Z",
-        "45828457": "Lhsow;->ah()Z",
-        "45827031": "Lxpv;->mn()Z",
-        "45832874": "Lxqb;->bg()Z",
-        "45835592": "Lhsns;->d()Z",
-        "45843081": "Lhsop;->ay(Lxnu;)Z",
-        "45848502": "Lhsop;->aN(Lxnu;)Z",
-        "45849928": "Lxqc;->kW()Z",
-        "45851158": "Lxqc;->nz()Z",
-        "45851975": "Lxpi;->jD()Z",
-        "45857032": "Lxqc;->lP()Z",
-        "45877583": "Lxkw;->ew()Lbdlu;",
-        "45877723": "Lxkw;->ew()Lbdlu;",
-        "45880374": "Lxpi;->jm()Z",
-        "45883590": "Lxpv;->kW()Z"
+        "45711848": "Lxty;->nF()Z",
+        "45716822": "Lxtf;->jS()Z",
+        "45752743": "Lihdx;->b(Lxrr;)Z",
+        "45753285": "Lxty;->nP()Z",
+        "45755069": "Lxty;->nL()Z",
+        "45755070": "Lxty;->nK()Z",
+        "45755071": "Lxty;->nM()Z",
+        "45756089": "Lxty;->na()Z",
+        "45770026": "Lxti;->aT()Lbulu;",
+        "45773888": "Lxty;->nR()Z",
+        "45795017": "Lxtx;->dj()Z",
+        "45800160": "Lxti;->lA()Z",
+        "45806255": "Liheb;->s()Z",
+        "45806994": "Lxti;->fH()Z",
+        "45807599": "Lxti;->dh()Z",
+        "45808993": "Lxxj;->t()Lcckn;",
+        "45819415": "Lxty;->nD()Z",
+        "45827031": "Lxtx;->do()Z",
+        "45832874": "Lxtx;->dF()Z",
+        "45843081": "Lihdx;->aE(Lxrr;)Z",
+        "45849928": "Lxty;->jf()Z",
+        "45851158": "Lxty;->oX()Z",
+        "45857032": "Lxty;->ne()Z",
+        "45877583": "Lxos;->eo()Lbgnv;",
+        "45877723": "Lxos;->eo()Lbgnv;",
+        "45880374": "Lxti;->kT()Z",
+        "45883590": "Lxtx;->et()Z"
       },
       "enabled": true,
-      "description": "Observed native Gemini presentation flags and exact DEX readers."
+      "description": "Native Gemini presentation flags with live readers in this build."
     },
     "GEMINI_MANAGED_PROFILE_GATE": {
-      "className": "Laiwt;",
+      "className": "Lakwn;",
       "methodName": "b",
       "methodDescriptor": "()Z",
       "fieldName": null,
@@ -153,31 +147,31 @@
       "description": "App-local Gemini managed-profile gate."
     },
     "GEMINI_TASK_HISTORY": {
-      "className": "Laoss;",
+      "className": "Larie;",
       "methodName": "g",
-      "methodDescriptor": "(Ljava/lang/String;Lapdp;Laotm;Lhfea;Lhvxd;)Ljava/lang/Object;",
+      "methodDescriptor": "(Ljava/lang/String;Lartj;Larix;Lhtnx;Liklc;)Ljava/lang/Object;",
       "fieldName": null,
       "fieldType": null,
       "anchorStrings": [
         "Fetching NonPinned conversations because Pinned request"
       ],
       "methodSignatures": [
-        "Laoss;->e(Laoum;Lapdp;ZLaotm;Lhfea;Lhvxd;)Ljava/lang/Object;"
+        "Larie;->e(Larjz;Lartj;ZLarix;Lhtnx;Liklc;)Ljava/lang/Object;"
       ],
       "expectedMatches": 2,
       "integers": {},
       "values": {
-        "suspendedClass": "Lhvxn;",
+        "suspendedClass": "Liklm;",
         "suspendedField": "a",
         "serviceField": "c",
-        "serviceClass": "Latut;",
-        "goalsMethod": "cA",
+        "serviceClass": "Lawxz;",
+        "goalsMethod": "morpheListTaskGoals",
         "combinedHistoryField": "h",
-        "historyPageClass": "Laorz;",
+        "historyPageClass": "Larhl;",
         "rowsField": "a",
         "chatTokenField": "b",
-        "chatTokenClass": "Laoum;",
-        "goalsPageClass": "Lgsza;",
+        "chatTokenClass": "Larjz;",
+        "goalsPageClass": "Lhgzw;",
         "goalsField": "b",
         "goalsTokenField": "c",
         "goalConversationsField": "h",
@@ -187,11 +181,11 @@
         "goalCreatedField": "f",
         "goalUpdatedField": "g",
         "goalSeenField": "j",
-        "threadClass": "Lgtgl;",
+        "threadClass": "Lhhif;",
         "threadDefaultField": "a",
         "goalTitleField": "e",
         "goalPinnedField": "k",
-        "failureClass": "Lhvtp;",
+        "failureClass": "Likhq;",
         "failureField": "a",
         "threadTitleField": "f",
         "threadPinnedField": "g",
@@ -199,19 +193,23 @@
         "threadUnreadField": "k",
         "threadAgentField": "q",
         "threadStateField": "t",
-        "unreadClass": "Lgund;",
+        "unreadClass": "Lhipu;",
         "unreadDefaultField": "a",
         "unreadPresenceField": "b",
         "unreadCountField": "c",
         "threadPresenceField": "b",
         "timestampSecondsField": "b",
-        "timestampNanosField": "c"
+        "timestampNanosField": "c",
+        "olderGoalsAdapter": "Lawxz;",
+        "olderGoalsMethod": "Lawxz;->cK(ILbeur;)Ljava/lang/Object;",
+        "olderGoalsDispatch": "Lawxz;->de(Lawxz;Ljava/lang/String;Liijg;Lj$/time/Duration;Ljava/lang/Integer;Lhips;Lhhek;Lkotlin/jvm/functions/Function1;Liklc;I)Ljava/lang/Object;",
+        "singleGoalsPage": "true"
       },
       "enabled": true,
       "description": "Merge Task conversations through the signed-in account’s native list request."
     },
     "GEMINI_ACCOUNT_AVATAR": {
-      "className": "Layuu;",
+      "className": "Lbcju;",
       "methodName": null,
       "methodDescriptor": null,
       "fieldName": null,
@@ -220,23 +218,22 @@
         "ACCOUNT_AVATAR_FRAGMENT"
       ],
       "methodSignatures": [
-        "Layuu;->c(Landroid/support/v4/app/Fragment;Lcom/google/apps/tiktok/account/AccountId;)Layuv;",
-        "Layuu;->d(Landroid/support/v4/app/Fragment;Lcom/google/apps/tiktok/account/AccountId;)Layuv;"
+        "Lbcju;->c(Landroid/support/v4/app/Fragment;Lcom/google/apps/tiktok/account/AccountId;)Lbcjv;"
       ],
-      "expectedMatches": 2,
+      "expectedMatches": 1,
       "integers": {},
       "values": {
-        "photoMethod": "Levgo;->j(Levgl;Ljava/lang/String;I)Lhajb;",
-        "primary": "Levgo;->d:Levhh;",
-        "backup": "Levgo;->b:Levfx;"
+        "photoMethod": "Lfgui;->j(Lfguc;Ljava/lang/String;I)Lhonv;",
+        "primary": "Lfgui;->d:Lfgvb;",
+        "backup": "Lfgui;->b:Lfgtn;"
       },
       "enabled": true,
       "description": "Scope account menu and toolbar avatar fragments to the active local account."
     },
     "GEMINI_PRIMARY_LOCALE": {
-      "className": "Laoav;",
+      "className": "Laqod;",
       "methodName": "d",
-      "methodDescriptor": "(Ljava/util/Locale;Lhvxd;)Ljava/lang/Object;",
+      "methodDescriptor": "(Ljava/util/Locale;Liklc;)Ljava/lang/Object;",
       "fieldName": null,
       "fieldType": null,
       "anchorStrings": [
@@ -254,8 +251,8 @@
       "description": "Save the primary language using Gemini's own locale store in the clone."
     },
     "GEMINI_TASK_SWITCH": {
-      "className": "Lhsns;",
-      "methodName": "bb",
+      "className": "Lihde;",
+      "methodName": "bv",
       "methodDescriptor": "()Z",
       "fieldName": null,
       "fieldType": null,
@@ -265,15 +262,15 @@
       "methodSignatures": [],
       "expectedMatches": 1,
       "integers": {
-        "namespace": 4
+        "namespace": 6
       },
       "values": {},
       "enabled": true,
       "description": "Use the same native Task feature reader for the switch and its consumers."
     },
     "CONVERSATION_UPDATE_WARNING": {
-      "className": "Latef;",
-      "methodName": "a",
+      "className": "Lawcq;",
+      "methodName": "c",
       "methodDescriptor": "(Ljava/lang/Object;)V",
       "fieldName": null,
       "fieldType": null,
@@ -281,7 +278,7 @@
         "Not intercepting onMessage of method %s due to non-proto message type!"
       ],
       "methodSignatures": [
-        "Lamst;-><init>(Lgsws;)V"
+        "Lapco;-><init>(Lhgxl;)V"
       ],
       "expectedMatches": 1,
       "integers": {
@@ -290,10 +287,10 @@
         "replyThreadPresence": 1024
       },
       "values": {
-        "receiverParent": "Lhtvi;",
-        "historyResponse": "Lgsyd;",
-        "replyResponse": "Lgsws;",
-        "warningType": "Lgvrn;",
+        "receiverParent": "Liijz;",
+        "historyResponse": "Lhgyz;",
+        "replyResponse": "Lhgxl;",
+        "warningType": "Lhjug;",
         "presenceField": "b",
         "historyWarningFields": "d",
         "replyWarningFields": "p,q",
@@ -305,7 +302,7 @@
       "description": "Remove the recognized update notice from history and reply protobufs while preserving the response."
     },
     "DEVICE_COMPLIANCE_FEATURE": {
-      "className": "Lehba;",
+      "className": "Leslk;",
       "methodName": "c",
       "methodDescriptor": "()Z",
       "fieldName": null,
@@ -323,7 +320,7 @@
       "description": "Feature-disabled logging and the negated flag moved into c(); verify the XOR and branch before editing."
     },
     "DEVICE_COMPLIANCE_REDIRECT": {
-      "className": "Lehay;",
+      "className": "Lesli;",
       "methodName": "invoke",
       "methodDescriptor": "()Ljava/lang/Object;",
       "fieldName": null,
@@ -339,9 +336,9 @@
       "description": "Skip only the local warning-launch branch; does not certify the device or change server integrity results."
     },
     "WORK_PROFILE_BYPASS": {
-      "className": "Lahtq;",
-      "methodName": "b",
-      "methodDescriptor": "(Lcom/google/apps/tiktok/account/AccountId;Lhvxd;)Ljava/lang/Object;",
+      "className": "Lajtc;",
+      "methodName": "a",
+      "methodDescriptor": "(Lcom/google/apps/tiktok/account/AccountId;Liklc;)Ljava/lang/Object;",
       "fieldName": null,
       "fieldType": null,
       "anchorStrings": [
@@ -352,21 +349,21 @@
       "expectedMatches": 1,
       "integers": {
         "lookback": 64,
-        "branchIndex": 86,
-        "branchRegister": 11,
-        "branchTargetCodeUnit": 337,
-        "observedRegisters": 13
+        "branchIndex": 52,
+        "branchRegister": 2,
+        "branchTargetCodeUnit": 267,
+        "observedRegisters": 11
       },
       "values": {
-        "branchConditionReference": "Lahtq$f;->kg()Z"
+        "branchConditionReference": "Lajtc$f;->kM()Z"
       },
       "enabled": true,
       "description": "The work-profile redirect checks kg() again at the shared fresh and resumed path."
     },
     "WORK_PROFILE_ELIGIBILITY": {
-      "className": "Lappw;",
+      "className": "Lasgd;",
       "methodName": "l",
-      "methodDescriptor": "(Lhvxd;)Ljava/lang/Object;",
+      "methodDescriptor": "(Liklc;)Ljava/lang/Object;",
       "fieldName": "x",
       "fieldType": "Z",
       "anchorStrings": [
@@ -406,7 +403,7 @@
       "description": "Insert after the wrapper clears o:Z following the delegate g, while v3 still contains MainActivity."
     },
     "PROCESS_NAME_REDIRECT": {
-      "className": "Lexfq;",
+      "className": "Lfiwr;",
       "methodName": "b",
       "methodDescriptor": "()Ljava/lang/String;",
       "fieldName": null,
@@ -422,7 +419,7 @@
       "description": "One provider return site; strip .morphe only for the compiled Dagger process-name switch."
     },
     "MAIN_PROCESS_CHECK": {
-      "className": "Lexfm;",
+      "className": "Lfiwn;",
       "methodName": "b",
       "methodDescriptor": "()Z",
       "fieldName": null,
@@ -438,7 +435,7 @@
       "description": "The anchor is in exfm.a; exfm.b compares the provider's result against the main process name."
     },
     "GMS_SIGNATURE_BYPASS": {
-      "className": "Ldthn;",
+      "className": "Leeor;",
       "methodName": "b",
       "methodDescriptor": "(Landroid/content/Context;I)I",
       "fieldName": null,
@@ -456,7 +453,7 @@
       "description": ""
     },
     "GMS_CERTIFICATE_VERIFIER": {
-      "className": "Ldtho;",
+      "className": "Leeos;",
       "methodName": null,
       "methodDescriptor": null,
       "fieldName": null,
@@ -538,57 +535,58 @@
       "description": "Google (Morphe)"
     },
     "GEMINI_HAPTICS": {
-      "className": "Lchxf;",
-      "methodName": "m",
-      "methodDescriptor": "(Laxdi;Landroidx/preference/PreferenceScreen;Lhvxd;)Ljava/lang/Object;",
+      "className": "Lcntg;",
+      "methodName": "z",
+      "methodDescriptor": "(Landroidx/preference/PreferenceGroup;Liklc;)Ljava/lang/Object;",
       "fieldName": null,
       "fieldType": null,
       "anchorStrings": [
         "RobinSettingsPreferenceFragment: report problem feedback tap listener"
       ],
       "methodSignatures": [
-        "Lbwtl;->a(Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lbwtm;->a(Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lbwst;->a(Lbwsl;)V",
-        "Lbwwh;->onScroll(Landroid/view/MotionEvent;Landroid/view/MotionEvent;FF)Z",
-        "Lbwwj;->c(Landroid/view/View;Z)V",
-        "Lccrj;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lbxda;->onScroll(Landroid/view/MotionEvent;Landroid/view/MotionEvent;FF)Z",
-        "Lbras;->i(Lbrbj;Landroid/graphics/Point;Lhvzl;Lazhp;Lbjmx;)Z",
-        "Lcom/google/android/apps/search/assistant/surfaces/voice/robin/ui/extensions/mediagen/editor/ui/views/EditorCanvasView;->g(Lcom/google/android/apps/search/assistant/surfaces/voice/robin/ui/extensions/mediagen/editor/ui/views/EditorCanvasView;)Lhvud;",
-        "Lclnv;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lclnx;->f()V",
-        "Lclnx;->g()V",
-        "Lccnv;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lccnz;->invoke()Ljava/lang/Object;",
-        "Lccoh;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lccoo;->invoke()Ljava/lang/Object;",
-        "Lccpm;->a(Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lccpo;->a(Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lccpp;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lccpy;->invoke()Ljava/lang/Object;",
-        "Lbyfn;->a(Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lbygi;->invoke()Ljava/lang/Object;",
-        "Lbygx;->a(Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lbygz;->invoke()Ljava/lang/Object;",
-        "Lbyhb;->invoke()Ljava/lang/Object;",
-        "Lbyhk;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lbyif;->a(Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lcnkw;->invoke()Ljava/lang/Object;"
+        "Lcbfo;->a(Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lcbfp;->a(Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lcbew;->a(Lcbeo;)V",
+        "Lcbil;->onScroll(Landroid/view/MotionEvent;Landroid/view/MotionEvent;FF)Z",
+        "Lcbin;->c(Landroid/view/View;Z)V",
+        "Lchsp;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lcbps;->onScroll(Landroid/view/MotionEvent;Landroid/view/MotionEvent;FF)Z",
+        "Lbvha;->i(Lbvhs;Landroid/graphics/Point;Liknj;Lbvhm;Lbndx;)Z",
+        "Lcom/google/android/apps/search/assistant/surfaces/voice/robin/ui/extensions/mediagen/editor/ui/views/EditorCanvasView;->i(Lcom/google/android/apps/search/assistant/surfaces/voice/robin/ui/extensions/mediagen/editor/ui/views/EditorCanvasView;)Likie;",
+        "Lcrrg;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lcrri;->f()V",
+        "Lcrri;->g()V",
+        "Lchpa;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lchpe;->invoke()Ljava/lang/Object;",
+        "Lchpm;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lchpt;->invoke()Ljava/lang/Object;",
+        "Lchqs;->a(Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lchqu;->a(Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lchqv;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lchre;->invoke()Ljava/lang/Object;",
+        "Lccuh;->a(Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lccvh;->invoke()Ljava/lang/Object;",
+        "Lccvp;->a(Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lccvr;->invoke()Ljava/lang/Object;",
+        "Lccvs;->invoke()Ljava/lang/Object;",
+        "Lccwd;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lccwy;->a(Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lctse;->invoke()Ljava/lang/Object;"
       ],
       "expectedMatches": 39,
       "integers": {
-        "settingsRegisters": 21,
-        "screenParameter": 2
+        "settingsRegisters": 7,
+        "screenParameter": 1
       },
       "values": {
-        "findPreference": "ae",
-        "setKey": "I",
-        "setTitle": "K",
-        "addPreference": "ab",
+        "findPreference": "af",
+        "setKey": "J",
+        "setTitle": "L",
+        "addPreference": "ac",
         "listenerField": "n",
         "persistentField": "w",
-        "setChecked": "k"
+        "setChecked": "k",
+        "applicationClass": "Lcom/google/android/apps/gsa/binaries/satin/app/SatinMultiprocessRoot_Application;"
       },
       "enabled": true,
       "description": "Gate Gemini view feedback from floaty controls, image tools and other verified Gemini surfaces."
@@ -604,15 +602,15 @@
         "Playing haptic feedback"
       ],
       "methodSignatures": [
-        "Laucl;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lbowd;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lbowb;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
-        "Lavvl;->b(Lavvb;Lhvxd;)Ljava/lang/Object;"
+        "Laxbb;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lbsmq;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+        "Lbsmo;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+        "Layzq;->b(Layzc;Liklc;)Ljava/lang/Object;"
       ],
       "expectedMatches": 4,
       "integers": {},
       "values": {
-        "vibrateReference": "Lavj$$ExternalSyntheticApiModelOutline0;->m(Landroid/os/Vibrator;Landroid/os/VibrationEffect;)V"
+        "vibrateReference": "Lavw$$ExternalSyntheticApiModelOutline0;->m(Landroid/os/Vibrator;Landroid/os/VibrationEffect;)V"
       },
       "enabled": true,
       "description": "Gate the chat waveform player plus Live and Gemini feedback-report cues."
@@ -667,7 +665,7 @@
       "description": "Historical unverified helper name. Fixed AccountId=1 broke token acquisition; never use for a new version."
     },
     "GEMINI_HAPTICS_GROUPED_SETTINGS": {
-      "className": "Lchym;",
+      "className": "Lcnrm;",
       "methodName": "invokeSuspend",
       "methodDescriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
       "fieldName": null,
@@ -677,7 +675,9 @@
       ],
       "methodSignatures": [],
       "expectedMatches": null,
-      "integers": {},
+      "integers": {
+        "groupBeforeBuilder": 1
+      },
       "values": {},
       "enabled": true,
       "description": "Add both vibration switches to the Preferences section of the grouped Compose settings home."
@@ -692,18 +692,17 @@
         "RobinSettingsPreferenceFragment: watermark setting switch listener."
       ],
       "methodSignatures": [
-        "Lchxf;->k(Landroidx/preference/PreferenceGroup;Lhvxd;)Ljava/lang/Object;",
-        "Lciah;->I(Landroidx/preference/PreferenceGroup;Lhvxd;)Ljava/lang/Object;"
+        "Lcntg;->H(Landroidx/preference/PreferenceGroup;Liklc;)Ljava/lang/Object;"
       ],
-      "expectedMatches": 2,
+      "expectedMatches": 1,
       "integers": {},
       "values": {
-        "composeGroup": "chyf",
+        "composeGroup": "cnrf",
         "rowsField": "J",
         "keyField": "s",
         "persistentField": "w",
         "listenerField": "n",
-        "listenerDescriptor": "Lrnr;",
+        "listenerDescriptor": "Lrsb;",
         "setChecked": "k"
       },
       "enabled": true,
