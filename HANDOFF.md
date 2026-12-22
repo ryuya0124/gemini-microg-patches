@@ -365,3 +365,7 @@ Android 17 の文字アイコンはキャッシュなしで再現し、写真取
 ## 音声入力の言語
 
 [Gemini が聞き取る言語](docs/testing/voice-languages.md)。17.85.19.ve のみ登録。ログイン後の Gemini での動作は未確認。
+
+## パッチ済みアプリの連携
+
+[他のパッチ済みアプリを Gemini から使う](docs/testing/patched-apps.md)。Android の API 名だけを使うため版別の追加作業はない。設定への表示は Android 17 の実機で確認した。Gemini からの起動と操作は未確認。

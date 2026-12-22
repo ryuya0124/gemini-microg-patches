@@ -35,7 +35,10 @@ javac -cp "$update_cp" -d "$extension_dir/tests" "$ROOT/scripts/java/VerifyMicro
 javac -cp "$update_cp" -d "$extension_dir/tests" "$ROOT/scripts/java/VerifyDiscoverSignIn.java"
 "$JAVA" -cp "$extension_dir/tests:$update_cp" app.geminipatch.extension.VerifyDiscoverSignIn
 build_extension ConversationUpdateCompatibility.java conversation-update.bin
-build_extension GeminiHaptics.java gemini-haptics.bin "$extension_dir/labels/HapticText.java"
+build_extension GeminiHaptics.java gemini-haptics.bin "$ROOT/extensions/src/main/java/app/geminipatch/extension/"{PatchedApps,PatchedAppsSettings}.java "$extension_dir/labels/HapticText.java"
+apps_cp="$extension_dir/gemini-haptics.bin/classes:$android_jar"
+javac -encoding UTF-8 -cp "$apps_cp" -d "$extension_dir/tests" "$ROOT/scripts/java/VerifyPatchedApps.java"
+"$JAVA" -cp "$extension_dir/tests:$apps_cp" app.geminipatch.extension.VerifyPatchedApps
 build_extension VoiceLanguages.java voice-languages.bin
 voice_cp="$extension_dir/voice-languages.bin/classes:$android_jar"
 javac -encoding UTF-8 -cp "$voice_cp" -d "$extension_dir/tests" "$ROOT/scripts/java/VerifyVoiceLanguages.java"

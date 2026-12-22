@@ -56,6 +56,10 @@ fun main(args: Array<String>) {
             check(runtime.methods.map { method -> method.name }
                 .containsAll(listOf("addPreference", "addComposePreference", "addListPreference", "performFeedback")))
         }
+        jar.getInputStream(haptics).buffered().use {
+            check(DexBackedDexFile.fromInputStream(Opcodes.getDefault(), it).classes
+                .any { cls -> cls.type == "Lapp/geminipatch/extension/PatchedApps;" }) { "Missing patched app runtime" }
+        }
         for ((entry, type) in listOf(
             "drive-selection.bin" to "DriveSelection",
             "patch-pair.bin" to "PatchPair",

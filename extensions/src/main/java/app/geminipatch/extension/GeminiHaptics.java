@@ -26,6 +26,7 @@ import android.view.WindowInsets;
 import android.widget.CompoundButton;
 import android.widget.LinearLayout;
 import android.widget.Switch;
+import android.widget.TextView;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
@@ -81,6 +82,10 @@ public final class GeminiHaptics {
     }
     private static volatile Context application;
 
+    static Context application() {
+        return application;
+    }
+
     private GeminiHaptics() {}
 
     public static void addPreference(Object screen, String names) {
@@ -127,6 +132,15 @@ public final class GeminiHaptics {
                         new SaveSwitchValue(context, key)));
                 add.invoke(screen, toggle);
             }
+            String apps = PatchedAppsSettings.KEY;
+            if (PatchedApps.choices(context).isEmpty()
+                    || (composeList ? containsKey(rows, keyField, apps) : find.invoke(screen, apps) != null)) return;
+            Object row = PatchedAppsSettings.preference(preference, context);
+            setKey.invoke(row, apps);
+            setTitle.invoke(row, title(context, apps));
+            setIcon.invoke(row, settingIcon(context, apps));
+            persistent.setBoolean(row, false);
+            add.invoke(screen, row);
         } catch (ReflectiveOperationException | RuntimeException e) {
             Log.w("GeminiPatch", "Cannot add Gemini settings", e);
         }
@@ -196,6 +210,21 @@ public final class GeminiHaptics {
             layout.setOnApplyWindowInsetsListener(binding);
             layout.addView(toggle, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
+        if (!PatchedApps.choices(context).isEmpty()) {
+            // Above the switches: the last one keeps the padding for the navigation bar.
+            TextView apps = new TextView(context);
+            apps.setText(title(context, PatchedAppsSettings.KEY));
+            apps.setCompoundDrawablesRelativeWithIntrinsicBounds(settingIcon(context, PatchedAppsSettings.KEY), null, null, null);
+            apps.setCompoundDrawablePadding(Math.round(12 * density));
+            apps.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            apps.setMinHeight(Math.round(48 * density));
+            apps.setPaddingRelative(horizontalPadding, 0, horizontalPadding, 0);
+            apps.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View view) { PatchedAppsSettings.show(view.getContext()); }
+            });
+            layout.addView(apps, 1, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
         return layout;
     }
 
@@ -221,12 +250,13 @@ public final class GeminiHaptics {
 
         Canvas canvas = new Canvas(bitmap);
         canvas.scale(size / 24f, size / 24f);
-        if (HIDE_ICON.equals(key)) {
+        if (HIDE_ICON.equals(key) || PatchedAppsSettings.KEY.equals(key)) {
             stroke.setStrokeWidth(1.8f);
             for (int left : new int[]{4, 14}) {
                 for (int top : new int[]{4, 14})
                     canvas.drawRoundRect(left, top, left + 6, top + 6, 1.5f, 1.5f, stroke);
             }
+            if (!HIDE_ICON.equals(key)) return new BitmapDrawable(resources, bitmap);
             Paint clear = new Paint(stroke);
             clear.setXfermode(new android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.CLEAR));
             clear.setStrokeWidth(5);
@@ -314,6 +344,7 @@ public final class GeminiHaptics {
                 } catch (RuntimeException e) {
                     Log.w("GeminiPatch", "Cannot initialize Google launcher", e);
                 }
+                PatchedApps.start(context);
             }
         });
     }
@@ -335,7 +366,7 @@ public final class GeminiHaptics {
         return context == null || isEnabled(context, key);
     }
 
-    private static boolean isEnabled(Context context, String key) {
+    static boolean isEnabled(Context context, String key) {
         if (HIDE_ICON.equals(key)) return iconHidden(context);
         try (FileInputStream input = context.openFileInput(key + ".state")) {
             int state = input.read();
@@ -345,10 +376,10 @@ public final class GeminiHaptics {
         } catch (IOException e) {
             Log.w("GeminiPatch", "Cannot read the vibration setting", e);
         }
-        return preferences(context).getBoolean(key, true);
+        return preferences(context).getBoolean(key, !key.startsWith(PatchedApps.KEY) || PatchedApps.isOnByDefault(key));
     }
 
-    private static boolean saveEnabled(Context context, String key, boolean enabled) {
+    static boolean saveEnabled(Context context, String key, boolean enabled) {
         if (HIDE_ICON.equals(key)) return setIconHidden(context, enabled);
         File temporary = null;
         try {
@@ -376,6 +407,7 @@ public final class GeminiHaptics {
 
     private static String title(Context context, String key) {
         if (HIDE_ICON.equals(key)) return new HapticText(context).hideIcon;
+        if (PatchedAppsSettings.KEY.equals(key)) return new HapticText(context).apps;
         boolean google = GOOGLE.equals(key);
         String language = context.getResources().getConfiguration().getLocales().get(0).getLanguage();
         if ("ja".equals(language)) return google ? "Googleアプリの振動" : "Geminiの振動";
