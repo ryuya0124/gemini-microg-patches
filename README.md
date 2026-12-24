@@ -26,6 +26,8 @@ Morphe登録用JSON / Morphe source JSON · [GitLab](https://gitlab.com/ryuya012
 - **Geminiのオーバーレイを表示**。端末のアシスタント操作からGeminiを呼び出せます。
 - **パッチ済みの他のアプリと連携**。YouTube Music などの Morphe 版を Gemini から開いて操作できます。Gemini の設定の「パッチ済みアプリ」で、アプリごとに元の版とパッチ版を選べます。初期設定は元のアプリです。
 - **複数の言語で話しかける**。Google アプリの「設定 → 音声 → 言語」で選んだ言語を Gemini が聞き取ります。
+- **Google の音声検索を再試行**。検索が拒否されたら「端末の音声入力で検索」をタップします。端末に音声認識アプリが必要です。
+- **現在地に合わせた回答**。Google と microG に位置情報の使用を許可すると、Gemini が現在地を利用できます。
 - **既存チャットの更新警告を軽減**。会話を続けるときにアプリの更新を促されるケースを減らします。
 
 ### インストール
@@ -63,6 +65,8 @@ Gemini’s work-profile restrictions limit use of the official app inside Samsun
 - **Open the Gemini overlay** with your device’s assistant shortcut.
 - **Use your other patched apps.** Gemini can open and control Morphe versions of apps such as YouTube Music. In Gemini settings, open **Patched apps** to choose between the original and the patched version of each app. The original is selected by default.
 - **Speak several languages.** Gemini understands the languages selected in the Google app under Settings → Voice → Languages.
+- **Retry voice searches.** If Google denies a voice search, tap **Search using device voice input**. This requires a speech recognition app on the device.
+- **Get local answers.** Allow Google and microG to use your location so Gemini can provide nearby results.
 - **Reduce the update warning for existing chats.** The patches mitigate the “Conversation requires an update” warning that can interrupt some conversations.
 
 ### Installation
