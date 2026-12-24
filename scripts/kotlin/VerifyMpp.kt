@@ -70,6 +70,7 @@ fun main(args: Array<String>) {
             "gemini-haptics.bin" to "BlackPalette",
             "gemini-haptics.bin" to "BlackTheme",
             "voice-languages.bin" to "VoiceLanguages",
+            "voice-languages.bin" to "DeviceVoiceSearch",
         )) {
             val extensionEntry = checkNotNull(jar.getJarEntry("extensions/$entry")) { "Missing $entry" }
             check(jar.getInputStream(extensionEntry).buffered().use {

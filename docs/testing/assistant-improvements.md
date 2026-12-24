@@ -26,4 +26,4 @@
 3. 初期化できるテスト用 AVD で、元のアプリと同じ名前に .morphe を付けたテストアプリを用意する。両方に MAIN / LAUNCHER を設定し、独自のテスト用アクションには元のアプリだけ DEFAULT を設定する。元のアプリ、パッチ版、元のアプリの順に選び、実際の起動先を照合する。通常の端末や利用中のプロフィールのデータを消さない。
 4. [位置情報](microg-location.md) と [連携先](patched-apps.md) の手順を確認する。会話、アバター、Drive、振動の回帰確認には scripts/emulator/test-google-matrix.sh を使う。
 
-実サービスでの音声認識、楽曲再生、現在地取得の成否は未確認。言語一覧の拡張は [microG RE #423](https://github.com/MorpheApp/MicroG-RE/issues/423) の認可エラーを解決しない。
+[追加確認と既知の制約](assistant-fallbacks.md)。音声入力と現在地の取得を確認した。音楽はテストプレーヤーで再生、停止、再開を確認し、配信サービスの再生は未確認。

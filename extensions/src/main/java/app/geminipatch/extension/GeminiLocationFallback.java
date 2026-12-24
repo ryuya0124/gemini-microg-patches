@@ -30,14 +30,54 @@ public final class GeminiLocationFallback {
 
     private GeminiLocationFallback() {}
 
+    private static Context application() throws ReflectiveOperationException {
+        return (Context) Class.forName("android.app.ActivityThread")
+                .getMethod("currentApplication").invoke(null);
+    }
+
+    /** A successful microG response can still contain the previous fix. No active tracking. */
+    public static Location newer(Location original) {
+        if (original == null) return null;
+        try {
+            Context context = application();
+            if (context == null || context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)
+                    != PackageManager.PERMISSION_GRANTED) return original;
+            LocationManager manager = context.getSystemService(LocationManager.class);
+            if (manager == null) return original;
+            Location best = original;
+            // Query only existing fixes. Keep the app's own permission and coarse-mode processing.
+            for (String provider : new String[] { LocationManager.NETWORK_PROVIDER, "fused", LocationManager.GPS_PROVIDER }) {
+                try {
+                    if (!manager.isProviderEnabled(provider)) continue;
+                    Location candidate = manager.getLastKnownLocation(provider);
+                    if (candidate == null || !candidate.hasAccuracy()) continue;
+                    if (!fresher(best.getElapsedRealtimeNanos(), candidate.getElapsedRealtimeNanos(),
+                            SystemClock.elapsedRealtimeNanos())) continue;
+                    // A slightly newer but less accurate estimate in the same area is not an improvement.
+                    if (best.hasAccuracy() && candidate.getAccuracy() > best.getAccuracy()
+                            && candidate.distanceTo(best) <= candidate.getAccuracy()) continue;
+                    best = candidate;
+                } catch (IllegalArgumentException | SecurityException unavailable) {
+                    // A ROM can omit a provider or disallow access to it.
+                }
+            }
+            return best;
+        } catch (ReflectiveOperationException | RuntimeException unavailable) {
+            return original;
+        }
+    }
+
+    static boolean fresher(long previous, long candidate, long now) {
+        return candidate > 0 && candidate > previous && candidate <= now && now - candidate <= MAX_AGE_NANOS;
+    }
+
     /**
      * microG RE offers its location service only under its own name. Ask for that one if microG may
      * use the location. Otherwise keep [action], which fails at once and leads to the fallback.
      */
     public static String serviceAction(String action) {
         try {
-            Context context = (Context) Class.forName("android.app.ActivityThread")
-                    .getMethod("currentApplication").invoke(null);
+            Context context = application();
             if (context == null) return action;
             PackageManager packages = context.getPackageManager();
             if (packages.checkPermission(Manifest.permission.ACCESS_COARSE_LOCATION, MICROG)
@@ -85,7 +125,8 @@ public final class GeminiLocationFallback {
                                 case "get": return lastNetworkLocation(context);
                             }
                             try {
-                                return method.invoke(original, args);
+                                Object value = method.invoke(original, args);
+                                return "get".equals(method.getName()) && value instanceof Location ? newer((Location) value) : value;
                             } catch (InvocationTargetException callFailure) {
                                 Throwable failure = callFailure.getCause();
                                 if ("get".equals(method.getName()) && failure instanceof ExecutionException

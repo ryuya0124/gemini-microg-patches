@@ -32,7 +32,7 @@ private fun isLocationService(instruction: Instruction) =
 
 val geminiLocationFallbackPatch = bytecodePatch(
     name = "Gemini location fallback",
-    description = "Gets the location from microG if microG may use it. Otherwise keeps chat usable with a recent Android network location if permitted.",
+    description = "Uses microG for location and checks for a newer Android fix when permitted. Keeps chat usable if location is unavailable.",
     default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox", hook = HookId.GEMINI_LOCATION_FALLBACK))
@@ -90,6 +90,29 @@ val geminiLocationFallbackPatch = bytecodePatch(
         val args = listOf(registers.registerC, registers.registerD, registers.registerE, registers.registerF)
         fetcher.replaceInstruction(index, "invoke-static {${args.joinToString { "v$it" }}}, ${oracle.type}->$name(${parameters.joinToString("")})$FUTURE")
         VersionHookRegistry.logHook(HookId.GEMINI_LOCATION_FALLBACK, "profile", "fresh location future hooked")
+        // Normal chat reads the last fix through a separate coroutine. Keep its permission,
+        // coarse-location and car paths intact, including the handling of absent results.
+        val owner = mutableClassDefBy(classDefBy(requireNotNull(spec.className)))
+        val last = owner.methods.singleOrNull { candidate ->
+            candidate.implementation != null && candidate.instructions.any {
+                ((it as? ReferenceInstruction)?.reference as? StringReference)?.string == "LocationFetcher.getLocation"
+            }
+        }
+        if (last != null) {
+            val body = last.instructions.toList()
+            val cast = body.indices.singleOrNull { i ->
+                body[i].opcode == Opcode.CHECK_CAST &&
+                    (body[i] as ReferenceInstruction).reference.toString() == "Landroid/location/Location;"
+            }
+            if (cast != null) {
+                val r = (body[cast] as OneRegisterInstruction).registerA
+                last.addInstructions(cast + 1, """
+                    invoke-static/range {v$r .. v$r}, Lapp/geminipatch/extension/GeminiLocationFallback;->newer(Landroid/location/Location;)Landroid/location/Location;
+                    move-result-object v$r
+                """.trimIndent())
+                VersionHookRegistry.logHook(HookId.GEMINI_LOCATION_FALLBACK, "last", "last location freshness check installed")
+            }
+        }
 
         // The name of the service identifies the client, whatever its class is called in this version.
         val client = classDefByStrings(LOCATION_SERVICE).singleOrNull()

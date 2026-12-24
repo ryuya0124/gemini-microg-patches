@@ -39,4 +39,4 @@ Gemini はメインの言語と、Google アカウントのアシスタント設
 
 Android 17 と microG RE 7.6.0 の実機で、Google（Morphe）の音声検索がサーバーに PERMISSION_DENIED で拒否された。同じ起動中に microG は `Rejected access to android_id for package com.google.android.googlequicksearchbox.morphe` を記録した。microG は Google の署名か、`app.morphe.`、`app.revanced.`、`app.rvx.` で始まる名前のアプリだけに android_id を渡す。Xposed モジュールでこの判定にクローンを加えた端末では音声が使えた。Google 側のパッチでは変更できないため、microG 側での対応が必要。
 
-未確認: このパッチを適用した Gemini での音声入力、3 言語以上を選んだときの精度。
+[追加確認](assistant-fallbacks.md) で Gemini の英語とドイツ語の音声入力を確認した。3 言語以上の精度は未確認。Google 音声検索で認可を拒否された場合は、端末の音声認識で再試行できる。
