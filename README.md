@@ -27,7 +27,6 @@ Morphe登録用JSON / Morphe source JSON · [GitLab](https://gitlab.com/ryuya012
 
 1. **Morphe Manager 2.7.1以降**を用意します。Android端末でこのページの **Add to Morphe Manager** をタップし、安定版のパッチソースを追加します。
 2. Google **17.86.10.ve.arm64 / 17.86.10.sa.arm64**（ベータ版）または **17.84.16.ve.arm64 / 17.84.16.sa.arm64**（安定版）の単体APKと Gemini **1.0.411.1041356000.0-release**（444）の元APKを用意し、両方を **標準のパッチ選択** で処理します。Android 12（API 31）では、GoogleはAndroid 11以降向け、Geminiは444のAndroid 9以降向けまたは10以降向けを選びます。Android 12L以降向けの444はAndroid 12では使えません。[対応APKとバリアント](docs/setup-en.md#input-versions-and-variants)
-   - v0.3.32でAndroid 12に444が表示されない場合は、361のAndroid 9以降向けを選んでください。
    - Gemini 444を使う場合、Managerが361を案内しても「いいえ、すでに持っています」を選んで444の元APKを指定できます。
 3. 端末標準のGoogleアプリを残した状態で、使用するプロファイルにmicroG、パッチ済みGoogle、パッチ済みGeminiをインストールします。セキュアフォルダで使う場合は、3つともフォルダ内にインストールします。microGにアカウントを追加してからGemini (Morphe)を開き、案内に沿ってアカウントへのアクセスを許可します。
 
@@ -60,7 +59,6 @@ Gemini’s work-profile restrictions limit use of the official app inside Samsun
 
 1. Use **Morphe Manager 2.7.1 or newer**. Tap **Add to Morphe Manager** at the top of this page on your Android device to add the stable patch source.
 2. Patch the standalone Google APK **17.86.10.ve.arm64 / 17.86.10.sa.arm64** (beta) or **17.84.16.ve.arm64 / 17.84.16.sa.arm64** (stable) and Gemini **1.0.411.1041356000.0-release** (444) using the **default patch selection**. On Android 12 (API 31), choose the Google variant for Android 11+ and a Gemini 444 variant for Android 9+ or 10+. The 12L+ variant requires API 32. [Supported APK variants](docs/setup-en.md#input-versions-and-variants)
-   - If v0.3.32 hides 444 on Android 12, use the Android 9+ variant of 361.
    - If Manager suggests Gemini 361 and you want 444, choose **No, I already have it** and select the original 444 APK.
 3. Keep the system Google app installed. Install microG and both patched apps in the profile you want to use. For Secure Folder, install all three inside the folder. Add your account to microG, open Gemini (Morphe), and follow the prompts to grant account access.
 

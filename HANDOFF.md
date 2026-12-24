@@ -372,4 +372,4 @@ Android 17 の文字アイコンはキャッシュなしで再現し、写真取
 
 ## Gemini 444 の追加バリアント
 
-[ログイン済みエミュレーターでの追加検証](docs/testing/google-17.86.10.md#signed-in-tests)。同じ versionName と versionCode でも最小 API が異なる。今後は新しい Gemini を確認する際に Android 9・10・12L 向けの各 base.apk を確認する。v0.3.32 の公開ファイルはそのまま。次のバンドルで 444 の対応情報を更新する。
+[ログイン済みエミュレーターでの追加検証](docs/testing/google-17.86.10.md#signed-in-tests)。同じ versionName と versionCode でも最小 API が異なる。今後は新しい Gemini を確認する際に Android 9・10・12L 向けの各 base.apk を確認する。v0.3.32 の公開ファイルはそのまま。v0.3.33 で 444 の対応情報を更新。
