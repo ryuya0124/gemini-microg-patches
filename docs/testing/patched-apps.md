@@ -38,4 +38,4 @@ Clone app で任意の名前を付け、GmsCore support も使わないアプリ
 
 - Android 17 の Galaxy で、ログイン済みの Gemini の設定に YouTube と YouTube Music（Morphe）が表示され、Google（Morphe）自身は表示されないことを確認。1 項目にまとめる前の表示で、現在の選択画面は試験用アプリだけで確認した。
 
-未確認: Gemini からの起動と操作、17.85.19.ve 以外の版への適用、Patcher 2.5.0 でのコンパイル、512 MiB での適用。
+[全版の検証結果](assistant-improvements.md)。実サービス経由の再生と音声操作は未確認。

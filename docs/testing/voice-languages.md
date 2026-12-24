@@ -14,7 +14,20 @@ Gemini はメインの言語と、Google アカウントのアシスタント設
 1. 難読化されていない `RobinLocales` の `a` と `b` を両方読む `invokeSuspend`。17.85.19.ve では `Laotx;` の 1 件だけ。
 2. 結果は `Locale` の List。RETURN_OBJECT は 1 件で、読み込み中はコルーチンの目印を返す。
 
-17.85.19.ve だけを登録した。他の版の元 APK は照合していないため、その版ではパッチ自体を表示しない。17.85.20.ve（301853776）でも同じクラス名を確認したが、対応版には加えていない。
+対応中の Google 全版で候補を照合した。新版では次のコマンドで候補を抽出し、結果の型と戻り先を確認してから版別の定義を登録する。候補が 0 件または複数なら停止する。
+
+    java -cp tools/morphe-desktop.jar scripts/java/FindVoiceLanguages.java /path/to/google.apk
+
+| Google arm64 | ve | sa |
+| --- | --- | --- |
+| 17.82.15 | Laoiz;（単体・分割） | Laqhb; |
+| 17.82.19 | Laoiz; | 対象なし |
+| 17.84.16 | Laoqk; | Laqmq; |
+| 17.85.19 | Laotx; | 対象なし |
+| 17.85.20 | Laotx;（17.85.19.ve から継承） | Laqqc; |
+| 17.86.10 | Laoys; | Laqwz; |
+
+[全版の検証結果](assistant-improvements.md)。
 
 ## 確認
 

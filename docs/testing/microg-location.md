@@ -20,4 +20,4 @@ Google アプリは位置情報サービスを `com.google.android.location.inte
 - Android 13 のエミュレーターで、microG なし、権限なし、権限ありのサービス名を確認。応答あり、接続不可、別のエラー、取り消し、応答なしの 5 とおりも確認し、応答なしは約 10 秒で終了した。
 - 同じ名前の変更を Xposed モジュールで行った実機では、microG に接続した。
 
-未確認: このパッチを適用した Gemini での位置情報、7.4.0 以外の microG RE、17.85.19.ve 以外の Google。
+[全版の検証結果](assistant-improvements.md)。実際の現在地取得と車載画面からの質問は未確認。

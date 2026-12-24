@@ -408,7 +408,21 @@ public final class PatchedApps {
     private static Intent routeStart(Context context, Intent intent) {
         PackageManager packages = context.getPackageManager();
         Intent routed = route(packages, intent);
-        return routed != intent && packages.resolveActivity(routed, 0) == null ? intent : routed;
+        if (routed == intent) return intent;
+        // A launcher usually omits CATEGORY_DEFAULT. Resolve its explicit front door instead
+        // of starting an implicit intent that Android can list but cannot launch.
+        if (routed.getComponent() == null && Intent.ACTION_MAIN.equals(routed.getAction())
+                && routed.hasCategory(Intent.CATEGORY_LAUNCHER) && routed.getCategories().size() == 1
+                && routed.getData() == null && routed.getType() == null) {
+            Intent launch = packages.getLaunchIntentForPackage(routed.getPackage());
+            if (launch == null || launch.getComponent() == null) return intent;
+            routed.setComponent(launch.getComponent());
+        }
+        ResolveInfo target = packages.resolveActivity(routed, PackageManager.MATCH_DEFAULT_ONLY);
+        if (target == null || target.activityInfo == null || !target.activityInfo.exported) return intent;
+        String permission = target.activityInfo.permission;
+        return permission == null || context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
+                ? routed : intent;
     }
 
     /** "Next song": the player is recognized by the original name. */
