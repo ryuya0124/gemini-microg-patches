@@ -76,3 +76,12 @@ bash scripts/emulator/test-gms-routing.sh emulator-5620 8
 - 8系の権限説明からAndroidの許可画面へ進み、8系の権限が許可されることを確認した。
 - 以前のテスト用アドレスはGoogleのログイン画面に受け付けられなかった。その後、ユーザーが既存のAndroid 17 AVDのmicroG 8へ有効なアカウントでログインした。アカウント情報は記録しない。既定設定のGoogle 17.85.20.veとGemini 444で8系に接続し、短文を2通送信して、それぞれ短い返答を受信した。2通目はアプリを再起動した後に送受信した。再起動後もアカウントは残り、7系を無効にした状態で8系へのサービス接続を確認した。
 - ログイン直後、GoogleクローンのsearchプロセスでDataStoreの .lock または .version ファイル作成時に Permission denied が返り、ImageGenerationViewModel の初期化中に一度クラッシュした。端末のdropboxに残ったスタックと、該当メソッドの静的解析からファイル種別を確認した。対象ファイルの絶対パスと権限拒否の原因は未特定。アプリは再起動し、その後の2通の送受信と追加の再起動では再発しなかった。
+
+## 2026-12-25 Galaxy セキュアフォルダへの更新
+
+- 対象は Galaxy S26 Ultra のユーザー150。Google 17.85.20.ve.arm64 と Gemini 444 を v0.3.35-dev.3 のパッチで再生成し、既存の署名鍵で上書きした。Google は従来どおり「Disable Play Store updates」を併用して versionCode 2147483647 を維持。両アプリともアイコンCを指定した。
+- ユーザー150には Morphe MicroG 7.6.2 (`app.revanced.android.gms`) があり、8.0.0-dev.1 (`app.morphe.android.gms`) はユーザー0だけにインストールされていた。今回は microG 本体を変更していない。
+- 両APKの署名証明書 SHA-256 は既存アプリと同じ `649d9c0905dd98d18db1860d759fc1a19334452ce31919e859cc9aa6b5b7bb7a`。クローンの契約検証は Google (`--update-blocked`) と Gemini の両方で成功した。
+- `pm install -r --user 150` は両方成功。端末に入ったAPKの SHA-256 はローカルの署名済みAPKと一致した。Gemini の CE/DE データ inode は `3085061/2098501`、Google は `3451241/3445693` で更新前後同じだった。既存のアプリデータは保持された。
+- 更新後にユーザー150で両アプリを起動し、Gemini と Google の関連プロセスが生存することを確認した。対象プロセスの直近ログには起動クラッシュがなかった。実機でのメッセージ送受信と8系への切り替えは今回確認していない。
+- 署名済みAPKはWindows作業フォルダの `outputs/v0.3.35-dev.3/galaxy/` に保管。鍵やパスワードはリポジトリに含めていない。
