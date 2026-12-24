@@ -1,5 +1,8 @@
 package app.morphe.patches.google.location
 
+import app.morphe.patches.google.microg.microgExtension
+import app.morphe.patches.google.microg.microgProviderPatch
+
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
@@ -36,8 +39,9 @@ val geminiLocationFallbackPatch = bytecodePatch(
     default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox", hook = HookId.GEMINI_LOCATION_FALLBACK))
+    dependsOn(microgProviderPatch)
     extendWith(java.util.function.Supplier {
-        checkNotNull(VersionHookRegistry::class.java.classLoader.getResourceAsStream("extensions/gemini-location.bin"))
+        checkNotNull(VersionHookRegistry::class.java.classLoader.getResourceAsStream(microgExtension("gemini-location.bin")))
     })
 
     execute {

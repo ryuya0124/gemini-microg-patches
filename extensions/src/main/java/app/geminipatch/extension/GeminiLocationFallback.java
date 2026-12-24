@@ -24,7 +24,7 @@ public final class GeminiLocationFallback {
     private static final long MAX_AGE_NANOS = TimeUnit.MINUTES.toNanos(2);
     private static final String FUTURE_INTERFACE = "com.google.common.util.concurrent.ListenableFuture";
 
-    private static final String MICROG = "app.revanced.android.gms";
+    private static final String MICROG = MicrogConfig.PACKAGE;
     /** Gemini sets no limit of its own, and microG keeps waiting while it finds no location. */
     static final long WAIT_MS = TimeUnit.SECONDS.toMillis(10);
 
@@ -82,7 +82,7 @@ public final class GeminiLocationFallback {
             PackageManager packages = context.getPackageManager();
             if (packages.checkPermission(Manifest.permission.ACCESS_COARSE_LOCATION, MICROG)
                     != PackageManager.PERMISSION_GRANTED) return action;
-            String renamed = "app.revanced" + action.substring(action.indexOf(".android."));
+            String renamed = MicrogConfig.VENDOR + action.substring(action.indexOf(".android."));
             return packages.resolveService(new Intent(renamed).setPackage(MICROG), 0) != null ? renamed : action;
         } catch (ReflectiveOperationException | RuntimeException unavailable) {
             return action;

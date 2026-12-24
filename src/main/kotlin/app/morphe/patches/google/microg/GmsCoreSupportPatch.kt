@@ -15,6 +15,10 @@ import app.morphe.patches.google.common.VersionHookRegistry
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction31c
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
@@ -31,33 +35,35 @@ val googleAppManifestPatch = rawResourcePatch(
     default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox"))
+    dependsOn(microgProviderPatch)
 
     execute {
+        val vendor = microgVendor()
+        val vendors = if (microgAuto()) listOf("app.revanced", "app.morphe") else listOf(vendor)
         VersionHookRegistry.requireProfile(packageMetadata)
         val originalSha1 = VersionHookRegistry.target(HookId.GMS_CORE_REDIRECT, packageMetadata).value("originalGoogleSha1")
         editManifest { document ->
             val appNode = document.elements("application").firstOrNull()
             if (appNode != null) {
                 // MicroG-RE (7.0.0) 向けの署名偽装用メタデータ
-                for ((name, value) in listOf(
-                    "app.revanced.android.gms.SPOOFED_PACKAGE_NAME" to "com.google.android.googlequicksearchbox",
-                    "app.revanced.android.gms.SPOOFED_PACKAGE_SIGNATURE" to originalSha1,
-                    "app.revanced.MICROG_PACKAGE_NAME" to "app.revanced.android.gms",
-                    "app.geminipatch.MPP_VERSION" to app.morphe.patches.google.common.MPP_VERSION,
-                )) {
+                for ((name, value) in vendors.flatMap { selected -> listOf(
+                    "$selected.android.gms.SPOOFED_PACKAGE_NAME" to "com.google.android.googlequicksearchbox",
+                    "$selected.android.gms.SPOOFED_PACKAGE_SIGNATURE" to originalSha1,
+                    "$selected.MICROG_PACKAGE_NAME" to "$selected.android.gms",
+                ) } + ("app.geminipatch.MPP_VERSION" to app.morphe.patches.google.common.MPP_VERSION)) {
                     appNode.addChild("meta-data").apply { setAndroid("name", name); setAndroid("value", value) }
                 }
             }
 
             // Android 11+ Package Visibility 対策: queries に MicroG-RE パッケージを追加
             val queriesNode = document.elements("queries").firstOrNull() ?: document.root.addChild("queries")
-            queriesNode.addChild("package").setAndroid("name", "app.revanced.android.gms")
-            patchLogger.info("[GoogleAppManifestPatch] Added app.revanced.android.gms to <queries>")
+            vendors.forEach { queriesNode.addChild("package").setAndroid("name", "$it.android.gms") }
+            patchLogger.info("[GoogleAppManifestPatch] Added $vendor.android.gms to <queries>")
 
             // Exact Alarm パーミッション追加（SecurityException によるクラッシュ防止）
             for (perm in listOf(
                 "android.permission.GET_ACCOUNTS",
-                "app.revanced.gms.EXTENDED_ACCESS",
+                *vendors.map { "$it.gms.EXTENDED_ACCESS" }.toTypedArray(),
                 "android.permission.SCHEDULE_EXACT_ALARM",
                 "android.permission.USE_EXACT_ALARM"
             )) {
@@ -90,14 +96,16 @@ val googleAppManifestPatch = rawResourcePatch(
 }
 
 /**
- * Google アプリ（AGSA）内の GMS パッケージ名および Action 名を MicroG-RE (app.revanced.android.gms) へ包括リダイレクトするバイトコードパッチ
+ * Google アプリ（AGSA）内の GMS パッケージ名および Action 名を microG へ包括リダイレクトするバイトコードパッチ
  */
 val gmsCoreBytecodePatch = bytecodePatch(
     name = "GmsCore Bytecode Redirect (MicroG RE)",
-    description = "Redirects GMS package/permissions/provider references to app.revanced.android.gms. Tested with microG RE 7.3.0; the previous 7.0.0 title was not a version requirement.",
+    description = "Redirects Google service requests to the selected MicroG provider.",
     default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox"))
+    dependsOn(microgProviderPatch)
+    extendWith(java.util.function.Supplier { checkNotNull(VersionHookRegistry::class.java.classLoader.getResourceAsStream("extensions/auto/provider.bin")) })
 
     execute {
         VersionHookRegistry.requireProfile(packageMetadata)
@@ -106,9 +114,9 @@ val gmsCoreBytecodePatch = bytecodePatch(
         patchLogger.info("[GmsCoreBytecodePatch] Target App: $pkgName (Version: $verName)")
 
         val targetPrefix = "com.google.android.gms"
-        val replacementPrefix = "app.revanced.android.gms"
+        val replacementPrefix = microgPackage()
         val vendorTarget = "com.google"
-        val vendorReplacement = "app.revanced"
+        val vendorReplacement = microgVendor()
 
         // ReVanced の GmsCore support と同じ範囲だけを書き換える。
         // Preserve services that also accept their original GMS actions, including People.
@@ -168,7 +176,7 @@ val gmsCoreBytecodePatch = bytecodePatch(
                     return original.replace(prefix, "content://$repAuth")
                 }
             }
-            return if (original.startsWith("content://subscribedfeeds")) "content://app.revanced.subscribedfeeds" else null
+            return if (original.startsWith("content://subscribedfeeds")) "content://$vendorReplacement.subscribedfeeds" else null
         }
 
         // 2. One indexed pass over the same strings as before. Classes become mutable
@@ -176,7 +184,45 @@ val gmsCoreBytecodePatch = bytecodePatch(
         val filters = exactReplaceMap.keys.map { string(it) } +
             GmsConstants.AUTHORITIES.map { string("content://$it", StringComparisonType.STARTS_WITH) } +
             string("content://subscribedfeeds", StringComparisonType.STARTS_WITH)
-        val totalReplacements = replaceStrings(filters) { _, _, original -> replacementFor(original) }
+        val dynamic = mutableListOf<Pair<com.android.tools.smali.dexlib2.iface.Method, Int>>()
+        val totalReplacements = replaceStrings(filters) { method, index, original ->
+            val replacement = replacementFor(original)
+            if (microgAuto() && replacement?.contains("app.revanced") == true) dynamic += method to index
+            replacement
+        }
+        if (microgAuto()) {
+            val applicationType = if (packageMetadata.packageName == "com.google.android.apps.bard")
+                "Lcom/google/android/apps/bard/Bard_Application;"
+                else listOf(
+                    "Lcom/google/android/apps/gsa/binaries/velvet/app/VelvetMultiprocessRoot_Application;",
+                    "Lcom/google/android/apps/gsa/binaries/satin/app/SatinMultiprocessRoot_Application;",
+                ).single { classDefByOrNull(it) != null }
+            var current = applicationType
+            while (true) {
+                val app = mutableClassDefBy(classDefBy(current))
+                val onCreate = app.methods.singleOrNull { it.name == "onCreate" && it.parameterTypes.isEmpty() }
+                if (onCreate != null) {
+                    onCreate.addInstructions(0, "invoke-static/range {p0 .. p0}, Lapp/geminipatch/extension/MicrogConfig;->install(Landroid/content/Context;)V")
+                    break
+                }
+                current = checkNotNull(app.superclass)
+                check(!current.startsWith("Landroid/")) { "Application startup hook not found" }
+            }
+            for ((originalMethod, locations) in dynamic.groupBy { it.first }.mapValues { it.value.map { pair -> pair.second } }) {
+                val cls = mutableClassDefBy(classDefBy(originalMethod.definingClass))
+                val method = cls.methods.single { it.name == originalMethod.name &&
+                    it.parameterTypes.map(CharSequence::toString) == originalMethod.parameterTypes.map(CharSequence::toString) &&
+                    it.returnType == originalMethod.returnType }
+                for (index in locations.sortedDescending()) {
+                    val instruction = method.implementation!!.instructions.toList()[index] as OneRegisterInstruction
+                    val register = instruction.registerA
+                    method.addInstructions(index + 1, """
+                        invoke-static/range {v$register .. v$register}, Lapp/geminipatch/extension/MicrogConfig;->route(Ljava/lang/String;)Ljava/lang/String;
+                        move-result-object v$register
+                    """.trimIndent())
+                }
+            }
+        }
         VersionHookRegistry.logHook(
             HookId.GMS_CORE_REDIRECT,
             "DEX-Wide",

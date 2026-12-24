@@ -34,6 +34,29 @@ fun main(args: Array<String>) {
         check(jvmTypes.isNotEmpty())
         check(dexTypes.containsAll(jvmTypes)) { "Missing Android classes: ${jvmTypes - dexTypes}" }
         check("Lapp/morphe/patches/google/workprofile/WorkProfileEligibilityPatchKt;" in dexTypes)
+        val autoProvider = checkNotNull(jar.getJarEntry("extensions/auto/provider.bin"))
+        val autoClasses = jar.getInputStream(autoProvider).buffered().use {
+            DexBackedDexFile.fromInputStream(Opcodes.getDefault(), it).classes.map { clazz -> clazz.type }.toSet()
+        }
+        check("Lapp/geminipatch/extension/MicrogConfig;" in autoClasses)
+        for (name in listOf("microg-permissions.bin", "gemini-location.bin", "drive-selection.bin")) {
+            val autoEntry = checkNotNull(jar.getJarEntry("extensions/auto/$name"))
+            val autoStrings = jar.getInputStream(autoEntry).buffered().use {
+                DexBackedDexFile.fromInputStream(Opcodes.getDefault(), it).stringReferences.map { ref -> ref.string }
+            }
+            check("Lapp/geminipatch/extension/MicrogConfig;" in autoStrings &&
+                autoStrings.none { it.startsWith("app.revanced") || it.startsWith("app.morphe") })
+            for ((dir, vendor) in mapOf("" to "app.revanced", "morphe8/" to "app.morphe")) {
+                val entry = checkNotNull(jar.getJarEntry("extensions/$dir$name"))
+                val strings = jar.getInputStream(entry).buffered().use {
+                    DexBackedDexFile.fromInputStream(Opcodes.getDefault(), it).stringReferences.map { ref -> ref.string }
+                }
+                val other = if (dir.isEmpty()) "app.morphe" else "app.revanced"
+                check(strings.any { it.startsWith(vendor) } && strings.none { it.startsWith(other) }) { entry.name }
+                check("Lapp/geminipatch/extension/MicrogConfig;" !in strings)
+                if (name == "microg-permissions.bin") check("$vendor.gms.EXTENDED_ACCESS" in strings)
+            }
+        }
         val extension = checkNotNull(jar.getJarEntry("extensions/microg-permissions.bin")) { "Missing permission runtime extension" }
         val runtimeTypes = jar.getInputStream(extension).buffered().use {
             DexBackedDexFile.fromInputStream(Opcodes.getDefault(), it).classes.map { clazz -> clazz.type }.toSet()

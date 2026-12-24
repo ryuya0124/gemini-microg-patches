@@ -16,9 +16,9 @@ import java.util.ArrayList;
 
 /** Runtime code merged into Google; no dependency on the patcher's runtime. */
 public final class MicrogPermissions {
-    private static final String EXTENDED = "app.revanced.gms.EXTENDED_ACCESS";
-    private static final String PROVIDER = "app.revanced.android.gms";
-    private static final String PREFS = "morphe_microg_permissions";
+    private static final String EXTENDED = MicrogConfig.ACCESS;
+    private static final String PROVIDER = MicrogConfig.PACKAGE;
+    private static final String PREFS = "morphe_microg_permissions" + MicrogConfig.PREF_SUFFIX;
     private static final String DECIDED = "explanation_decided_v1";
     private static final String TAG = "morphe.microg.account.permissions";
 

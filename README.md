@@ -39,7 +39,9 @@ Morphe登録用JSON / Morphe source JSON · [GitLab](https://gitlab.com/ryuya012
 
 Google と Gemini は同じ MPP でパッチしてください。Gemini のアイコンから起動したときに Google 側のパッチが古い、または不明と表示されたら、同じ MPP で Google の元 APK を再パッチして上書きしてください。v0.3.22 以前の Google 側のパッチは「不明」と表示されます。
 
-Geminiと同じプロファイルにmicroG REが見つからない場合は[配布ページ](https://github.com/MorpheApp/MicroG-RE/releases/latest)を、無効な場合はアプリ情報を案内します。有効な場合は起動時に最新安定版を確認し、新しい版ごとに一度だけ更新を案内します。更新は任意です。
+**microGの選び方**　既定設定のパッチは、同じプロファイルで有効な[MicroG RE 7系](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.6.2)または[Morphe MicroG 8系（開発版）](https://github.com/MorpheApp/MicroG-RE/releases/tag/8.0.0-dev.1)を起動時に選びます。両方がある場合は、アカウントがあるほうを優先し、判定できなければ7系を使います。GoogleとGeminiを同じMPPの既定設定でパッチしてください。8系には別途アカウントを追加し、起動時に権限を許可します。
+
+選んだmicroGが見つからない場合は配布ページ、無効な場合はアプリ情報を案内します。安定版の更新通知は同じ系列が対象です。
 
 ミラーを使う場合は、上のGitLabまたはForgejoのJSON URLを **Sources → Remote** に入力してください。MPPを手動で追加する場合は、リリースから `.mpp` を取得して **Sources → Local** で開けます。 [GitHubの安定版](https://github.com/ryuya0124/gemini-microg-patches/releases/latest) · [GitLabのリリース](https://gitlab.com/ryuya0124/gemini-microg-patches/-/releases) · [Forgejoのリリース](https://forgejo.ryuya-dev.net/ryuya0124/gemini-microg-patches/releases)
 
@@ -78,7 +80,9 @@ Gemini’s work-profile restrictions limit use of the official app inside Samsun
 
 Patch Google and Gemini with the same MPP. If launching Gemini from its icon shows an old or unknown Google patch version, repatch the original Google APK with the same MPP and install it over the patched Google app. Google apps patched with v0.3.22 or earlier show an unknown version.
 
-Gemini offers to open the [microG RE release page](https://github.com/MorpheApp/MicroG-RE/releases/latest) if microG RE is missing from your profile, or App info if it is disabled. When microG RE is enabled, Gemini checks for stable updates at launch. You can dismiss the prompt for each new version. Updating is optional.
+**Choosing microG**　The default patch selects an enabled [MicroG RE 7.x](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.6.2) or [Morphe MicroG 8.x preview](https://github.com/MorpheApp/MicroG-RE/releases/tag/8.0.0-dev.1) when the app starts. If both are installed, it prefers the one with an accessible account, falling back to 7.x when it cannot tell. Patch Google and Gemini with the same MPP and default settings. Add your account to 8.x separately and grant access when prompted.
+
+If the selected provider is missing, Gemini links to its download page. If it is disabled, Gemini opens App info. Stable update notices stay within the selected series.
 
 To use a mirror, paste the GitLab or Forgejo JSON URL above into **Sources → Remote**. To add an MPP manually, download the `.mpp` from a release and open it via **Sources → Local**. [Stable release on GitHub](https://github.com/ryuya0124/gemini-microg-patches/releases/latest) · [GitLab releases](https://gitlab.com/ryuya0124/gemini-microg-patches/-/releases) · [Forgejo releases](https://forgejo.ryuya-dev.net/ryuya0124/gemini-microg-patches/releases)
 
