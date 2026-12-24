@@ -35,7 +35,7 @@ javac -cp "$update_cp" -d "$extension_dir/tests" "$ROOT/scripts/java/VerifyMicro
 javac -cp "$update_cp" -d "$extension_dir/tests" "$ROOT/scripts/java/VerifyDiscoverSignIn.java"
 "$JAVA" -cp "$extension_dir/tests:$update_cp" app.geminipatch.extension.VerifyDiscoverSignIn
 build_extension ConversationUpdateCompatibility.java conversation-update.bin
-build_extension GeminiHaptics.java gemini-haptics.bin "$extension_dir/labels/HapticText.java" "$ROOT/extensions/src/main/java/app/geminipatch/extension/HideDiscover.java"
+build_extension GeminiHaptics.java gemini-haptics.bin "$extension_dir/labels/HapticText.java" "$ROOT/extensions/src/main/java/app/geminipatch/extension/HideDiscover.java" "$ROOT/extensions/src/main/java/app/geminipatch/extension/BlackTheme.java" "$ROOT/extensions/src/main/java/app/geminipatch/extension/BlackPalette.java"
 build_extension GeminiLocationFallback.java gemini-location.bin
 build_extension GeminiTaskHistory.java gemini-task-history.bin
 history_cp="$extension_dir/gemini-task-history.bin/classes"

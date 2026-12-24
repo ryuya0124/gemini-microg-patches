@@ -58,7 +58,7 @@ private val googleLauncherAlias = rawResourcePatch {
 
 val geminiHapticsPatch = bytecodePatch(
     name = "Gemini haptic feedback setting",
-    description = "Adds vibration controls and switches to hide the Google launcher icon and Discover feed in Gemini settings.",
+    description = "Adds controls for vibration, the Google icon, Discover and AMOLED black for Google and Gemini in dark mode.",
     default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox", hook = HookId.GEMINI_HAPTICS))

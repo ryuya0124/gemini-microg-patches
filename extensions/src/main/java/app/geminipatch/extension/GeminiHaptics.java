@@ -44,7 +44,8 @@ public final class GeminiHaptics {
     private static final String GOOGLE = "geminipatch_google_haptic_feedback";
     private static final String HIDE_ICON = "geminipatch_hide_google_icon";
     private static final String HIDE_FEED = "geminipatch_hide_google_feed";
-    private static final String[] SETTINGS = { GEMINI, GOOGLE, HIDE_ICON, HIDE_FEED };
+    private static final String AMOLED = "geminipatch_amoled_black";
+    private static final String[] SETTINGS = { GEMINI, GOOGLE, HIDE_ICON, HIDE_FEED, AMOLED };
 
     // Only the clone's launcher alias can be changed. Never disable its target activity.
     private static ComponentName launcher(Context context) {
@@ -222,6 +223,14 @@ public final class GeminiHaptics {
 
         Canvas canvas = new Canvas(bitmap);
         canvas.scale(size / 24f, size / 24f);
+        if (AMOLED.equals(key)) {
+            // Half-filled dark mode icon.
+            canvas.drawCircle(12, 12, 9, stroke);
+            Paint fill = new Paint(stroke);
+            fill.setStyle(Paint.Style.FILL);
+            canvas.drawArc(3, 3, 21, 21, 90, 180, true, fill);
+            return new BitmapDrawable(resources, bitmap);
+        }
         if (HIDE_FEED.equals(key)) {
             canvas.drawRoundRect(3, 4, 21, 20, 2, 2, stroke);
             canvas.drawLine(7, 9, 17, 9, stroke);
@@ -308,6 +317,7 @@ public final class GeminiHaptics {
 
     public static void setApplicationContext(Context context) {
         application = context;
+        if (context instanceof android.app.Application) BlackTheme.install((android.app.Application) context);
         // Called by the Application constructor before attachBaseContext. Wait until
         // binding finishes. Initialize once per install, never overwrite a user choice.
         new android.os.Handler(android.os.Looper.getMainLooper()).post(new Runnable() {
@@ -342,6 +352,10 @@ public final class GeminiHaptics {
         return context == null || isEnabled(context, key);
     }
 
+    static boolean blackEnabled(Context context) {
+        return isEnabled(context, AMOLED);
+    }
+
     static boolean hideFeed(Context context) {
         return isEnabled(context, HIDE_FEED);
     }
@@ -356,7 +370,7 @@ public final class GeminiHaptics {
         } catch (IOException e) {
             Log.w("GeminiPatch", "Cannot read the setting", e);
         }
-        return preferences(context).getBoolean(key, !HIDE_FEED.equals(key));
+        return preferences(context).getBoolean(key, !HIDE_FEED.equals(key) && !AMOLED.equals(key));
     }
 
     private static boolean saveEnabled(Context context, String key, boolean enabled) {
@@ -372,6 +386,7 @@ public final class GeminiHaptics {
             // Other processes only open the final path, so they never cache or read a partial value.
             Os.rename(temporary.getAbsolutePath(), destination.getAbsolutePath());
             preferences(context).edit().putBoolean(key, enabled).apply();
+            if (AMOLED.equals(key)) BlackTheme.changed();
             return true;
         } catch (IOException | ErrnoException e) {
             Log.w("GeminiPatch", "Cannot save the setting", e);
@@ -386,6 +401,7 @@ public final class GeminiHaptics {
     }
 
     private static String title(Context context, String key) {
+        if (AMOLED.equals(key)) return new HapticText(context).amoled;
         if (HIDE_FEED.equals(key)) return new HapticText(context).hideFeed;
         if (HIDE_ICON.equals(key)) {
             String title = new HapticText(context).hideIcon;
