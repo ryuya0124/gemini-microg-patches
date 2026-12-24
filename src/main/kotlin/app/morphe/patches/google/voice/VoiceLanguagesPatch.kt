@@ -4,6 +4,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patcher.patch.classDefByStrings
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import app.morphe.patches.google.common.HookId
@@ -43,6 +46,33 @@ val voiceLanguagesPatch = bytecodePatch(
             resume.addInstructions(0, "invoke-static/range {p0 .. p0}, Lapp/geminipatch/extension/DeviceVoiceSearch;->resumed(Landroid/app/Activity;)V")
             failure.addInstructions(0, "invoke-static/range {p1 .. p1}, Lapp/geminipatch/extension/DeviceVoiceSearch;->failed(Ljava/lang/Throwable;)V")
             VersionHookRegistry.logHook(HookId.GEMINI_VOICE_LANGUAGES, "device", "voice search retry installed")
+            // This lambda is shared with text and plus clicks. Only skip the microphone branch.
+            val anchor = "Searchbox mic click"
+            val owner = mutableClassDefBy(classDefByStrings(anchor).single())
+            val click = owner.methods.single { m ->
+                m.implementation != null && m.instructions.any {
+                    ((it as? ReferenceInstruction)?.reference as? StringReference)?.string == anchor
+                }
+            }
+            val code = click.instructions.toList()
+            val begin = code.indices.single { i ->
+                ((code[i] as? ReferenceInstruction)?.reference as? StringReference)?.string == anchor
+            }
+            val end = (begin + 1 until code.size).first { i ->
+                code[i].opcode == Opcode.SGET_OBJECT &&
+                    (code[i + 1].opcode == Opcode.RETURN_OBJECT || code[i + 1].opcode == Opcode.GOTO ||
+                        code[i + 1].opcode == Opcode.GOTO_16)
+            }
+            check(end - begin in 3..20 && (begin + 1 until end).none { i ->
+                code[i].opcode == Opcode.CONST_STRING || code[i].opcode == Opcode.RETURN_OBJECT
+            })
+            val scratch = (code[begin] as OneRegisterInstruction).registerA
+            click.addInstructionsWithLabels(begin, """
+                invoke-static {}, Lapp/geminipatch/extension/DeviceVoiceSearch;->direct()Z
+                move-result v$scratch
+                if-nez v$scratch, :mic_done
+            """.trimIndent(), ExternalLabel("mic_done", click.getInstruction(end)))
+            VersionHookRegistry.logHook(HookId.GEMINI_VOICE_LANGUAGES, "device", "direct microphone installed")
         }
         val spec = VersionHookRegistry.target(HookId.GEMINI_VOICE_LANGUAGES, packageMetadata)
         val method = mutableClassDefBy(classDefBy(requireNotNull(spec.className))).methods.single { spec.matches(it) }

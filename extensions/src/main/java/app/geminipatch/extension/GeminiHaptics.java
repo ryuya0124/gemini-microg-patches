@@ -47,7 +47,8 @@ public final class GeminiHaptics {
     private static final String HIDE_FEED = "geminipatch_hide_google_feed";
     private static final String AMOLED = "geminipatch_amoled_black";
     private static final String GOOGLE_AMOLED = "geminipatch_google_amoled_black";
-    private static final String[] GOOGLE_SETTINGS = { GOOGLE_AMOLED };
+    private static final String DEVICE_VOICE = "geminipatch_device_voice";
+    private static final String[] GOOGLE_SETTINGS = { GOOGLE_AMOLED, DEVICE_VOICE };
     private static final String[] SETTINGS = { GEMINI, GOOGLE, HIDE_ICON, HIDE_FEED, AMOLED };
 
     // Only the clone's launcher alias can be changed. Never disable its target activity.
@@ -133,6 +134,13 @@ public final class GeminiHaptics {
             List<?> rows = composeList ? (List<?>) readField(screen.getClass(), member[4]).get(screen) : null;
 
             for (String key : settings) {
+                if (DEVICE_VOICE.equals(key)) {
+                    try {
+                        Class.forName("app.geminipatch.extension.DeviceVoiceSearch", false, loader).getMethod("direct");
+                    } catch (ReflectiveOperationException absent) {
+                        continue;
+                    }
+                }
                 if (HIDE_ICON.equals(key) && launcher(context) == null) continue;
                 if (composeList ? containsKey(rows, keyField, key) : find.invoke(screen, key) != null) continue;
                 Object toggle = constructor.newInstance(context, null);
@@ -264,6 +272,12 @@ public final class GeminiHaptics {
 
         Canvas canvas = new Canvas(bitmap);
         canvas.scale(size / 24f, size / 24f);
+        if (DEVICE_VOICE.equals(key)) {
+            canvas.drawRoundRect(9, 2, 15, 14, 3, 3, stroke);
+            canvas.drawArc(5, 4, 19, 18, 0, 180, false, stroke);
+            canvas.drawLine(12, 18, 12, 22, stroke);
+            return new BitmapDrawable(resources, bitmap);
+        }
         if (isBlackKey(key)) {
             // Half-filled dark mode icon.
             canvas.drawCircle(12, 12, 9, stroke);
@@ -417,7 +431,7 @@ public final class GeminiHaptics {
         } catch (IOException e) {
             Log.w("GeminiPatch", "Cannot read the setting", e);
         }
-        return preferences(context).getBoolean(key, !key.startsWith(PatchedApps.KEY) && !HIDE_FEED.equals(key) && !isBlackKey(key));
+        return preferences(context).getBoolean(key, !key.startsWith(PatchedApps.KEY) && !HIDE_FEED.equals(key) && !isBlackKey(key) && !DEVICE_VOICE.equals(key));
     }
 
     static boolean saveEnabled(Context context, String key, boolean enabled) {
@@ -448,6 +462,10 @@ public final class GeminiHaptics {
     }
 
     private static String title(Context context, String key) {
+        if (DEVICE_VOICE.equals(key)) {
+            return "ja".equals(context.getResources().getConfiguration().getLocales().get(0).getLanguage())
+                    ? "検索バーで端末の音声入力を使う" : "Use device voice input in the search bar";
+        }
         if (GOOGLE_AMOLED.equals(key)) return new HapticText(context).amoledShort;
         if (AMOLED.equals(key)) return new HapticText(context).amoled;
         if (HIDE_FEED.equals(key)) return new HapticText(context).hideFeed;

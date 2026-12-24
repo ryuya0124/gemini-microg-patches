@@ -40,6 +40,7 @@ fun main(args: Array<String>) {
         val micro = sortedMapOf<String, Int>()
         val stale = mutableSetOf<String>()
         val assistantCalls = mutableMapOf(
+            "Lapp/geminipatch/extension/DeviceVoiceSearch;->direct()Z" to 0,
             "Lapp/geminipatch/extension/DeviceVoiceSearch;->resumed(Landroid/app/Activity;)V" to 0,
             "Lapp/geminipatch/extension/DeviceVoiceSearch;->failed(Ljava/lang/Throwable;)V" to 0,
             "Lapp/geminipatch/extension/GeminiLocationFallback;->newer(Landroid/location/Location;)Landroid/location/Location;" to 0

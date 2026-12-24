@@ -17,7 +17,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Locale;
 
-/** Only offer a separate, user-initiated Android recognizer after a Google voice search denial. */
+/** Use Android voice input on explicit selection or as a retry after a denied Google search. */
 @SuppressWarnings("deprecation")
 public final class DeviceVoiceSearch extends Fragment {
     private static final String TAG = "geminipatch.device_voice";
@@ -68,21 +68,33 @@ public final class DeviceVoiceSearch extends Fragment {
         panel.addView(button, params);
     }
 
-    private static void launch(Activity a, Button button) {
-        if (!active(a)) return;
+    /** Called only on a search-box mic tap. Never redirect Assistant, Gemini or hotwords. */
+    public static boolean direct() {
+        Activity a = host.get();
+        if (!active(a) || !a.getSharedPreferences(a.getPackageName() + "_preferences", 0)
+                .getBoolean("geminipatch_device_voice", false)) return false;
+        return launch(a, null);
+    }
+
+    private static boolean launch(Activity a, Button button) {
+        if (!active(a)) return false;
         FragmentManager fm = a.getFragmentManager();
-        if (fm.isStateSaved() || fm.findFragmentByTag(TAG) != null) return;
+        if (fm.isStateSaved()) return false;
+        if (fm.findFragmentByTag(TAG) != null) return true;
         DeviceVoiceSearch receiver = new DeviceVoiceSearch();
         try {
             fm.beginTransaction().add(receiver, TAG).commitNow();
             receiver.startActivityForResult(new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                     .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_WEB_SEARCH)
                     .putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1), REQUEST);
+            return true;
         } catch (ActivityNotFoundException | SecurityException | IllegalStateException unavailable) {
             receiver.close();
+            if (button == null) return false;
             button.setEnabled(false);
             button.setText("ja".equals(Locale.getDefault().getLanguage())
                     ? "端末の音声入力を利用できません" : "Device voice input unavailable");
+            return false;
         }
     }
 
