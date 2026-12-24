@@ -42,7 +42,7 @@ private val googleLauncherAlias = rawResourcePatch {
             doc.elements("application").single().addChild("activity-alias").apply {
                 setAndroid("name", "app.geminipatch.extension.GoogleLauncher")
                 setAndroid("targetActivity", target)
-                setAndroid("label", "Google (Morphe)")
+                copyLabelFrom(search)
                 setAndroidBoolean("exported", true)
                 setAndroidBoolean("enabled", false)
                 addChild("intent-filter").apply {

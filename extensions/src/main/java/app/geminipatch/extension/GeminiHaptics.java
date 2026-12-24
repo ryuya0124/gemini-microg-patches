@@ -375,7 +375,12 @@ public final class GeminiHaptics {
     }
 
     private static String title(Context context, String key) {
-        if (HIDE_ICON.equals(key)) return new HapticText(context).hideIcon;
+        if (HIDE_ICON.equals(key)) {
+            String title = new HapticText(context).hideIcon;
+            CharSequence name = context.getApplicationInfo().loadLabel(context.getPackageManager());
+            if (name == null || "Google (Morphe)".contentEquals(name)) return title;
+            return title.replace(" (Morphe)", "").replace("（Morphe）", "").replace("Google", name);
+        }
         boolean google = GOOGLE.equals(key);
         String language = context.getResources().getConfiguration().getLocales().get(0).getLanguage();
         if ("ja".equals(language)) return google ? "Googleアプリの振動" : "Geminiの振動";

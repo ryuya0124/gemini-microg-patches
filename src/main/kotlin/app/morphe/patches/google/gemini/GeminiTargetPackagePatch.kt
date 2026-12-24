@@ -167,26 +167,6 @@ val geminiStandalonePatch = app.morphe.patcher.patch.resourcePatch(
                 node.parentNode?.removeChild(node)
             }
             VersionHookRegistry.logHook(HookId.SPLIT_RESTRICTION_REMOVAL, "Manifest", "SUCCESS", "Removed Gemini split restrictions")
-
-            // アプリ表示名を "Gemini (Morphe)" に変更
-            val appNode = document.getElementsByTagName("application").item(0) as? org.w3c.dom.Element
-            appNode?.setAttribute("android:label", "Gemini (Morphe)")
-
-            val activityNodes = document.getElementsByTagName("activity")
-            for (i in 0 until activityNodes.length) {
-                val act = activityNodes.item(i) as org.w3c.dom.Element
-                if (act.hasAttribute("android:label")) {
-                    act.setAttribute("android:label", "Gemini (Morphe)")
-                }
-            }
-            val aliasNodes = document.getElementsByTagName("activity-alias")
-            for (i in 0 until aliasNodes.length) {
-                val alias = aliasNodes.item(i) as org.w3c.dom.Element
-                if (alias.hasAttribute("android:label")) {
-                    alias.setAttribute("android:label", "Gemini (Morphe)")
-                }
-            }
-            VersionHookRegistry.logHook(HookId.APP_LABEL_UPDATE, "Manifest", "SUCCESS", "Updated Gemini labels to 'Gemini (Morphe)'")
         }
     }
 }

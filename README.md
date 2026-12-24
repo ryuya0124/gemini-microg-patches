@@ -16,6 +16,7 @@ Morphe登録用JSON / Morphe source JSON · [GitLab](https://gitlab.com/ryuya012
 - **公式アプリと併用**。標準のパッチ選択でGoogleとGeminiのクローンが作成され、端末標準のGoogleアプリと並べてインストールできます。
 - **Geminiの単体APKに対応**。対応版のGeminiは分割APKをそろえずにインストールできます。
 - **振動を個別に切り替え**。Geminiの設定に「Geminiの振動」と「Googleアプリの振動」があります。チャットの送信や回答時の振動と、Google検索やLensの振動を別々にオン／オフにできます。
+- **アプリ名の変更**。初期設定では「(Morphe)」が付きます。Morphe Manager のエキスパートモードで、Google は「Google and Gemini names」、Gemini は「Gemini launcher name」の歯車を開きます。両方で「Original」を選び、任意名の欄を空にすると、元の APK と同じ名前になります。好きな名前を付ける場合は、Google 側の「Custom Gemini name in Recents」と Gemini 側の「Custom Gemini name」に同じ名前を入力すると履歴とホーム画面がそろいます。Google の名前は別に設定できます。
 - **アプリアイコンの変更**。Morphe Manager で A・B・C・E から選べます。初期値は元のアイコンです。Gemini の「Gemini launcher icon」と Google の「Google and Gemini icons」内の「Gemini in Recents」を同じデザインにすると、ホーム画面と履歴がそろいます。Google の「G」は別に選べます。
 - **Google（Morphe）のアイコンを非表示**。初期設定はオフです。Geminiの設定で切り替えると、アプリ一覧からGoogle（Morphe）だけを隠せます。初回インストール後はGemini（Morphe）を一度開いてください。
 - **Google ドライブからファイルを選択**。Geminiの「＋」から「ドライブ」→「microG で開く」を選びます。ドライブ全体の読み取り専用権限を使い、選択画面ではファイル情報だけを取得します。編集権限は求めません。
@@ -48,6 +49,7 @@ Gemini’s work-profile restrictions limit use of the official app inside Samsun
 - **Install alongside the official apps.** The default selection creates separate Google and Gemini clones that can coexist with the system Google app.
 - **Use a single Gemini APK.** Supported Gemini versions can be installed without their resource splits.
 - **Control vibration separately.** In Gemini settings, use separate switches for Gemini vibration during chats and for Google app vibration in Search and Lens.
+- **App names.** Names keep “(Morphe)” by default. In Morphe Manager’s Expert mode, open the gear next to “Google and Gemini names” on Google and “Gemini launcher name” on Gemini. Choose “Original” on both and clear the custom fields to use the original APK names. To match Recents and the home screen, enter the same name in “Custom Gemini name in Recents” on Google and “Custom Gemini name” on Gemini. You can rename Google separately.
 - **Custom app icons.** Choose A, B, C or E in Morphe Manager, or keep the original icons by default. Match “Gemini launcher icon” on Gemini with “Gemini in Recents” under “Google and Gemini icons” on Google. You can choose a separate design for the Google G.
 - **Hide the Google (Morphe) icon.** Open Gemini (Morphe) once after installing. The icon is shown by default. You can hide it and restore it in Gemini settings.
 - **Choose files from Google Drive.** In Gemini, select **+ → Drive → Browse with microG**. The picker requests read-only access to all Drive files and retrieves only file details. It does not request permission to edit files.
