@@ -6,7 +6,6 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.util.zip.ZipFile
 
 private const val STOCK = "com.google.android.gms"
-private const val MICRO = "app.revanced.android.gms"
 
 // microG only offers this one under its own name; the runtime chooses it when microG may use the location.
 private const val LOCATION = "com.google.android.location.internal.GoogleLocationManagerService.START"
@@ -31,8 +30,12 @@ private fun route(value: String, namespace: String): String? = when (value) {
 
 // Count actual const-string instructions, not descriptors, Intent extras or unused pool entries.
 fun main(args: Array<String>) {
-    val launcher = args.firstOrNull() == "--gemini"
-    val files = if (launcher) args.drop(1) else args.toList()
+    val flags = args.takeWhile { it.startsWith("--") }
+    require(flags.all { it in listOf("--morphe8", "--gemini") })
+    val launcher = "--gemini" in flags
+    val vendor = if ("--morphe8" in flags) "app.morphe" else "app.revanced"
+    val other = if ("--morphe8" in flags) "app.revanced" else "app.morphe"
+    val files = args.drop(flags.size)
     require(files.isNotEmpty()) { "Provide patched APKs" }
     var failed = false
     for (file in files) ZipFile(file).use { apk ->
@@ -68,7 +71,10 @@ fun main(args: Array<String>) {
                         // PeopleService exports this alias. The action does not select the package.
                         if (it != "people") stale += "${cls.type}->${method.name} $literal"
                     }
-                    route(literal, MICRO)?.let { micro[it] = micro.getOrDefault(it, 0) + 1 }
+                    if (literal == other || literal.startsWith("$other.") || literal.startsWith("content://$other.")) {
+                        stale += "${cls.type}->${method.name} $literal"
+                    }
+                    route(literal, "$vendor.android.gms")?.let { micro[it] = micro.getOrDefault(it, 0) + 1 }
                 }
             }
         }

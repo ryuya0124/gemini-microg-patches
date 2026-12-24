@@ -31,8 +31,10 @@ val googleAppManifestPatch = rawResourcePatch(
     default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox"))
+    dependsOn(microgProviderPatch)
 
     execute {
+        val vendor = microgVendor()
         VersionHookRegistry.requireProfile(packageMetadata)
         val originalSha1 = VersionHookRegistry.target(HookId.GMS_CORE_REDIRECT, packageMetadata).value("originalGoogleSha1")
         editManifest { document ->
@@ -40,9 +42,9 @@ val googleAppManifestPatch = rawResourcePatch(
             if (appNode != null) {
                 // MicroG-RE (7.0.0) 向けの署名偽装用メタデータ
                 for ((name, value) in listOf(
-                    "app.revanced.android.gms.SPOOFED_PACKAGE_NAME" to "com.google.android.googlequicksearchbox",
-                    "app.revanced.android.gms.SPOOFED_PACKAGE_SIGNATURE" to originalSha1,
-                    "app.revanced.MICROG_PACKAGE_NAME" to "app.revanced.android.gms",
+                    "$vendor.android.gms.SPOOFED_PACKAGE_NAME" to "com.google.android.googlequicksearchbox",
+                    "$vendor.android.gms.SPOOFED_PACKAGE_SIGNATURE" to originalSha1,
+                    "$vendor.MICROG_PACKAGE_NAME" to "$vendor.android.gms",
                     "app.geminipatch.MPP_VERSION" to app.morphe.patches.google.common.MPP_VERSION,
                 )) {
                     appNode.addChild("meta-data").apply { setAndroid("name", name); setAndroid("value", value) }
@@ -51,13 +53,13 @@ val googleAppManifestPatch = rawResourcePatch(
 
             // Android 11+ Package Visibility 対策: queries に MicroG-RE パッケージを追加
             val queriesNode = document.elements("queries").firstOrNull() ?: document.root.addChild("queries")
-            queriesNode.addChild("package").setAndroid("name", "app.revanced.android.gms")
-            patchLogger.info("[GoogleAppManifestPatch] Added app.revanced.android.gms to <queries>")
+            queriesNode.addChild("package").setAndroid("name", "$vendor.android.gms")
+            patchLogger.info("[GoogleAppManifestPatch] Added $vendor.android.gms to <queries>")
 
             // Exact Alarm パーミッション追加（SecurityException によるクラッシュ防止）
             for (perm in listOf(
                 "android.permission.GET_ACCOUNTS",
-                "app.revanced.gms.EXTENDED_ACCESS",
+                "$vendor.gms.EXTENDED_ACCESS",
                 "android.permission.SCHEDULE_EXACT_ALARM",
                 "android.permission.USE_EXACT_ALARM"
             )) {
@@ -90,14 +92,15 @@ val googleAppManifestPatch = rawResourcePatch(
 }
 
 /**
- * Google アプリ（AGSA）内の GMS パッケージ名および Action 名を MicroG-RE (app.revanced.android.gms) へ包括リダイレクトするバイトコードパッチ
+ * Google アプリ（AGSA）内の GMS パッケージ名および Action 名を microG へ包括リダイレクトするバイトコードパッチ
  */
 val gmsCoreBytecodePatch = bytecodePatch(
     name = "GmsCore Bytecode Redirect (MicroG RE)",
-    description = "Redirects GMS package/permissions/provider references to app.revanced.android.gms. Tested with microG RE 7.3.0; the previous 7.0.0 title was not a version requirement.",
+    description = "Redirects Google service requests to the selected MicroG provider.",
     default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox"))
+    dependsOn(microgProviderPatch)
 
     execute {
         VersionHookRegistry.requireProfile(packageMetadata)
@@ -106,9 +109,9 @@ val gmsCoreBytecodePatch = bytecodePatch(
         patchLogger.info("[GmsCoreBytecodePatch] Target App: $pkgName (Version: $verName)")
 
         val targetPrefix = "com.google.android.gms"
-        val replacementPrefix = "app.revanced.android.gms"
+        val replacementPrefix = microgPackage()
         val vendorTarget = "com.google"
-        val vendorReplacement = "app.revanced"
+        val vendorReplacement = microgVendor()
 
         // ReVanced の GmsCore support と同じ範囲だけを書き換える。
         // Preserve services that also accept their original GMS actions, including People.
@@ -168,7 +171,7 @@ val gmsCoreBytecodePatch = bytecodePatch(
                     return original.replace(prefix, "content://$repAuth")
                 }
             }
-            return if (original.startsWith("content://subscribedfeeds")) "content://app.revanced.subscribedfeeds" else null
+            return if (original.startsWith("content://subscribedfeeds")) "content://$vendorReplacement.subscribedfeeds" else null
         }
 
         // 2. One indexed pass over the same strings as before. Classes become mutable

@@ -1,12 +1,12 @@
-# microG RE の更新案内
+# microG の選択と更新案内
 
-Google 側の既定パッチ MicroG Account Permissions から呼び出す。Gemini ランチャー側の更新は不要。公開済みの v0.3.21 には含まれない。
+更新の確認は Google 側の MicroG Account Permissions が行う。接続先の系列を変える場合は Google と Gemini を同じ設定で再パッチする。
 
 ## 判定と再確認
 
-- 同じプロファイルの有効な app.revanced.android.gms の versionName と MorpheApp/MicroG-RE の GitHub Releases 最新安定版タグを数値で比較する。固定の最低版は設けない。タグは v 付きも可。0.x 系、形式不明、公開前、プレリリースは対象外。
+- 同じプロファイルの有効な選択先の versionName と MorpheApp/MicroG-RE の GitHub Releases 最新安定版タグを数値で比較する。固定の最低版は設けない。タグは v 付きも可。0.x 系、形式不明、公開前、プレリリースは対象外。
 - Gemini の MainActivity 作成時に別スレッドで確認する。成功時は24時間キャッシュし、失敗時は1時間以上あけた次の起動で再試行する。定期実行サービスは使わない。
-- Google クローンの morphe_microg_updates に次回判定時刻 next、取得済みの stable、ユーザーが閉じた版 seen を記録する。権限説明中や画面破棄で見えなかった場合は既読にしない。
+- Google クローンの morphe_microg_updates（8系は末尾に _morphe8）に次回判定時刻 next、取得済みの stable、ユーザーが閉じた版 seen を記録する。権限説明中や画面破棄で見えなかった場合は既読にしない。
 - 配布元がタグ形式やパッケージ名を変えたら MicrogUpdates.java と scripts/java/VerifyMicrogUpdates.java を見直す。ビルド時に数値比較の境界と不正なタグを検査する。APK ごとの組み込みは VerifyPermissionSetup.kt で確認する。
 
 ## 2026-12-12 の検証
@@ -32,3 +32,32 @@ Android 12 の専用テスト環境で microG RE を外すと、修正前はロ�
 - Gemini の起動先パッチは前版から変更なし。345 と 361（2 バリアント）を再パッチし、332 と 353 は元 APK が手元になかったため以前のパッチ済み APK を使用。いずれも VerifyGeminiManifest で Google クローンの明示的な参照を確認した。
 - Google 17.82.19.ve.arm64 と Gemini 1.0.1029085851 の組み合わせで Android 12 と 17 の両方で未導入、無効、旧版、同版を画面確認。チェックは MainActivity 作成時に始まり、アプリを閉じている間の定期実行はない。
 - Android 17 では起動済み microG RE 7.5.0 に 7.6.1 を上書きした直後、microG の CheckinService で ForegroundServiceDidNotStartInTimeException が発生。Google と Gemini を強制停止したままの上書きでも再現した。Gemini の再起動後は microG のプロセスが再開した。実機での再現は未確認。
+
+## 2026-12-25　Morphe MicroG 8 対応
+
+[公式の名称変更](https://github.com/MorpheApp/MicroG-RE/pull/445)に合わせ、Google と Gemini で共通の MicroG Provider オプションを使う。7系と8系は別アプリで、両方入っていても自動選択しない。同じ MPP のバージョンでも設定が違う場合は現行のペア判定では検出できない。
+
+| 公式配布版 | microgProvider とアカウント種別 | パッケージ | 追加の権限 |
+| --- | --- | --- | --- |
+| 7.6.2（既定） | app.revanced | app.revanced.android.gms | app.revanced.gms.EXTENDED_ACCESS |
+| 8.0.0-dev.1 | app.morphe | app.morphe.android.gms | app.morphe.gms.EXTENDED_ACCESS |
+
+- Morphe Desktop では両アプリに `-e "MicroG Provider" -OmicrogProvider=app.morphe` を追加する。既定設定でも同じテストを行う。
+- scripts/compile-patches.sh の provider_constants で導入用タグを指定する。8系が安定版になったら見直す。開発版の versionName は安定版の数値比較から除外し、他系列への自動更新は促さない。GitHub の latest が別系列なら、このチェックからは同じ系列の更新も案内されない。
+- 権限説明を閉じた記録は系列ごとに分ける。7系の記録を流用すると、8系に切り替えた後も権限の説明が出ないことを再現した。
+- ビルドではアカウント、Drive、位置情報の両系列の拡張を検査する。パッチ後は次の手順で、反対側の系列が混入していないか検査する。
+
+```sh
+bash scripts/verify-gms-routing.sh --morphe8 patched-google.apk
+bash scripts/verify-gms-routing.sh --morphe8 --gemini patched-gemini.apk
+bash scripts/emulator/test-gms-routing.sh emulator-5620 8
+```
+
+7系の場合は --morphe8 を省略し、最後の 8 を 7 にする。エミュレーターの番号は手元の専用 AOSP 端末に合わせる。
+
+### 検証結果
+
+- 全10版の Google から11入力、全4版の Gemini から7入力を用意。7系と8系の計36件でパッチ適用、マニフェストの接続先、DEX のサービス参照を確認した。全組み合わせで実際にログインしたわけではない。
+- 画面テストは Google 17.85.20.ve と Gemini 444。Android 14 AOSP で8系だけを入れた状態から、初回起動の待機が一度タイムアウトした後にログイン案内が表示された。Sign in で8系のアカウント追加画面を確認。7系を追加し既定設定に戻すと7系の画面を開いた。両系列で People、Phenotype、Clearcut の名前解決と Phenotype の変更通知を確認。
+- Android 17 で7系の既存ログイン状態からチャット入力欄を確認。8系への切り替えで権限の説明、Android の権限要求、許可後の接続先を確認。7系が残っていても8系を削除すると8系の導入案内、無効にすると8系の有効化案内を表示した。
+- 8系の新規ログイン完了、送受信、ログイン後の再起動、Drive 選択、現在地の実取得、Galaxy のセキュアフォルダは未検証。7系のアカウントは移行しない。

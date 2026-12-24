@@ -10,12 +10,15 @@ import app.morphe.patcher.StringComparisonType
 import app.morphe.patches.google.common.HookId
 import app.morphe.patches.google.common.VersionHookRegistry
 
-private const val MICRO_GMS = "app.revanced.android.gms"
+import app.morphe.patches.google.microg.microgPackage
+import app.morphe.patches.google.microg.microgProviderPatch
+
 private const val STOCK_GMS = "com.google.android.gms"
 private const val GOOGLE_CLONE = "com.google.android.googlequicksearchbox.morphe"
 
 /** PackageManager must be allowed to see the same clone targeted by the DEX patch. */
 private val geminiPackageVisibilityPatch = app.morphe.patcher.patch.resourcePatch {
+    dependsOn(microgProviderPatch)
     execute {
         VersionHookRegistry.requireProfile(packageMetadata)
         document("AndroidManifest.xml").use { doc ->
@@ -34,7 +37,7 @@ private val geminiPackageVisibilityPatch = app.morphe.patcher.patch.resourcePatc
                 .map { queries.childNodes.item(it) }
                 .filterIsInstance<org.w3c.dom.Element>().filter { it.tagName == "package" }
                 .map { it.getAttributeNS(androidNs, "name") }
-            for (target in listOf(GOOGLE_CLONE, MICRO_GMS)) {
+            for (target in listOf(GOOGLE_CLONE, microgPackage())) {
                 if (target !in visible) {
                     queries.appendChild(doc.createElement("package").also {
                         it.setAttributeNS(androidNs, "android:name", target)
@@ -88,7 +91,7 @@ val geminiTargetPackagePatch = bytecodePatch(
                     GOOGLE_CLONE
                 }
                 value in endpoints || value == uri || value.startsWith("$uri/") ->
-                    value.replaceFirst(STOCK_GMS, MICRO_GMS)
+                    value.replaceFirst(STOCK_GMS, microgPackage())
                 else -> null
             }
         }
