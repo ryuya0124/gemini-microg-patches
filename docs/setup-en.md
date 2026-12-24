@@ -6,11 +6,13 @@ Gemini is a launcher. Its native assistant/chat implementation is in the **Googl
 
 ## Input versions and variants
 
-The latest supported pair is **Google 17.85.20.ve.arm64 or 17.85.20.sa.arm64 (standalone beta APK)** and **Gemini 1.0.411.1041356000.0-release (444)**. Gemini 444 requires Android 12L (API 32) or later. On Android 12 (API 31), use the Google standalone APK for Android 11+ and the **Gemini 1.0.1029085851 (361)** APK for Android 9+. [Exact supported versions and codes](versions/README.md)
+The latest supported pair is **Google 17.86.10.ve.arm64 or 17.86.10.sa.arm64 (standalone beta APK)** and **Gemini 1.0.411.1041356000.0-release (444)**. Gemini 444 requires Android 12L (API 32) or later. On Android 12 (API 31), use the Google standalone APK for Android 11+ and the **Gemini 1.0.1029085851 (361)** APK for Android 9+. [Exact supported versions and codes](versions/README.md)
 
 | Component | Current local build input / tested version | Minimum Android |
 | --- | --- | --- |
-| Google app, default standalone input | `17.85.20.ve.arm64` / versionCode `301853776` | API 30 |
+| Google app, default standalone input | `17.86.10.ve.arm64` / versionCode `301855468` | API 30 |
+| Google app, standalone beta | `17.86.10.sa.arm64` / versionCode `301855473` | API 30 |
+| Google app, standalone beta | `17.85.20.ve.arm64` / versionCode `301853776` | API 30 |
 | Google app, standalone beta | `17.85.20.sa.arm64` / versionCode `301853781` | API 30 |
 | Google app, standalone beta | `17.85.19.ve.arm64` / versionCode `301853740` | API 30 |
 | Google app, standalone | `17.84.16.ve.arm64` / versionCode `301851796` | API 30 |

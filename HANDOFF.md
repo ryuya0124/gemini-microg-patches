@@ -365,3 +365,7 @@ Android 17 の文字アイコンはキャッシュなしで再現し、写真取
 ## v0.3.31
 
 [17.84.16.sa と 17.85.20.sa / ve の正式版検証](docs/testing/google-17.85.20.md#正式版-0331)。Google の更新停止と C アイコン併用時は [CLI の引数順](docs/testing/launcher-icons.md) に注意。クローン検査では更新停止を有効にした Google にだけ `--update-blocked` を渡す。
+
+## v0.3.32
+
+[Google 17.86.10 の変更点と全版の検証手順](docs/testing/google-17.86.10.md)。新しい版を追加するときは UI の共有読み取り位置とモデルのテスト用フィールドを照合し、scripts/emulator/test-google-matrix.sh で振動設定の保存・再読込も確認する。
