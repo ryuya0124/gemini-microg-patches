@@ -11,6 +11,7 @@ import app.morphe.patches.google.common.editManifest
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patches.google.common.HookId
 import app.morphe.patches.google.common.VersionHookRegistry
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
@@ -57,7 +58,7 @@ private val googleLauncherAlias = rawResourcePatch {
 
 val geminiHapticsPatch = bytecodePatch(
     name = "Gemini haptic feedback setting",
-    description = "Adds vibration controls and an optional switch in Gemini settings to hide the Google (Morphe) launcher icon.",
+    description = "Adds vibration controls and switches to hide the Google launcher icon and Discover feed in Gemini settings.",
     default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox", hook = HookId.GEMINI_HAPTICS))
@@ -67,6 +68,15 @@ val geminiHapticsPatch = bytecodePatch(
     })
     execute {
         val spec = VersionHookRegistry.target(HookId.GEMINI_HAPTICS, packageMetadata)
+        // The search results screen has a different SwipeRefreshView. Never hook its base class.
+        val home = classDefBy("Lcom/google/android/apps/search/googleapp/discover/streamui/impl/SwipeRefreshView;")
+        val attach = mutableClassDefBy(home).methods.single {
+            it.name == "onAttachedToWindow" && it.parameterTypes.isEmpty() && it.returnType == "V" &&
+                !AccessFlags.STATIC.isSet(it.accessFlags) && it.implementation != null
+        }
+        attach.addInstructions(0,
+            "invoke-static/range {p0 .. p0}, Lapp/geminipatch/extension/HideDiscover;->onAttach(Landroid/view/View;)V")
+
         val preference = classDefBy(PREFERENCE)
         val setIcon = preference.methods.single {
             it.parameterTypes == listOf("Landroid/graphics/drawable/Drawable;") && it.returnType == "V"

@@ -10,6 +10,7 @@ public final class HapticsProbe extends ContextWrapper {
     private final File root;
     private static final String G = "geminipatch_google_haptic_feedback";
     private static final String B = "geminipatch_haptic_feedback";
+    private static final String FEED = "geminipatch_hide_google_feed";
     private HapticsProbe(File root) { super(null); this.root = root; }
     public String getPackageName() { return "probe"; }
     public File getFileStreamPath(String name) { return new File(root, name); }
@@ -35,6 +36,11 @@ public final class HapticsProbe extends ContextWrapper {
             !Boolean.valueOf(gemini).equals(read.invoke(null, this, B)))
             throw new AssertionError("Unexpected Google/Gemini vibration preference");
     }
+    private void expectFeed(boolean hidden) throws Exception {
+        Method read = method("isEnabled", Context.class, String.class);
+        if (!Boolean.valueOf(hidden).equals(read.invoke(null, this, FEED)))
+            throw new AssertionError("Unexpected Discover feed preference");
+    }
     private void write(String key, boolean value) throws Exception {
         Method save = method("saveEnabled", Context.class, String.class, boolean.class);
         if (!Boolean.TRUE.equals(save.invoke(null, this, key, value))) throw new AssertionError(key);
@@ -43,12 +49,20 @@ public final class HapticsProbe extends ContextWrapper {
         HapticsProbe probe = new HapticsProbe(new File(args[0]));
         if ("write".equals(args[1])) {
             probe.expect(true, true);
+            probe.expectFeed(false);
+            probe.write(FEED, true);
+            probe.expectFeed(true);
+            probe.expect(true, true);
             probe.write(G, false);
             probe.expect(false, true);
             probe.write(B, false);
             probe.expect(false, false);
             probe.write(G, true);
         } else {
+            probe.expect(true, false);
+            probe.expectFeed(true);
+            probe.write(FEED, false);
+            probe.expectFeed(false);
             probe.expect(true, false);
             probe.write(B, true);
             probe.expect(true, true);

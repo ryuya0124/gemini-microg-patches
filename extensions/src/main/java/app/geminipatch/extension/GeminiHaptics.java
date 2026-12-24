@@ -43,7 +43,8 @@ public final class GeminiHaptics {
     private static final String GEMINI = "geminipatch_haptic_feedback";
     private static final String GOOGLE = "geminipatch_google_haptic_feedback";
     private static final String HIDE_ICON = "geminipatch_hide_google_icon";
-    private static final String[] SETTINGS = { GEMINI, GOOGLE, HIDE_ICON };
+    private static final String HIDE_FEED = "geminipatch_hide_google_feed";
+    private static final String[] SETTINGS = { GEMINI, GOOGLE, HIDE_ICON, HIDE_FEED };
 
     // Only the clone's launcher alias can be changed. Never disable its target activity.
     private static ComponentName launcher(Context context) {
@@ -115,7 +116,7 @@ public final class GeminiHaptics {
             List<?> rows = composeList ? (List<?>) readField(screen.getClass(), member[4]).get(screen) : null;
 
             for (String key : SETTINGS) {
-            if (HIDE_ICON.equals(key) && launcher(context) == null) continue;
+                if (HIDE_ICON.equals(key) && launcher(context) == null) continue;
                 if (composeList ? containsKey(rows, keyField, key) : find.invoke(screen, key) != null) continue;
                 Object toggle = constructor.newInstance(context, null);
                 setKey.invoke(toggle, key);
@@ -221,6 +222,12 @@ public final class GeminiHaptics {
 
         Canvas canvas = new Canvas(bitmap);
         canvas.scale(size / 24f, size / 24f);
+        if (HIDE_FEED.equals(key)) {
+            canvas.drawRoundRect(3, 4, 21, 20, 2, 2, stroke);
+            canvas.drawLine(7, 9, 17, 9, stroke);
+            canvas.drawLine(7, 14, 13, 14, stroke);
+            return new BitmapDrawable(resources, bitmap);
+        }
         if (HIDE_ICON.equals(key)) {
             stroke.setStrokeWidth(1.8f);
             for (int left : new int[]{4, 14}) {
@@ -335,6 +342,10 @@ public final class GeminiHaptics {
         return context == null || isEnabled(context, key);
     }
 
+    static boolean hideFeed(Context context) {
+        return isEnabled(context, HIDE_FEED);
+    }
+
     private static boolean isEnabled(Context context, String key) {
         if (HIDE_ICON.equals(key)) return iconHidden(context);
         try (FileInputStream input = context.openFileInput(key + ".state")) {
@@ -343,9 +354,9 @@ public final class GeminiHaptics {
         } catch (FileNotFoundException ignored) {
             // Preserve the user's setting from builds that used SharedPreferences alone.
         } catch (IOException e) {
-            Log.w("GeminiPatch", "Cannot read the vibration setting", e);
+            Log.w("GeminiPatch", "Cannot read the setting", e);
         }
-        return preferences(context).getBoolean(key, true);
+        return preferences(context).getBoolean(key, !HIDE_FEED.equals(key));
     }
 
     private static boolean saveEnabled(Context context, String key, boolean enabled) {
@@ -363,7 +374,7 @@ public final class GeminiHaptics {
             preferences(context).edit().putBoolean(key, enabled).apply();
             return true;
         } catch (IOException | ErrnoException e) {
-            Log.w("GeminiPatch", "Cannot save the vibration setting", e);
+            Log.w("GeminiPatch", "Cannot save the setting", e);
             return false;
         } finally {
             if (temporary != null) temporary.delete();
@@ -375,6 +386,7 @@ public final class GeminiHaptics {
     }
 
     private static String title(Context context, String key) {
+        if (HIDE_FEED.equals(key)) return new HapticText(context).hideFeed;
         if (HIDE_ICON.equals(key)) {
             String title = new HapticText(context).hideIcon;
             CharSequence name = context.getApplicationInfo().loadLabel(context.getPackageManager());
