@@ -2,6 +2,7 @@ import com.android.tools.smali.dexlib2.Opcodes
 import com.android.tools.smali.dexlib2.dexbacked.DexBackedDexFile
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.util.zip.ZipFile
 
 private const val STOCK = "com.google.android.gms"
@@ -38,6 +39,11 @@ fun main(args: Array<String>) {
         val stock = sortedMapOf<String, Int>()
         val micro = sortedMapOf<String, Int>()
         val stale = mutableSetOf<String>()
+        val assistantCalls = mutableMapOf(
+            "Lapp/geminipatch/extension/DeviceVoiceSearch;->resumed(Landroid/app/Activity;)V" to 0,
+            "Lapp/geminipatch/extension/DeviceVoiceSearch;->failed(Ljava/lang/Throwable;)V" to 0,
+            "Lapp/geminipatch/extension/GeminiLocationFallback;->newer(Landroid/location/Location;)Landroid/location/Location;" to 0
+        )
         for (entry in apk.entries().asSequence().filter { it.name.matches(Regex("classes[0-9]*[.]dex")) }) {
             val dex = apk.getInputStream(entry).buffered().use {
                 DexBackedDexFile.fromInputStream(Opcodes.getDefault(), it)
@@ -45,7 +51,14 @@ fun main(args: Array<String>) {
             for (cls in dex.classes) for (method in cls.methods) {
                 val instructions = method.implementation?.instructions?.toList() ?: continue
                 for ((index, ins) in instructions.withIndex()) {
-                    val literal = ((ins as? ReferenceInstruction)?.reference as? StringReference)?.string ?: continue
+                    val reference = (ins as? ReferenceInstruction)?.reference ?: continue
+                    if (!launcher && reference is MethodReference &&
+                        reference.definingClass.startsWith("Lapp/geminipatch/extension/") &&
+                        !cls.type.startsWith("Lapp/geminipatch/extension/")) {
+                        val call = reference.toString()
+                        assistantCalls[call]?.let { assistantCalls[call] = it + 1 }
+                    }
+                    val literal = (reference as? StringReference)?.string ?: continue
                     if (literal == LOCATION && !launcher &&
                         (instructions[index + 1] as? ReferenceInstruction)?.reference?.toString() != LOCATION_ROUTE
                     ) stale += "${cls.type}->${method.name} $literal"
@@ -57,6 +70,9 @@ fun main(args: Array<String>) {
                     route(literal, MICRO)?.let { micro[it] = micro.getOrDefault(it, 0) + 1 }
                 }
             }
+        }
+        if (!launcher) assistantCalls.filterValues { it != 1 }.forEach { (call, count) ->
+            stale += "Expected one call to $call, found $count"
         }
         val missing = setOf("package", "provider", "uri", "phenotype", "logger") - micro.keys
         val people = "people" in stock || "people" in micro

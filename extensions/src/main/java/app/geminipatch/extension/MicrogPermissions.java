@@ -48,7 +48,15 @@ public final class MicrogPermissions {
         // The Google host owns this task. Some launchers use its task label instead of the activity label.
         if ("com.google.android.apps.search.assistant.surfaces.voice.robin.main.MainActivity"
                 .equals(activity.getComponentName().getClassName())) {
-            activity.setTaskDescription(new ActivityManager.TaskDescription("Gemini (Morphe)"));
+            try {
+                CharSequence title = activity.getPackageManager()
+                        .getActivityInfo(activity.getComponentName(), 0).loadLabel(activity.getPackageManager());
+                if (title != null && title.length() != 0) {
+                    activity.setTaskDescription(new ActivityManager.TaskDescription(title.toString()));
+                }
+            } catch (PackageManager.NameNotFoundException ignored) {
+                // The activity's manifest label remains the system default.
+            }
         }
         MicrogUpdates.check(activity, TAG);
         AccountRefresh.install(activity);

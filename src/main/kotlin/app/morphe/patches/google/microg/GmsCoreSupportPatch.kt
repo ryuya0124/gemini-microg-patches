@@ -23,11 +23,11 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringRefere
 import app.morphe.patcher.StringComparisonType
 
 /**
- * Google アプリ（AGSA）のマニフェスト調整パッチ（表示名、Split制約解除、MicroG可視性、クラッシュレシーバー無効化）
+ * Google アプリ（AGSA）のマニフェスト調整パッチ（Split制約解除、MicroG可視性、クラッシュレシーバー無効化）
  */
 val googleAppManifestPatch = rawResourcePatch(
     name = "Google App Manifest Tweaks",
-    description = "アプリ表示名を 'Google (Morphe)' に変更し、MicroG可視性を付与し、Split制約解除とクラッシュレシーバー無効化を行います。",
+    description = "MicroG可視性を付与し、Split制約解除とクラッシュレシーバー無効化を行います。",
     default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox"))
@@ -73,22 +73,6 @@ val googleAppManifestPatch = rawResourcePatch(
                 it.android("name") == "com.android.vending.splits.required" || it.android("name") == "com.android.vending.splits"
             }.forEach { it.remove() }
             VersionHookRegistry.logHook(HookId.SPLIT_RESTRICTION_REMOVAL, "Manifest", "SUCCESS", "Removed split restrictions")
-
-            // アプリ表示名を "Google (Morphe)" に変更
-            appNode?.setAndroid("label", "Google (Morphe)")
-            for (act in document.elements("activity")) {
-                val activity = act.android("name")
-                if (activity.contains("RobinEntryPointActivity") ||
-                    activity == "com.google.android.apps.search.assistant.surfaces.voice.robin.main.MainActivity"
-                ) act.setAndroid("label", "Gemini (Morphe)")
-            }
-
-            // activity-alias のラベル更新（特に SearchActivity 等のメインランチャーアイコン）
-            for (alias in document.elements("activity-alias")) {
-                val name = alias.android("name")
-                alias.setAndroid("label", if (name.contains("Robin") || name.contains("bard")) "Gemini (Morphe)" else "Google (Morphe)")
-            }
-            VersionHookRegistry.logHook(HookId.APP_LABEL_UPDATE, "Manifest", "SUCCESS", "Updated app and alias labels to 'Google (Morphe)'")
 
             // クラッシュを引き起こすブート時・更新時のレシーバーを無効化
             var disabledReceivers = 0

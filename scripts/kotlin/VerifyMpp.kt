@@ -66,7 +66,11 @@ fun main(args: Array<String>) {
             "gemini-location.bin" to "GeminiLocationFallback",
             "gemini-task-history.bin" to "GeminiTaskHistory",
             "video-groups.bin" to "VideoGroups",
+            "gemini-haptics.bin" to "HideDiscover",
+            "gemini-haptics.bin" to "BlackPalette",
+            "gemini-haptics.bin" to "BlackTheme",
             "voice-languages.bin" to "VoiceLanguages",
+            "voice-languages.bin" to "DeviceVoiceSearch",
         )) {
             val extensionEntry = checkNotNull(jar.getJarEntry("extensions/$entry")) { "Missing $entry" }
             check(jar.getInputStream(extensionEntry).buffered().use {
