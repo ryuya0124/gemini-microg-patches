@@ -6,6 +6,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.patch.rawResourcePatch
 import app.morphe.patches.google.common.editManifest
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
@@ -99,6 +100,22 @@ val geminiHapticsPatch = bytecodePatch(
 
         val hooks = VersionHookRegistry.requireProfile(packageMetadata).hooks
         val listSpec = hooks[HookId.GEMINI_HAPTICS_SETTINGS_LIST]
+        // Google builds its root settings screen with the AndroidX preference adapter.
+        val adapter = classDefByStrings(
+            "Nesting an expandable group inside of another expandable group is not supported!"
+        ).single()
+        val bind = mutableClassDefBy(adapter).methods.single {
+            it.name == "<init>" && it.parameterTypes == listOf("Landroidx/preference/PreferenceScreen;")
+        }
+        check(checkNotNull(bind.implementation).registerCount in 3..16)
+        val googleNames = (listOf("findPreference", "setKey", "setTitle", "addPreference").map(spec::value) +
+            listOf("listenerField", "persistentField", "setChecked").map((listSpec ?: spec)::value) + setIcon)
+            .joinToString(",")
+        bind.addInstructions(0, """
+            const-string v0, "$googleNames"
+            invoke-static {p1, v0}, $RUNTIME->addGooglePreference(Ljava/lang/Object;Ljava/lang/String;)V
+        """.trimIndent())
+
         if (listSpec == null) {
             val settingsClass = mutableClassDefBy(classDefBy(requireNotNull(spec.className)))
             val settings = settingsClass.methods.single { spec.matches(it) }

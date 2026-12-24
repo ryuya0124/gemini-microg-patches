@@ -15,7 +15,7 @@ Morphe登録用JSON / Morphe source JSON · [GitLab](https://gitlab.com/ryuya012
 - **microGでログインしてチャット**。通常領域やSamsungセキュアフォルダで、microGに追加したGoogleアカウントを使えます。初回に権限が必要な場合は、アプリが用途を案内します。
 - **公式アプリと併用**。標準のパッチ選択でGoogleとGeminiのクローンが作成され、端末標準のGoogleアプリと並べてインストールできます。
 - **Geminiの単体APKに対応**。対応版のGeminiは分割APKをそろえずにインストールできます。
-- **AMOLED ブラック**。Gemini の設定で「ダークモードで AMOLED ブラックを使用」をオンにすると、Google と Gemini の背景が純黒になります。初期設定はオフです。ライトモードの配色は変わりません。
+- **AMOLED ブラック**。各アプリのプロフィール → 設定から個別に切り替えられます。Google では「AMOLED ブラック」でホームと下部バーを、Gemini では「ダークモードで AMOLED ブラックを使用」でチャットの背景を純黒にできます。初期設定は両方ともオフで、ライトモードの配色は変わりません。
 - **Google のフィードを非表示**。Gemini の設定でオンにすると、Google アプリのホームから Discover の記事が消えます。初期設定はオフです。検索欄やアカウントメニューはそのまま使えます。記事の取得は続きます。
 - **振動を個別に切り替え**。Geminiの設定に「Geminiの振動」と「Googleアプリの振動」があります。チャットの送信や回答時の振動と、Google検索やLensの振動を別々にオン／オフにできます。
 - **アプリ名の変更**。初期設定では「(Morphe)」が付きます。Morphe Manager のエキスパートモードで、Google は「Google and Gemini names」、Gemini は「Gemini launcher name」の歯車を開きます。両方で「Original」を選び、任意名の欄を空にすると、元の APK と同じ名前になります。好きな名前を付ける場合は、Google 側の「Custom Gemini name in Recents」と Gemini 側の「Custom Gemini name」に同じ名前を入力すると履歴とホーム画面がそろいます。Google の名前は別に設定できます。
@@ -50,7 +50,7 @@ Gemini’s work-profile restrictions limit use of the official app inside Samsun
 - **Sign in and chat with microG.** Use the Google account added to microG in your regular profile or Samsung Secure Folder. The app explains why it needs account access before requesting permission.
 - **Install alongside the official apps.** The default selection creates separate Google and Gemini clones that can coexist with the system Google app.
 - **Use a single Gemini APK.** Supported Gemini versions can be installed without their resource splits.
-- **AMOLED black.** Turn on “AMOLED black in dark mode” in Gemini settings to use pure black backgrounds in both Google and Gemini. It’s off by default and leaves light mode unchanged.
+- **AMOLED black.** Tap your profile picture → Settings in each app. In Google, turn on “AMOLED black” for a pure black Home screen and bottom bar. In Gemini, turn on “AMOLED black in dark mode” for a pure black chat background. Both switches default to off and leave light mode unchanged.
 - **Hide the Google Discover feed.** Turn on “Hide Google Discover feed” in Gemini settings to hide cards on the Google app’s home screen. The switch is off by default. Search and the account menu stay available. Google may still fetch articles.
 - **Control vibration separately.** In Gemini settings, use separate switches for Gemini vibration during chats and for Google app vibration in Search and Lens.
 - **App names.** Names keep “(Morphe)” by default. In Morphe Manager’s Expert mode, open the gear next to “Google and Gemini names” on Google and “Gemini launcher name” on Gemini. Choose “Original” on both and clear the custom fields to use the original APK names. To match Recents and the home screen, enter the same name in “Custom Gemini name in Recents” on Google and “Custom Gemini name” on Gemini. You can rename Google separately.

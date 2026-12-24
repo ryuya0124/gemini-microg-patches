@@ -21,6 +21,8 @@ final class BlackPalette {
     private static final String[] COLORS = {
         "ai_mode_sys_color_surface", "aim_sys_color_surface", "sds_sys_color_surface",
         "sds_sys_color_surface_experiment", "legacy_sds_sys_color_surface_dark",
+        // Google bottom navigation uses container colors, independent of the search field.
+        "sds_sys_color_surface_container", "sds_sys_color_surface_container_experiment",
         "googleapp_native_viewer_header_surface", "agsa_color_dark_background",
         "assistant_gem_sys_color_surface", "assistant_gem_sys_color_dark_surface",
         "assistant_gem_sys_color_surface_dim", "assistant_gem_sys_color_dark_surface_dim",

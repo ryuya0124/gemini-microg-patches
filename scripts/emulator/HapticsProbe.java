@@ -11,6 +11,7 @@ public final class HapticsProbe extends ContextWrapper {
     private static final String G = "geminipatch_google_haptic_feedback";
     private static final String B = "geminipatch_haptic_feedback";
     private static final String AMOLED = "geminipatch_amoled_black";
+    private static final String GOOGLE_AMOLED = "geminipatch_google_amoled_black";
     private static final String FEED = "geminipatch_hide_google_feed";
     private HapticsProbe(File root) { super(null); this.root = root; }
     public String getPackageName() { return "probe"; }
@@ -37,9 +38,10 @@ public final class HapticsProbe extends ContextWrapper {
             !Boolean.valueOf(gemini).equals(read.invoke(null, this, B)))
             throw new AssertionError("Unexpected Google/Gemini vibration preference");
     }
-    private void expectBlack(boolean enabled) throws Exception {
-        Method read = method("blackEnabled", Context.class);
-        if (!Boolean.valueOf(enabled).equals(read.invoke(null, this)))
+    private void expectBlack(boolean google, boolean gemini) throws Exception {
+        Method read = method("blackEnabled", Context.class, boolean.class);
+        if (!Boolean.valueOf(google).equals(read.invoke(null, this, false)) ||
+            !Boolean.valueOf(gemini).equals(read.invoke(null, this, true)))
             throw new AssertionError("Unexpected AMOLED preference");
     }
     private void expectFeed(boolean hidden) throws Exception {
@@ -56,9 +58,11 @@ public final class HapticsProbe extends ContextWrapper {
         if ("write".equals(args[1])) {
             probe.expect(true, true);
             probe.expectFeed(false);
-            probe.expectBlack(false);
+            probe.expectBlack(false, false);
             probe.write(AMOLED, true);
-            probe.expectBlack(true);
+            probe.expectBlack(false, true);
+            probe.write(GOOGLE_AMOLED, true);
+            probe.expectBlack(true, true);
             probe.expectFeed(false);
             probe.write(FEED, true);
             probe.expectFeed(true);
@@ -71,9 +75,11 @@ public final class HapticsProbe extends ContextWrapper {
         } else {
             probe.expect(true, false);
             probe.expectFeed(true);
-            probe.expectBlack(true);
+            probe.expectBlack(true, true);
             probe.write(AMOLED, false);
-            probe.expectBlack(false);
+            probe.expectBlack(true, false);
+            probe.write(GOOGLE_AMOLED, false);
+            probe.expectBlack(false, false);
             probe.expectFeed(true);
             probe.write(FEED, false);
             probe.expectFeed(false);

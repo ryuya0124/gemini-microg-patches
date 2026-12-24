@@ -9,6 +9,7 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.os.UserManager;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewTreeObserver;
@@ -38,8 +39,12 @@ public final class BlackTheme implements Application.ActivityLifecycleCallbacks 
     }
 
     private static boolean enabled(Activity a) {
+        // The launcher and chat use the same host package. Route by surface, not package.
+        boolean gemini = a.getClass().getName().startsWith("com.google.android.apps.search.assistant.surfaces.voice.robin.");
         return (a.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
-                == Configuration.UI_MODE_NIGHT_YES && GeminiHaptics.blackEnabled(a);
+                == Configuration.UI_MODE_NIGHT_YES
+                && a.getSystemService(UserManager.class).isUserUnlocked()
+                && GeminiHaptics.blackEnabled(a, gemini);
     }
 
     @Override public void onActivityPreCreated(Activity a, Bundle state) {
@@ -68,7 +73,7 @@ public final class BlackTheme implements Application.ActivityLifecycleCallbacks 
         Boolean previous = applied.get(a);
         boolean black = enabled(a);
         if (previous == null || previous == black) return;
-        if (isGemini(a)) {
+        if (isChatActivity(a)) {
             // Recreating the chat discards its current animated backdrop. Keep the view alive.
             apply(a, black);
             updateBackground(a, black);
@@ -83,10 +88,10 @@ public final class BlackTheme implements Application.ActivityLifecycleCallbacks 
     }
 
     @Override public void onActivityCreated(Activity a, Bundle state) {
-        if (isGemini(a) && Boolean.TRUE.equals(applied.get(a))) updateBackground(a, true);
+        if (isChatActivity(a) && Boolean.TRUE.equals(applied.get(a))) updateBackground(a, true);
     }
 
-    private static boolean isGemini(Activity a) {
+    private static boolean isChatActivity(Activity a) {
         return "com.google.android.apps.search.assistant.surfaces.voice.robin.main.MainActivity"
                 .equals(a.getClass().getName());
     }
@@ -149,7 +154,7 @@ public final class BlackTheme implements Application.ActivityLifecycleCallbacks 
     }
     @Override public void onActivityDestroyed(Activity a) {
         applied.remove(a);
-        if (isGemini(a)) updateBackground(a, false);
+        if (isChatActivity(a)) updateBackground(a, false);
     }
     @Override public void onActivityStarted(Activity a) {}
     @Override public void onActivityStopped(Activity a) {}

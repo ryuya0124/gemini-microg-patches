@@ -45,6 +45,8 @@ public final class GeminiHaptics {
     private static final String HIDE_ICON = "geminipatch_hide_google_icon";
     private static final String HIDE_FEED = "geminipatch_hide_google_feed";
     private static final String AMOLED = "geminipatch_amoled_black";
+    private static final String GOOGLE_AMOLED = "geminipatch_google_amoled_black";
+    private static final String[] GOOGLE_SETTINGS = { GOOGLE_AMOLED };
     private static final String[] SETTINGS = { GEMINI, GOOGLE, HIDE_ICON, HIDE_FEED, AMOLED };
 
     // Only the clone's launcher alias can be changed. Never disable its target activity.
@@ -85,16 +87,22 @@ public final class GeminiHaptics {
 
     private GeminiHaptics() {}
 
+    public static void addGooglePreference(Object screen, String names) {
+        if (android.app.Application.getProcessName().endsWith(":googleapp")) {
+            addPreferences(screen, names, false, GOOGLE_SETTINGS);
+        }
+    }
+
     public static void addPreference(Object screen, String names) {
-        addPreferences(screen, names, false);
+        addPreferences(screen, names, false, SETTINGS);
     }
 
     /** Both settings builders consume AndroidX preferences, including the Compose list adapter. */
     public static void addListPreference(Object screen, String names) {
-        addPreferences(screen, names, true);
+        addPreferences(screen, names, true, SETTINGS);
     }
 
-    private static void addPreferences(Object screen, String names, boolean list) {
+    private static void addPreferences(Object screen, String names, boolean list, String[] settings) {
         if (screen == null) return;
         try {
             String[] member = names.split(",", -1);
@@ -105,6 +113,9 @@ public final class GeminiHaptics {
             Class<?> switchType = loader.loadClass("androidx.preference.SwitchPreferenceCompat");
             Constructor<?> constructor = switchType.getConstructor(Context.class, AttributeSet.class);
             Method find = group.getMethod(member[0], String.class);
+            // These links identify Google's settings index, including when signed out.
+            if (settings == GOOGLE_SETTINGS && (find.invoke(screen, "GENERAL_PAGE_LINK") == null
+                    || find.invoke(screen, "ABOUT_PAGE_LINK") == null)) return;
             Method setKey = preference.getMethod(member[1], String.class);
             Method setTitle = preference.getMethod(member[2], CharSequence.class);
             Method setIcon = preference.getMethod(member[member.length - 1], Drawable.class);
@@ -116,7 +127,7 @@ public final class GeminiHaptics {
             Field keyField = composeList ? readField(preference, member[5]) : null;
             List<?> rows = composeList ? (List<?>) readField(screen.getClass(), member[4]).get(screen) : null;
 
-            for (String key : SETTINGS) {
+            for (String key : settings) {
                 if (HIDE_ICON.equals(key) && launcher(context) == null) continue;
                 if (composeList ? containsKey(rows, keyField, key) : find.invoke(screen, key) != null) continue;
                 Object toggle = constructor.newInstance(context, null);
@@ -130,7 +141,7 @@ public final class GeminiHaptics {
                 add.invoke(screen, toggle);
             }
         } catch (ReflectiveOperationException | RuntimeException e) {
-            Log.w("GeminiPatch", "Cannot add Gemini settings", e);
+            Log.w("GeminiPatch", "Cannot add patch settings", e);
         }
     }
 
@@ -223,7 +234,7 @@ public final class GeminiHaptics {
 
         Canvas canvas = new Canvas(bitmap);
         canvas.scale(size / 24f, size / 24f);
-        if (AMOLED.equals(key)) {
+        if (isBlackKey(key)) {
             // Half-filled dark mode icon.
             canvas.drawCircle(12, 12, 9, stroke);
             Paint fill = new Paint(stroke);
@@ -352,8 +363,12 @@ public final class GeminiHaptics {
         return context == null || isEnabled(context, key);
     }
 
-    static boolean blackEnabled(Context context) {
-        return isEnabled(context, AMOLED);
+    private static boolean isBlackKey(String key) {
+        return AMOLED.equals(key) || GOOGLE_AMOLED.equals(key);
+    }
+
+    static boolean blackEnabled(Context context, boolean gemini) {
+        return isEnabled(context, gemini ? AMOLED : GOOGLE_AMOLED);
     }
 
     static boolean hideFeed(Context context) {
@@ -370,7 +385,7 @@ public final class GeminiHaptics {
         } catch (IOException e) {
             Log.w("GeminiPatch", "Cannot read the setting", e);
         }
-        return preferences(context).getBoolean(key, !HIDE_FEED.equals(key) && !AMOLED.equals(key));
+        return preferences(context).getBoolean(key, !HIDE_FEED.equals(key) && !isBlackKey(key));
     }
 
     private static boolean saveEnabled(Context context, String key, boolean enabled) {
@@ -386,7 +401,7 @@ public final class GeminiHaptics {
             // Other processes only open the final path, so they never cache or read a partial value.
             Os.rename(temporary.getAbsolutePath(), destination.getAbsolutePath());
             preferences(context).edit().putBoolean(key, enabled).apply();
-            if (AMOLED.equals(key)) BlackTheme.changed();
+            if (isBlackKey(key)) BlackTheme.changed();
             return true;
         } catch (IOException | ErrnoException e) {
             Log.w("GeminiPatch", "Cannot save the setting", e);
@@ -401,6 +416,7 @@ public final class GeminiHaptics {
     }
 
     private static String title(Context context, String key) {
+        if (GOOGLE_AMOLED.equals(key)) return new HapticText(context).amoledShort;
         if (AMOLED.equals(key)) return new HapticText(context).amoled;
         if (HIDE_FEED.equals(key)) return new HapticText(context).hideFeed;
         if (HIDE_ICON.equals(key)) {
