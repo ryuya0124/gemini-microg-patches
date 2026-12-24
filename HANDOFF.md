@@ -369,3 +369,7 @@ Android 17 の文字アイコンはキャッシュなしで再現し、写真取
 ## v0.3.32
 
 [Google 17.86.10 の変更点と全版の検証手順](docs/testing/google-17.86.10.md)。新しい版を追加するときは UI の共有読み取り位置とモデルのテスト用フィールドを照合し、scripts/emulator/test-google-matrix.sh で振動設定の保存・再読込も確認する。
+
+## Gemini 444 の追加バリアント
+
+[ログイン済みエミュレーターでの追加検証](docs/testing/google-17.86.10.md#signed-in-tests)。同じ versionName と versionCode でも最小 API が異なる。今後は新しい Gemini を確認する際に Android 9・10・12L 向けの各 base.apk を確認する。v0.3.32 の公開ファイルはそのまま。次のバンドルで 444 の対応情報を更新する。
