@@ -1,15 +1,19 @@
 package app.morphe.patches.google.location
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.classDefByStrings
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.google.common.HookId
 import app.morphe.patches.google.common.VersionHookRegistry
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
@@ -21,10 +25,14 @@ private const val FUTURE = "Lcom/google/common/util/concurrent/ListenableFuture;
 private const val CONTEXT = "Landroid/content/Context;"
 private const val REQUEST = "Lcom/google/android/gms/location/CurrentLocationRequest;"
 private const val STATUS = "Lcom/google/android/gms/common/api/Status;"
+private const val LOCATION_SERVICE = "com.google.android.location.internal.GoogleLocationManagerService.START"
+
+private fun isLocationService(instruction: Instruction) =
+    ((instruction as? ReferenceInstruction)?.reference as? StringReference)?.string == LOCATION_SERVICE
 
 val geminiLocationFallbackPatch = bytecodePatch(
     name = "Gemini location fallback",
-    description = "Keeps chat usable when microG cannot provide location. Uses a recent Android network location if permitted.",
+    description = "Gets the location from microG if microG may use it. Otherwise keeps chat usable with a recent Android network location if permitted.",
     default = true
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.googlequicksearchbox", hook = HookId.GEMINI_LOCATION_FALLBACK))
@@ -82,5 +90,20 @@ val geminiLocationFallbackPatch = bytecodePatch(
         val args = listOf(registers.registerC, registers.registerD, registers.registerE, registers.registerF)
         fetcher.replaceInstruction(index, "invoke-static {${args.joinToString { "v$it" }}}, ${oracle.type}->$name(${parameters.joinToString("")})$FUTURE")
         VersionHookRegistry.logHook(HookId.GEMINI_LOCATION_FALLBACK, "profile", "fresh location future hooked")
+
+        // The name of the service identifies the client, whatever its class is called in this version.
+        val client = classDefByStrings(LOCATION_SERVICE).singleOrNull()
+        if (client == null) {
+            VersionHookRegistry.logHook(HookId.GEMINI_LOCATION_FALLBACK, "service", "no single location client, only the fallback is used")
+            return@execute
+        }
+        val startAction = mutableClassDefBy(client).methods.single { method -> method.implementation != null && method.instructions.any(::isLocationService) }
+        val start = startAction.instructions.indexOfFirst(::isLocationService)
+        val action = (startAction.getInstruction(start) as OneRegisterInstruction).registerA
+        startAction.addInstructions(start + 1, """
+            invoke-static/range {v$action .. v$action}, Lapp/geminipatch/extension/GeminiLocationFallback;->serviceAction(Ljava/lang/String;)Ljava/lang/String;
+            move-result-object v$action
+        """.trimIndent())
+        VersionHookRegistry.logHook(HookId.GEMINI_LOCATION_FALLBACK, "service", "microG location service connected")
     }
 }

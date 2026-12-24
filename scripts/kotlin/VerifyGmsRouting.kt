@@ -7,6 +7,11 @@ import java.util.zip.ZipFile
 private const val STOCK = "com.google.android.gms"
 private const val MICRO = "app.revanced.android.gms"
 
+// microG only offers this one under its own name; the runtime chooses it when microG may use the location.
+private const val LOCATION = "com.google.android.location.internal.GoogleLocationManagerService.START"
+private const val LOCATION_ROUTE =
+    "Lapp/geminipatch/extension/GeminiLocationFallback;->serviceAction(Ljava/lang/String;)Ljava/lang/String;"
+
 private fun route(value: String, namespace: String): String? = when (value) {
     namespace -> "package"
     "$namespace.phenotype" -> "provider"
@@ -38,9 +43,12 @@ fun main(args: Array<String>) {
                 DexBackedDexFile.fromInputStream(Opcodes.getDefault(), it)
             }
             for (cls in dex.classes) for (method in cls.methods) {
-                val instructions = method.implementation?.instructions ?: continue
-                for (ins in instructions) {
+                val instructions = method.implementation?.instructions?.toList() ?: continue
+                for ((index, ins) in instructions.withIndex()) {
                     val literal = ((ins as? ReferenceInstruction)?.reference as? StringReference)?.string ?: continue
+                    if (literal == LOCATION && !launcher &&
+                        (instructions[index + 1] as? ReferenceInstruction)?.reference?.toString() != LOCATION_ROUTE
+                    ) stale += "${cls.type}->${method.name} $literal"
                     route(literal, STOCK)?.let {
                         stock[it] = stock.getOrDefault(it, 0) + 1
                         // PeopleService exports this alias. The action does not select the package.

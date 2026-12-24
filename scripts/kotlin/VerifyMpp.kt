@@ -56,6 +56,10 @@ fun main(args: Array<String>) {
             check(runtime.methods.map { method -> method.name }
                 .containsAll(listOf("addPreference", "addComposePreference", "addListPreference", "performFeedback")))
         }
+        jar.getInputStream(haptics).buffered().use {
+            check(DexBackedDexFile.fromInputStream(Opcodes.getDefault(), it).classes
+                .any { cls -> cls.type == "Lapp/geminipatch/extension/PatchedApps;" }) { "Missing patched app runtime" }
+        }
         for ((entry, type) in listOf(
             "drive-selection.bin" to "DriveSelection",
             "patch-pair.bin" to "PatchPair",
@@ -65,6 +69,7 @@ fun main(args: Array<String>) {
             "gemini-haptics.bin" to "HideDiscover",
             "gemini-haptics.bin" to "BlackPalette",
             "gemini-haptics.bin" to "BlackTheme",
+            "voice-languages.bin" to "VoiceLanguages",
         )) {
             val extensionEntry = checkNotNull(jar.getJarEntry("extensions/$entry")) { "Missing $entry" }
             check(jar.getInputStream(extensionEntry).buffered().use {
