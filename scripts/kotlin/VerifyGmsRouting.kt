@@ -31,7 +31,7 @@ private fun route(value: String, namespace: String): String? = when (value) {
 // Count actual const-string instructions, not descriptors, Intent extras or unused pool entries.
 fun main(args: Array<String>) {
     val flags = args.takeWhile { it.startsWith("--") }
-    require(flags.all { it in listOf("--morphe8", "--gemini") })
+    require(flags.all { it in listOf("--morphe8", "--gemini", "--auto") })
     val launcher = "--gemini" in flags
     val vendor = if ("--morphe8" in flags) "app.morphe" else "app.revanced"
     val other = if ("--morphe8" in flags) "app.revanced" else "app.morphe"
@@ -71,7 +71,8 @@ fun main(args: Array<String>) {
                         // PeopleService exports this alias. The action does not select the package.
                         if (it != "people") stale += "${cls.type}->${method.name} $literal"
                     }
-                    if (literal == other || literal.startsWith("$other.") || literal.startsWith("content://$other.")) {
+                    if (!("--auto" in flags && cls.type == "Lapp/geminipatch/extension/MicrogConfig;") &&
+                        (literal == other || literal.startsWith("$other.") || literal.startsWith("content://$other."))) {
                         stale += "${cls.type}->${method.name} $literal"
                     }
                     route(literal, "$vendor.android.gms")?.let { micro[it] = micro.getOrDefault(it, 0) + 1 }

@@ -39,7 +39,7 @@ Morphe登録用JSON / Morphe source JSON · [GitLab](https://gitlab.com/ryuya012
 
 Google と Gemini は同じ MPP でパッチしてください。Gemini のアイコンから起動したときに Google 側のパッチが古い、または不明と表示されたら、同じ MPP で Google の元 APK を再パッチして上書きしてください。v0.3.22 以前の Google 側のパッチは「不明」と表示されます。
 
-**microGの選び方**　既定は[MicroG RE 7系](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.6.2)です。[Morphe MicroG 8系（開発版）](https://github.com/MorpheApp/MicroG-RE/releases/tag/8.0.0-dev.1)を使う場合は、GoogleとGeminiの**両方**で、パッチ一覧の **MicroG Provider → MicroG version → Morphe MicroG (8.x)** を選んでください。7系と8系は別アプリです。8系にもアカウントを追加し、初回起動時に権限を許可してください。
+**microGの選び方**　既定設定のパッチは、同じプロファイルで有効な[MicroG RE 7系](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.6.2)または[Morphe MicroG 8系（開発版）](https://github.com/MorpheApp/MicroG-RE/releases/tag/8.0.0-dev.1)を起動時に選びます。両方がある場合は、アカウントがあるほうを優先し、判定できなければ7系を使います。GoogleとGeminiを同じMPPの既定設定でパッチしてください。8系には別途アカウントを追加し、起動時に権限を許可します。
 
 選んだmicroGが見つからない場合は配布ページ、無効な場合はアプリ情報を案内します。安定版の更新通知は同じ系列が対象です。
 
@@ -80,7 +80,7 @@ Gemini’s work-profile restrictions limit use of the official app inside Samsun
 
 Patch Google and Gemini with the same MPP. If launching Gemini from its icon shows an old or unknown Google patch version, repatch the original Google APK with the same MPP and install it over the patched Google app. Google apps patched with v0.3.22 or earlier show an unknown version.
 
-**Choosing microG**　[MicroG RE 7.x](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.6.2) is the default. To try [Morphe MicroG 8.x (preview)](https://github.com/MorpheApp/MicroG-RE/releases/tag/8.0.0-dev.1), select **MicroG Provider → MicroG version → Morphe MicroG (8.x)** when patching **both Google and Gemini**. Android installs 7.x and 8.x as separate apps. Add your account to 8.x and grant access when prompted.
+**Choosing microG**　The default patch selects an enabled [MicroG RE 7.x](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.6.2) or [Morphe MicroG 8.x preview](https://github.com/MorpheApp/MicroG-RE/releases/tag/8.0.0-dev.1) when the app starts. If both are installed, it prefers the one with an accessible account, falling back to 7.x when it cannot tell. Patch Google and Gemini with the same MPP and default settings. Add your account to 8.x separately and grant access when prompted.
 
 If the selected provider is missing, Gemini links to its download page. If it is disabled, Gemini opens App info. Stable update notices stay within the selected series.
 

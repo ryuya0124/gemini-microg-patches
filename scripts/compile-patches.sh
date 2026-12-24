@@ -31,7 +31,13 @@ EOF
 }
 provider_constants legacy app.revanced 7 "microG RE" 7.6.2 ""
 provider_constants morphe8 app.morphe 8 "Morphe MicroG" 8.0.0-dev.1 "_morphe8"
-mkdir -p "$extension_dir/resources/extensions/morphe8"
+mkdir -p "$extension_dir/resources/extensions/morphe8" "$extension_dir/resources/extensions/auto"
+mkdir -p "$extension_dir/auto"
+javac -source 8 -target 8 -bootclasspath "$android_jar" -d "$extension_dir/auto" "$ROOT/extensions/src/main/java/app/geminipatch/extension/MicrogConfig.java"
+jar cf "$extension_dir/auto/runtime.jar" -C "$extension_dir/auto" app
+mkdir -p "$extension_dir/auto/dex"
+"$JAVA" -cp "$ROOT/tools/r8.jar" com.android.tools.r8.D8 --release --min-api 26 --lib "$android_jar" --output "$extension_dir/auto/dex" "$extension_dir/auto/runtime.jar"
+cp "$extension_dir/auto/dex/classes.dex" "$extension_dir/resources/extensions/auto/provider.bin"
 compile_extension() {
   local provider="$1"
   shift
@@ -49,7 +55,8 @@ build_extension() {
   compile_extension legacy "$@"
   case "$2" in
     drive-selection.bin|microg-permissions.bin|gemini-location.bin)
-      compile_extension morphe8 "$1" "morphe8/$2" "${@:3}" ;;
+      compile_extension morphe8 "$1" "morphe8/$2" "${@:3}"
+      compile_extension auto "$1" "auto/$2" "${@:3}" ;;
   esac
 }
 "$ROOT/scripts/lib/generate-labels.sh" "$extension_dir/labels"

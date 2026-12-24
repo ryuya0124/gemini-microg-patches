@@ -12,6 +12,8 @@ import app.morphe.patches.google.common.VersionHookRegistry
 
 import app.morphe.patches.google.microg.microgPackage
 import app.morphe.patches.google.microg.microgProviderPatch
+import app.morphe.patches.google.microg.microgAuto
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val STOCK_GMS = "com.google.android.gms"
 private const val GOOGLE_CLONE = "com.google.android.googlequicksearchbox.morphe"
@@ -37,7 +39,7 @@ private val geminiPackageVisibilityPatch = app.morphe.patcher.patch.resourcePatc
                 .map { queries.childNodes.item(it) }
                 .filterIsInstance<org.w3c.dom.Element>().filter { it.tagName == "package" }
                 .map { it.getAttributeNS(androidNs, "name") }
-            for (target in listOf(GOOGLE_CLONE, microgPackage())) {
+            for (target in (if (microgAuto()) listOf(GOOGLE_CLONE, "app.revanced.android.gms", "app.morphe.android.gms") else listOf(GOOGLE_CLONE, microgPackage()))) {
                 if (target !in visible) {
                     queries.appendChild(doc.createElement("package").also {
                         it.setAttributeNS(androidNs, "android:name", target)
@@ -58,6 +60,7 @@ val geminiTargetPackagePatch = bytecodePatch(
 ) {
     compatibleWith(*VersionHookRegistry.compatibility("com.google.android.apps.bard"))
     dependsOn(geminiPackageVisibilityPatch, geminiClonePermissionSupport)
+    extendWith(java.util.function.Supplier { checkNotNull(VersionHookRegistry::class.java.classLoader.getResourceAsStream("extensions/auto/provider.bin")) })
     extendWith(java.util.function.Supplier {
         checkNotNull(VersionHookRegistry::class.java.classLoader.getResourceAsStream("extensions/patch-pair.bin"))
     })
@@ -84,8 +87,9 @@ val geminiTargetPackagePatch = bytecodePatch(
         val filters = (endpoints + targetPackage).map { string(it) } +
             string(uri, StringComparisonType.STARTS_WITH)
         var handoffs = 0
-        val totalReplacements = replaceStrings(filters) { _, _, value ->
-            when {
+        val dynamic = mutableListOf<Pair<com.android.tools.smali.dexlib2.iface.Method, Int>>()
+        val totalReplacements = replaceStrings(filters) { method, index, value ->
+            val replacement = when {
                 value == targetPackage -> {
                     handoffs++
                     GOOGLE_CLONE
@@ -94,6 +98,20 @@ val geminiTargetPackagePatch = bytecodePatch(
                     value.replaceFirst(STOCK_GMS, microgPackage())
                 else -> null
             }
+            if (microgAuto() && replacement?.contains("app.revanced") == true) dynamic += method to index
+            replacement
+        }
+        if (microgAuto()) {
+            for (method in dynamic.map { it.first }.distinct()) {
+                val owner = mutableClassDefBy(classDefBy(method.definingClass))
+                val target = owner.methods.single { it.name == method.name && it.parameterTypes.map(CharSequence::toString) == method.parameterTypes.map(CharSequence::toString) && it.returnType == method.returnType }
+                for (index in dynamic.filter { it.first == method }.map { it.second }.sortedDescending()) {
+                    val register = (target.implementation!!.instructions.toList()[index] as OneRegisterInstruction).registerA
+                    target.addInstructions(index + 1, "invoke-static/range {v$register .. v$register}, Lapp/geminipatch/extension/MicrogConfig;->route(Ljava/lang/String;)Ljava/lang/String;\nmove-result-object v$register")
+                }
+            }
+            val app = mutableClassDefBy(classDefBy("Lcom/google/android/apps/bard/Bard_Application;"))
+            app.methods.single { it.name == "onCreate" && it.parameterTypes.isEmpty() }.addInstructions(0, "invoke-static/range {p0 .. p0}, Lapp/geminipatch/extension/MicrogConfig;->install(Landroid/content/Context;)V")
         }
         check(handoffs == targetSpec.expectedMatches) { "Unexpected Gemini target count: $handoffs" }
         check(totalReplacements > handoffs) { "No Gemini GMS endpoints found" }

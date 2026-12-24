@@ -35,14 +35,14 @@ Android 12 の専用テスト環境で microG RE を外すと、修正前はロ�
 
 ## 2026-12-25　Morphe MicroG 8 対応
 
-[公式の名称変更](https://github.com/MorpheApp/MicroG-RE/pull/445)に合わせ、Google と Gemini で共通の MicroG Provider オプションを使う。7系と8系は別アプリで、両方入っていても自動選択しない。同じ MPP のバージョンでも設定が違う場合は現行のペア判定では検出できない。
+[公式の名称変更](https://github.com/MorpheApp/MicroG-RE/pull/445)に合わせ、Google と Gemini で共通の MicroG Provider オプションを使う。7系と8系は別アプリで、既定設定では起動時に判定する。同じ MPP のバージョンでも設定が違う場合は現行のペア判定では検出できない。
 
 | 公式配布版 | microgProvider とアカウント種別 | パッケージ | 追加の権限 |
 | --- | --- | --- | --- |
-| 7.6.2（既定） | app.revanced | app.revanced.android.gms | app.revanced.gms.EXTENDED_ACCESS |
+| 7.6.2 | app.revanced | app.revanced.android.gms | app.revanced.gms.EXTENDED_ACCESS |
 | 8.0.0-dev.1 | app.morphe | app.morphe.android.gms | app.morphe.gms.EXTENDED_ACCESS |
 
-- Morphe Desktop では両アプリに `-e "MicroG Provider" -OmicrogProvider=app.morphe` を追加する。既定設定でも同じテストを行う。
+- 手動固定が必要な場合、Morphe Desktop では両アプリに `-e "MicroG Provider" -OmicrogProvider=app.morphe` を追加する。既定設定でも同じテストを行う。
 - scripts/compile-patches.sh の provider_constants で導入用タグを指定する。8系が安定版になったら見直す。開発版の versionName は安定版の数値比較から除外し、他系列への自動更新は促さない。GitHub の latest が別系列なら、このチェックからは同じ系列の更新も案内されない。
 - 権限説明を閉じた記録は系列ごとに分ける。7系の記録を流用すると、8系に切り替えた後も権限の説明が出ないことを再現した。
 - ビルドではアカウント、Drive、位置情報の両系列の拡張を検査する。パッチ後は次の手順で、反対側の系列が混入していないか検査する。
@@ -61,3 +61,17 @@ bash scripts/emulator/test-gms-routing.sh emulator-5620 8
 - 画面テストは Google 17.85.20.ve と Gemini 444。Android 14 AOSP で8系だけを入れた状態から、初回起動の待機が一度タイムアウトした後にログイン案内が表示された。Sign in で8系のアカウント追加画面を確認。7系を追加し既定設定に戻すと7系の画面を開いた。両系列で People、Phenotype、Clearcut の名前解決と Phenotype の変更通知を確認。
 - Android 17 で7系の既存ログイン状態からチャット入力欄を確認。8系への切り替えで権限の説明、Android の権限要求、許可後の接続先を確認。7系が残っていても8系を削除すると8系の導入案内、無効にすると8系の有効化案内を表示した。
 - 8系の新規ログイン完了、送受信、ログイン後の再起動、Drive 選択、現在地の実取得、Galaxy のセキュアフォルダは未検証。7系のアカウントは移行しない。
+
+## 既定設定による自動選択
+
+- Google と Gemini の両方のマニフェストに7系・8系を登録し、アプリ起動時に有効なインストールを選ぶ。両方有効なら、アクセス可能なアカウントを持つほうを選び、判定不能なら7系を維持する。
+- Google のアカウント権限、Drive、位置情報と Gemini 側の接続先は、選んだ系列へ同時に切り替える。手動選択は残す。
+- 7系だけのAndroid 14 AOSPと8系だけの同一環境で、同じ署名済みAPKを再インストールし、選択した系列へのサービス接続と起動を確認する。8系でのアカウント追加完了・送受信は別途確認する。
+
+### 既定設定の検証結果
+
+- Google 10版11入力とGemini 4版7入力、計18件が既定設定でパッチ適用に成功。両系列のパッケージ可視性を確認し、全18件のDEX参照を検査した。
+- Android 14 AOSP では同じGoogle/GeminiのAPKを使い、8系だけのとき8系へ、7系だけのとき7系へ接続した。Android 17でも両系列の同時インストール時に既存の7系アカウントを優先し、7系を無効にすると8系へ切り替わった。
+- 初回のGoogle起動で、アプリの基底クラスにあるfinalメソッドをオーバーライドしようとしてクラッシュした。既存の起動メソッドへ組み込む形に変更し、Android 14と17の起動時クラッシュを再確認した。
+- 8系の権限説明からAndroidの許可画面へ進み、8系の権限が許可されることを確認した。
+- 8系でのアカウント追加と実際の返答は未完了。既存のテスト用アドレスをGoogleのログイン画面へ入力したところ、アカウントが見つからないと表示された。ログイン後の検証はアカウント操作完了後に実施する。
