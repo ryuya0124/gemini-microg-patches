@@ -34,7 +34,7 @@ public final class MicrogConfig {
             ACCESS = "app.morphe.gms.EXTENDED_ACCESS";
             SERIES = "8.";
             LABEL = "Morphe MicroG";
-            INSTALL_TAG = "8.0.0-dev.1";
+            INSTALL_TAG = "8.0.0-dev.2";
             PREF_SUFFIX = "_morphe8";
         }
         installed = true;
