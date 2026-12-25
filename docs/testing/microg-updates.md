@@ -85,3 +85,10 @@ bash scripts/emulator/test-gms-routing.sh emulator-5620 8
 - `pm install -r --user 150` は両方成功。端末に入ったAPKの SHA-256 はローカルの署名済みAPKと一致した。Gemini の CE/DE データ inode は `3085061/2098501`、Google は `3451241/3445693` で更新前後同じだった。既存のアプリデータは保持された。
 - 更新後にユーザー150で両アプリを起動し、Gemini と Google の関連プロセスが生存することを確認した。対象プロセスの直近ログには起動クラッシュがなかった。実機でのメッセージ送受信と8系への切り替えは今回確認していない。
 - 署名済みAPKはWindows作業フォルダの `outputs/v0.3.35-dev.3/galaxy/` に保管。鍵やパスワードはリポジトリに含めていない。
+
+## 2026-12-25 Galaxy セキュアフォルダの microG 更新
+
+- 7系の安定版最新版は7.6.2。セキュアフォルダの既存7.6.2を公式7.6.3-dev.6（arm64、アイコンあり）へ同じ署名で上書きした。APKのSHA-256は配布元の`c443771c63b1e03c045d619ee5b4c2352d9488085dd07c54cd0fcfde274c3091`と一致し、インストール後のAPKも同じだった。7系アカウントは残り、CE/DEデータinode `3110088/3099648` は更新前後同じ。
+- 別パッケージの8.0.0-dev.1をユーザー150にもインストールした。端末に既存の公式arm64 APKをユーザー0から共有し、SHA-256 `bb9e395e538ba2000c78acd8f90c23a41962f80cd58bfeb5745d06e4a4b2f86d` が公式配布値と一致した。7系は削除していない。
+- ユーザー150のアカウント一覧には7系の`app.revanced`が残り、8系の`app.morphe`はまだない。8系で実際にログインして切り替えるには新規認証が必要。端末の画面がロック中で、Androidの`UnlaunchableAppActivity`が開いたため、今回の操作からは更新後のGemini画面と送受信を確認できなかった。
+- 配布元: https://github.com/MorpheApp/MicroG-RE/releases/tag/7.6.3-dev.6 と https://github.com/MorpheApp/MicroG-RE/releases/tag/8.0.0-dev.1
