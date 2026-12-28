@@ -123,3 +123,9 @@ v0.3.37 にある旧 API は HTTP 301 を返し、リダイレクトを許可し
 - [Manager 2.14.0-dev.2](https://github.com/MorpheApp/morphe-manager/releases/tag/v2.14.0-dev.2)（Patcher 2.10.0-dev.3）でローカル MPP を読み込み、Google 17.86.11.sa は25件、Gemini 444 は7件を既定選択で適用し、どちらも警告なし。Gemini では361の案内を閉じ、444のAPKを指定した。
 - Desktop 2.9.0 と [2.10.0-dev.2](https://github.com/MorpheApp/morphe-desktop/releases/tag/v2.10.0-dev.2) で、各18入力に既定パッチを適用。Google 11入力については両方で VerifyPermissionSetup を実行。Google 17.86.11.sa は7系固定と8系固定も検査。Morphe patches 2.8.0 の Clone app との併用も Google と Gemini で検証。
 - コンパイル対象の Patcher API は 2.5.0、通常の適用は Desktop 2.9.0 のまま。ビルド時の R8 は 9.6.3。再現用のファイルは Mac の local/update1228 にある。
+
+### v0.3.38 正式版の再確認
+
+- Desktop 2.9.0 と 2.10.0-dev.2 で各18本（Google 11本、Gemini 7本）に既定パッチを適用。全36件で失敗なし。
+- Android 14 AOSP の新規 AVD で Google 17.86.11.sa と Gemini 444 を使用。未導入の案内、8.0.1 → 8.0.2-dev.1、7.6.1 → 7.6.2 の更新通知を確認。各系列で microG のみ更新し、アプリの再起動後に通知が消えてログイン案内に進むことを確認。ログインとチャット送受信は今回の再確認に含まない。
+- Mac の local/update1228/release38 に適用結果と画面の文言を保存。
