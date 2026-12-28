@@ -395,3 +395,7 @@ Android 17 の文字アイコンはキャッシュなしで再現し、写真取
 [Manager 2.13.0、Desktop 2.9.0、MicroG 8.0.1-dev.1 の検証結果](docs/testing/google-17.86.11.md)。0.3.36 で配信用のバージョン情報を更新した。17.86.11.ve.arm64 は実際の APK を入手してから別に登録する。
 
 [Issue #21 の履歴と再起動テスト](docs/testing/issue-21.md)。空のタスクは対処済み。HyperOS での復帰失敗は未確認。
+
+## 2026-12-28　非クローン版 Google のアイコン
+
+[Issue #20 の原因、上書き検証、再発防止テスト](docs/testing/issue-20.md)。元の起動先を外す処理はクローン確定時だけ行う。
