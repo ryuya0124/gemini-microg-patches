@@ -11,8 +11,8 @@ Use **Gemini 1.0.411.1041356000.0-release (444)** with a Google APK listed for y
 | Component | Current local build input / tested version | Minimum Android |
 | --- | --- | --- |
 | Google app, [standalone stable APK](https://www.apkmirror.com/apk/google-inc/google-search/google-app-17-86-11-release/google-app-17-86-11-sa-arm64-3-android-apk-download/) | `17.86.11.sa.arm64` / versionCode `301855509` | API 30 |
-| Google app, standalone beta (next release) | `17.88.13.ve.arm64` / versionCode `301859392` | API 30 |
-| Google app, standalone beta (next release) | `17.88.13.sa.arm64` / versionCode `301859397` | API 30 |
+| Google app, standalone beta (0.3.39+) | `17.88.13.ve.arm64` / versionCode `301859392` | API 30 |
+| Google app, standalone beta (0.3.39+) | `17.88.13.sa.arm64` / versionCode `301859397` | API 30 |
 | Google app, default standalone input (beta) | `17.86.10.ve.arm64` / versionCode `301855468` | API 30 |
 | Google app, standalone beta | `17.86.10.sa.arm64` / versionCode `301855473` | API 30 |
 | Google app, standalone beta | `17.85.20.ve.arm64` / versionCode `301853776` | API 30 |
